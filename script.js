@@ -525,8 +525,17 @@
       frame(lastT);
     }
     fit();
-    if (gl) (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(drawDecal);
-    if (gl && document.fonts) document.fonts.addEventListener('loadingdone', drawDecal);
+    var decalFinal = false;
+    function headReady() {
+      var ok = !document.fonts;
+      if (document.fonts) document.fonts.forEach(function (f) { if (/Space Grotesk/.test(f.family) && String(f.weight) === '700' && f.status === 'loaded') ok = true; });
+      return ok;
+    }
+    function paintDecal() { if (decalFinal) return; decalFinal = headReady(); drawDecal(); }
+    if (gl) {
+      if (headReady()) paintDecal(); else setTimeout(paintDecal, 3000);
+      if (document.fonts) document.fonts.addEventListener('loadingdone', function () { if (headReady()) paintDecal(); });
+    }
     window.addEventListener('resize', fit);
     window.addEventListener('load', fit);
 
@@ -603,6 +612,21 @@
   bendText();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(bendText);
   if (document.fonts) document.fonts.addEventListener('loadingdone', bendText);
+
+  document.querySelectorAll('.c-copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.dataset.copy, label = btn.textContent;
+      var done = function (ok) { btn.textContent = ok ? '복사됨' : '복사 실패'; setTimeout(function () { btn.textContent = label; }, 1600); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); }); return; }
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    });
+  });
 
   // projects: filter by area
   var fbtns = document.querySelectorAll('.filters button');
