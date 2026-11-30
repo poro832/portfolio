@@ -521,6 +521,7 @@
       });
     }
 
+    var glQ = 1;
     function fit() {
       var w = orbit.clientWidth, narrow = w < 560;
       rings[0].r = narrow ? 228 : 285;
@@ -533,7 +534,7 @@
         g.setTransform(dpr, 0, 0, dpr, TW / 2 * dpr, TH / 2 * dpr);
       });
       if (gl) {
-        glCanvas.width = glCanvas.height = Math.round(2 * R * S * Math.min(1.5, window.devicePixelRatio || 1) * k);
+        glCanvas.width = glCanvas.height = Math.round(2 * R * S * Math.min(1.5, window.devicePixelRatio || 1) * k * glQ);
         gl.viewport(0, 0, glCanvas.width, glCanvas.height);
       }
       buildSky();
@@ -556,9 +557,14 @@
     window.addEventListener('load', fit);
 
     if (!reduce) {
-      var running = false;
+      var running = false, prevT = 0, slow = 0;
       var loop = function (t) {
         if (!running) return;
+        var dt = t - prevT; prevT = t;
+        if (gl && glQ > 0.5 && dt > 0 && dt < 250) {
+          slow = dt > 38 ? slow + 1 : Math.max(0, slow - 1);
+          if (slow > 45) { glQ -= 0.25; slow = 0; fit(); }
+        }
         frame(t);
         requestAnimationFrame(loop);
       };
