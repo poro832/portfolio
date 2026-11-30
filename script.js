@@ -61,8 +61,8 @@
     root.classList.add('orbit-on');
     var D = Math.PI / 180;
     var rings = [
-      { r: 285, tilt: 70, roll: -14, period: 28, dir: 1, aMin: 0.95, aMax: 1.08, eMax: 0.24, rgb: '77, 141, 255', trailMs: 3300 },
-      { r: 395, tilt: 77, roll: 10, period: 44, dir: -1, aMin: 0.88, aMax: 0.97, eMax: 0.19, rgb: '54, 194, 240', trailMs: 4100 }
+      { r: 285, tilt: 64, roll: -14, period: 28, dir: 1, aMin: 0.95, aMax: 1.08, eMax: 0.24, rgb: '77, 141, 255', trailMs: 3300 },
+      { r: 395, tilt: 71, roll: 10, period: 44, dir: -1, aMin: 0.88, aMax: 0.97, eMax: 0.19, rgb: '54, 194, 240', trailMs: 4100 }
     ];
     var sats = Array.prototype.slice.call(stage.querySelectorAll('.sat')).map(function (el) {
       return { el: el, ring: rings[+el.dataset.ring] };
@@ -87,7 +87,7 @@
     });
     lands.forEach(function (L) { L.hw = L.el.textContent.trim().length * 4.3 + 12; L.fade = 1; });
     var px = 0, py = 0, tx = 0, ty = 0;
-    var orbitRnd = seeded(61);
+    var orbitRnd = seeded(118);
     rings.forEach(function (ring) {
       var mine = sats.filter(function (o) { return o.ring === ring; });
       mine.forEach(function (o, i) {
@@ -176,7 +176,12 @@
       'float fbm(vec3 p) { float s = 0.0; float a = 0.5; for (int i = 0; i < 4; i++) { s += a * noise(p); p = p * 2.07 + 1.3; a *= 0.5; } return s; }',
       'float fbm3(vec3 p) { float s = 0.0; float a = 0.5; for (int i = 0; i < 3; i++) { s += a * noise(p); p = p * 2.07 + 1.3; a *= 0.5; } return s * 1.14; }',
       'vec4 map(vec3 w) { return texture2D(uMap, vec2(fract(atan(w.x, w.z) / 6.2831853), 0.5 - asin(clamp(-w.y, -1.0, 1.0)) / 3.1415927)); }',
-      'float height(vec3 w) { vec4 m = map(w); return smoothstep(0.5, 0.95, m.g) * (0.4 + 0.75 * fbm(w * 5.0)); }',
+      'float qnoise(vec3 x) { vec3 i = floor(x); vec3 f = fract(x); f = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);',
+      '  return mix(mix(mix(hash(i), hash(i + vec3(1.0, 0.0, 0.0)), f.x), mix(hash(i + vec3(0.0, 1.0, 0.0)), hash(i + vec3(1.0, 1.0, 0.0)), f.x), f.y),',
+      '             mix(mix(hash(i + vec3(0.0, 0.0, 1.0)), hash(i + vec3(1.0, 0.0, 1.0)), f.x), mix(hash(i + vec3(0.0, 1.0, 1.0)), hash(i + vec3(1.0)), f.x), f.y), f.z); }',
+      'const mat3 rot = mat3(0.0, 0.8, 0.6, -0.8, 0.36, -0.48, -0.6, -0.48, 0.64);',
+      'float ridge(vec3 p) { float s = 0.0; float a = 0.5; for (int i = 0; i < 4; i++) { float k = 1.0 - abs(qnoise(p) * 2.0 - 1.0); s += a * k * k; p = rot * p * 2.1; a *= 0.45; } return s; }',
+      'float height(vec3 w) { vec4 m = map(w); return smoothstep(0.48, 0.85, m.g) * (0.35 * fbm(w * 3.0) + 0.65 * ridge(w * 4.0)); }',
       'vec3 spinY(vec3 p, float a) { float c = cos(a); float s = sin(a); return vec3(c * p.x + s * p.z, p.y, c * p.z - s * p.x); }',
       'float clouds(vec3 w) { vec3 q = spinY(w, uTime * 0.012) * vec3(1.0, 2.6, 1.0); float c = fbm(q * 2.4 + vec3(0.0, 0.0, uTime * 0.004)); float d = fbm3(q * 7.0);',
       '  return smoothstep(0.55, 0.72, c + (d - 0.45) * 0.45) * 0.42; }',
@@ -188,13 +193,13 @@
       '  if (r >= 1.0) { gl_FragColor = outside; return; }',
       '  vec3 n = vec3(p, sqrt(max(1.0 - r * r, 0.0)));',
       '  vec3 w = uInv * n; vec4 m = map(w);',
-      '  float land = smoothstep(0.22, 0.78, m.r); float ndl = dot(n, L); float day = smoothstep(-0.3, 0.4, ndl); float lat = abs(w.y);',
+      '  float edge = m.g + (fbm(w * 13.0) - 0.47) * 0.45; float land = smoothstep(0.46, 0.54, edge); float ndl = dot(n, L); float day = smoothstep(-0.3, 0.4, ndl); float lat = abs(w.y);',
       '  vec3 ns = n; float h0 = 0.0;',
       '  if (m.g > 0.45) {',
       '    vec3 t1 = normalize(cross(w, abs(w.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0))); vec3 t2 = cross(w, t1);',
-      '    float e = 0.006; h0 = height(w);',
+      '    float e = 0.004; h0 = height(w);',
       '    float h1 = height(normalize(w + t1 * e)); float h2 = height(normalize(w + t2 * e));',
-      '    ns = normalize(uFwd * normalize(w - 0.012 * ((h1 - h0) * t1 + (h2 - h0) * t2) / e));',
+      '    ns = normalize(uFwd * normalize(w - 0.022 * ((h1 - h0) * t1 + (h2 - h0) * t2) / e));',
       '  }',
       '  float dif = max(dot(ns, L), 0.0);',
       '  vec3 dq = vec3(n.x, 0.927 * n.y - 0.375 * n.z, 0.375 * n.y + 0.927 * n.z);',
@@ -211,12 +216,21 @@
       '  vec4 mk = texture2D(uMark, muv);',
       '  float mx = texture2D(uMark, muv + vec2(0.002, 0.0)).a - texture2D(uMark, muv - vec2(0.002, 0.0)).a;',
       '  float my = texture2D(uMark, muv + vec2(0.0, 0.003)).a - texture2D(uMark, muv - vec2(0.0, 0.003)).a;',
-      '  float mdif = max(dot(normalize(ns + vec3(-mx, -my, 0.0) * 0.7), L), 0.0);',
+      '  float mdif = max(dot(normalize(ns + vec3(-mx, -my, 0.0) * 1.15), L), 0.0);',
       '  float da = dc.a; ta = mk.a + da * (1.0 - mk.a);',
-      '  float moist = fbm3(w * 2.2 + 7.0);',
-      '  vec3 lc = mix(vec3(0.17, 0.4, 0.84), vec3(0.12, 0.55, 0.78), smoothstep(0.4, 0.62, moist));',
-      '  lc = mix(lc, vec3(0.3, 0.6, 0.92), smoothstep(0.5, 0.95, h0) * 0.6);',
-      '  lc = mix(lc, vec3(0.36, 0.78, 0.98), 0.5 * (1.0 - smoothstep(0.5, 0.56, m.g)));',
+      '  float moist = fbm3(w * 2.2 + 7.0); float zone = fbm3(w * 3.3 + 11.0);',
+      '  vec3 lc = mix(vec3(0.07, 0.44, 0.64), vec3(0.08, 0.27, 0.68), smoothstep(0.38, 0.62, moist));',
+      '  lc = mix(lc, vec3(0.28, 0.3, 0.74), smoothstep(0.55, 0.7, zone) * 0.8);',
+      '  lc = mix(lc, vec3(0.14, 0.62, 0.74), smoothstep(0.62, 0.76, moist) * 0.6);',
+      '  lc *= 0.86 + 0.28 * fbm3(w * 28.0);',
+      '  float inl = smoothstep(0.48, 0.85, m.g);',
+      '  lc = mix(lc, vec3(0.05, 0.2, 0.5), (1.0 - smoothstep(0.12, 0.42, h0)) * inl * 0.45);',
+      '  lc = mix(lc, vec3(0.58, 0.8, 0.99), smoothstep(0.42, 0.78, h0) * 0.75);',
+      '  float rv = abs(fbm3(w * 4.5 + 2.0) - 0.5); float low = 1.0 - smoothstep(0.35, 0.6, h0);',
+      '  float river = (1.0 - smoothstep(0.006, 0.018, rv)) * smoothstep(0.53, 0.66, edge) * low;',
+      '  float lake = smoothstep(0.69, 0.73, fbm3(w * 6.5 + 4.0)) * smoothstep(0.56, 0.7, edge) * low;',
+      '  lc = mix(lc, vec3(0.05, 0.27, 0.66), max(river * 0.85, lake));',
+      '  lc = mix(lc, vec3(0.3, 0.62, 0.9), 0.2 * (1.0 - smoothstep(0.5, 0.62, edge)));',
       '  float depth = 1.0 - clamp(m.g * 2.0, 0.0, 1.0); float sn = fbm3(w * 4.0 + 3.0);',
       '  vec3 sea = mix(vec3(0.07, 0.36, 0.74), vec3(0.04, 0.22, 0.6), smoothstep(0.0, 0.3, depth));',
       '  sea = mix(sea, vec3(0.03, 0.13, 0.43), smoothstep(0.25, 0.6, depth));',
@@ -229,8 +243,8 @@
       '  col = col * (1.0 - ta) + dc.rgb * (1.0 - mk.a) * (0.5 + 0.62 * tdif * mix(0.55, 1.0, day)) + mk.rgb * (0.5 + 0.62 * mdif * mix(0.55, 1.0, day));',
       '  float nh = max(dot(n, normalize(L + vec3(0.0, 0.0, 1.0))), 0.0);',
       '  col += vec3(0.8, 0.92, 1.0) * (pow(nh, 70.0) * 0.9 + pow(nh, 10.0) * 0.12) * (1.0 - land) * (1.0 - ice) * day * (1.0 - cl) * (1.0 - ta);',
-      '  float city = smoothstep(0.62, 0.85, noise(w * 70.0)) * smoothstep(0.35, 0.6, fbm3(w * 9.0 + 2.0));',
-      '  col += vec3(0.35, 0.9, 1.0) * city * land * (1.0 - ice) * smoothstep(0.35, 0.95, n.z) * (1.0 - cl) * (1.0 - ta) * 1.5;',
+      '  float city = smoothstep(0.8, 0.96, noise(w * 110.0)) * smoothstep(0.42, 0.66, fbm3(w * 7.0 + 2.0)) * (1.0 - smoothstep(0.6, 0.9, edge));',
+      '  col += vec3(0.35, 0.9, 1.0) * city * land * (1.0 - ice) * smoothstep(0.35, 0.95, n.z) * (1.0 - cl) * (1.0 - ta) * 0.9;',
       '  col += vec3(0.02, 0.05, 0.16) * (1.0 - day);',
       '  col = mix(col, vec3(0.82, 0.93, 1.0) * (0.1 + 1.15 * max(ndl, 0.0) * day) + vec3(0.03, 0.06, 0.16), cl);',
       '  vec3 atm = mix(vec3(0.62, 0.5, 1.0), sky, smoothstep(-0.05, 0.35, ndl));',
@@ -332,7 +346,8 @@
       var g = c.getContext('2d'), head = getComputedStyle(document.documentElement).getPropertyValue('--head').trim() || 'sans-serif';
       var size = 100 * K, base = H / 2 + size * 0.35;
       g.font = '700 ' + size + 'px ' + head; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-      g.fillStyle = 'rgba(6, 18, 60, .6)'; g.fillText('DC', W / 2 + 1.2 * K, base + 2.6 * K);
+      g.fillStyle = 'rgba(4, 12, 40, .45)'; g.fillText('DC', W / 2 + 3 * K, base + 5 * K);
+      for (var depth = 7; depth >= 1; depth--) { g.fillStyle = 'rgb(' + (54 - depth * 3) + ', ' + (84 - depth * 4) + ', ' + (158 - depth * 6) + ')'; g.fillText('DC', W / 2 + depth * 0.32 * K, base + depth * 0.5 * K); }
       var grad = g.createLinearGradient(W / 2 - 55 * K, base - size * 0.75, W / 2 + 55 * K, base);
       grad.addColorStop(0, '#ffffff'); grad.addColorStop(0.4, '#e3edff'); grad.addColorStop(0.75, '#a9c4f2'); grad.addColorStop(1, '#7d9bd8');
       g.fillStyle = grad; g.fillText('DC', W / 2, base);
@@ -375,7 +390,7 @@
       var X = x1 * Math.cos(roll) - y1 * Math.sin(roll);
       var Y = x1 * Math.sin(roll) + y1 * Math.cos(roll);
       var d = Math.max(-1, Math.min(1, z / a));
-      var spread = 1 + 0.1 * d;
+      var spread = 1 + (d > 0 ? 0.4 : 0.1) * d;
       return { x: X * spread, y: Y * spread, d: d };
     }
 
@@ -485,9 +500,10 @@
       sats.forEach(function (s) {
         var q = orbitPos(s, t);
         var k = (q.d + 1) / 2;
-        var scale = 0.48 + 0.66 * k;
+        var scale = 0.48 + 0.74 * k;
         s.el.style.transform = 'translate(' + q.x.toFixed(1) + 'px,' + q.y.toFixed(1) + 'px) scale(' + scale.toFixed(3) + ')';
         s.el.style.opacity = (0.3 + 0.7 * k).toFixed(3);
+        s.el.style.setProperty('--lift', Math.max(0, q.d).toFixed(2));
         s.el.style.zIndex = q.d < 0 ? -1 - Math.round(-q.d * 9) : 5 + Math.round(q.d * 10);
         s.d = q.d;
       });

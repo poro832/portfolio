@@ -142,10 +142,11 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: .86em; backgro
 .trail-front { z-index: 4; }
 .sat {
   position: absolute; display: grid; place-items: center; background: #f3f6fb; will-change: transform, opacity;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .65), 0 10px 22px -8px rgba(0, 0, 0, .7), 0 0 10px rgba(77, 141, 255, .22);
+  --lift: 0;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .65), calc(var(--lift) * 14px) calc(10px + var(--lift) * 30px) calc(22px + var(--lift) * 14px) calc(-8px + var(--lift) * -2px) rgba(0, 4, 20, calc(.7 + var(--lift) * .2)), 0 0 10px rgba(77, 141, 255, .22);
 }
 .sat-ai { width: 56px; height: 56px; left: -28px; top: -28px; border-radius: 15px; }
-.sat-dev { width: 46px; height: 46px; left: -23px; top: -23px; border-radius: 13px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .55), 0 10px 20px -8px rgba(0, 0, 0, .7), 0 0 8px rgba(54, 194, 240, .2); }
+.sat-dev { width: 46px; height: 46px; left: -23px; top: -23px; border-radius: 13px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .55), calc(var(--lift) * 12px) calc(10px + var(--lift) * 26px) calc(20px + var(--lift) * 12px) calc(-8px + var(--lift) * -2px) rgba(0, 4, 20, calc(.7 + var(--lift) * .2)), 0 0 8px rgba(54, 194, 240, .2); }
 .sat-ai img { width: 30px; height: 30px; }
 .sat-dev img { width: 26px; height: 26px; }
 html:not(.orbit-on) .sat { display: none; }
@@ -260,9 +261,11 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; font-size
 .skill-card h3 { display: flex; align-items: center; gap: 12px; font-size: 1.06rem; font-weight: 750; margin-bottom: 20px; }
 .ico { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--acc-soft); border: 1px solid rgba(77, 141, 255, .3); flex: none; }
 .ico svg { width: 20px; height: 20px; fill: none; stroke: var(--acc-ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.skill-tiles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px; }
-.skill-tiles li { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; font-size: .86rem; font-weight: 650; }
-.skill-tiles img { width: 56px; height: 56px; padding: 12px; border-radius: 14px; background: #f3f6fb; box-shadow: 0 6px 18px -8px rgba(77, 141, 255, .55); }
+.skill-tiles { list-style: none; padding: 0; display: grid; gap: 14px; }
+.skill-tiles li { display: flex; align-items: center; gap: 12px; }
+.skill-tiles img { flex: none; width: 34px; height: 34px; padding: 7px; border-radius: 9px; background: #f3f6fb; }
+.skill-tiles b { display: block; font-size: .9rem; font-weight: 700; line-height: 1.3; }
+.skill-tiles span { display: block; font-size: .78rem; line-height: 1.45; color: var(--muted); }
 
 /* projects */
 .filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
@@ -456,8 +459,6 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; font-size
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 8px; }
   .grid { grid-template-columns: minmax(0, 1fr); }
   .skills { grid-template-columns: minmax(0, 1fr); }
-  .skill-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .skill-tiles img { width: 48px; height: 48px; padding: 10px; }
   .checks { grid-template-columns: minmax(0, 1fr); }
   .profile-card { padding: 32px 24px 28px; }
   .profile-pin { right: 8px; }
