@@ -230,7 +230,7 @@
       '  float nh = max(dot(n, normalize(L + vec3(0.0, 0.0, 1.0))), 0.0);',
       '  col += vec3(0.8, 0.92, 1.0) * (pow(nh, 70.0) * 0.9 + pow(nh, 10.0) * 0.12) * (1.0 - land) * (1.0 - ice) * day * (1.0 - cl) * (1.0 - ta);',
       '  float city = smoothstep(0.62, 0.85, noise(w * 70.0)) * smoothstep(0.35, 0.6, fbm3(w * 9.0 + 2.0));',
-      '  col += vec3(0.35, 0.9, 1.0) * city * land * (1.0 - ice) * (1.0 - day) * (1.0 - cl) * (1.0 - ta) * 1.3;',
+      '  col += vec3(0.35, 0.9, 1.0) * city * land * (1.0 - ice) * smoothstep(0.35, 0.95, n.z) * (1.0 - cl) * (1.0 - ta) * 1.5;',
       '  col += vec3(0.02, 0.05, 0.16) * (1.0 - day);',
       '  col = mix(col, vec3(0.82, 0.93, 1.0) * (0.1 + 1.15 * max(ndl, 0.0) * day) + vec3(0.03, 0.06, 0.16), cl);',
       '  vec3 atm = mix(vec3(0.62, 0.5, 1.0), sky, smoothstep(-0.05, 0.35, ndl));',
@@ -526,6 +526,7 @@
     }
     fit();
     if (gl) (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(drawDecal);
+    if (gl && document.fonts) document.fonts.addEventListener('loadingdone', drawDecal);
     window.addEventListener('resize', fit);
     window.addEventListener('load', fit);
 
@@ -601,6 +602,7 @@
   }
   bendText();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(bendText);
+  if (document.fonts) document.fonts.addEventListener('loadingdone', bendText);
 
   // projects: filter by area
   var fbtns = document.querySelectorAll('.filters button');
