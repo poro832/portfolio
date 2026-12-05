@@ -107,7 +107,7 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: .86em; backgro
   color: var(--acc-ink); background: var(--acc-soft); border: 1px solid rgba(77, 141, 255, .35);
 }
 .hero-name {
-  margin-top: 22px; font-size: clamp(2.8rem, 5.4vw, 4.4rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.12;
+  margin-top: 22px; font-size: clamp(1.9rem, 3.5vw, 2.9rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.28; word-break: keep-all;
   background: linear-gradient(180deg, #ffffff 25%, #a9c6ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 0 26px rgba(77, 141, 255, .35));
 }
@@ -115,7 +115,6 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: .86em; backgro
 .typed { background: linear-gradient(90deg, var(--acc), var(--acc-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .caret { display: inline-block; width: 2px; height: 1.05em; background: var(--acc-2); margin-left: 3px; vertical-align: -0.15em; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-.hero-line { margin-top: 18px; font-size: 1.05rem; color: var(--muted); }
 .hero-cta { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px; }
 
 .orbit { position: relative; z-index: 1; height: 700px; }
