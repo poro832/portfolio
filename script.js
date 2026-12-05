@@ -425,7 +425,7 @@
     var TINTS = ['219, 232, 255', '219, 232, 255', '190, 228, 255', '159, 230, 255', '201, 184, 255'];
     function buildSky() {
       if (!sg) return;
-      var hr = hero.getBoundingClientRect(), orr = orbit.getBoundingClientRect(), copy = document.querySelector('.hero-copy').getBoundingClientRect();
+      var hr = hero.getBoundingClientRect(), orr = stage.getBoundingClientRect(), copy = document.querySelector('.hero-copy').getBoundingClientRect();
       skyW = hr.width; skyH = hr.height;
       skyCx = orr.left + orr.width / 2 - hr.left; skyCy = orr.top + orr.height / 2 - hr.top;
       skyDpr = Math.min(1.5, window.devicePixelRatio || 1);

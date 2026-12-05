@@ -117,9 +117,9 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: .86em; backgro
 @keyframes blink { 50% { opacity: 0; } }
 .hero-cta { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px; }
 
-.orbit { position: relative; z-index: 1; height: 700px; }
+.orbit { position: relative; z-index: 1; height: 560px; --cy: 41%; }
 .orbit::before, .orbit::after {
-  content: ""; position: absolute; left: 50%; top: 50%; border-radius: 50%; pointer-events: none;
+  content: ""; position: absolute; left: 50%; top: var(--cy); border-radius: 50%; pointer-events: none;
 }
 .orbit::before {
   width: 1100px; height: 1100px; margin: -550px;
@@ -133,7 +133,7 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: .86em; backgro
 }
 @keyframes glow { 50% { opacity: .55; } }
 .orbit-stage {
-  position: absolute; left: 50%; top: 50%; width: 0; height: 0; isolation: isolate;
+  position: absolute; left: 50%; top: var(--cy); width: 0; height: 0; isolation: isolate;
   transform: scale(var(--k, 1));
 }
 .trail { position: absolute; left: -480px; top: -260px; width: 960px; height: 520px; pointer-events: none; }
@@ -274,7 +274,8 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; font-size
 }
 .filters button:hover { color: var(--text); border-color: var(--acc); }
 .filters button[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: #fff; }
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+.grid .proj { flex: 0 0 calc((100% - 44px) / 3); min-width: 0; }
 .proj { display: flex; flex-direction: column; border-radius: var(--radius); overflow: hidden; background: var(--card); border: 1px solid var(--line); transition: transform .2s, border-color .2s, box-shadow .2s; }
 .proj:hover { transform: translateY(-4px); border-color: rgba(77, 141, 255, .45); box-shadow: 0 24px 50px -30px rgba(77, 141, 255, .55); }
 .proj[hidden] { display: none; }
@@ -432,8 +433,9 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; font-size
 /* responsive */
 @media (max-width: 1024px) {
   .hero-in { grid-template-columns: minmax(0, 1fr); }
-  .orbit { height: 620px; }
-  .skills, .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .orbit { height: 620px; --cy: 50%; }
+  .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid .proj { flex-basis: calc((100% - 22px) / 2); }
   .about, .dd-pane, .contact { grid-template-columns: minmax(0, 1fr); }
   .profile { max-width: 520px; }
 }
@@ -456,7 +458,7 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; font-size
   .orbit::before { width: 440px; height: 440px; margin: -220px; }
   .orbit::after { width: 240px; height: 240px; margin: -120px; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 8px; }
-  .grid { grid-template-columns: minmax(0, 1fr); }
+  .grid .proj { flex-basis: 100%; }
   .skills { grid-template-columns: minmax(0, 1fr); }
   .checks { grid-template-columns: minmax(0, 1fr); }
   .profile-card { padding: 32px 24px 28px; }
