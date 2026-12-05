@@ -107,7 +107,7 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: .86em; backgro
   color: var(--acc-ink); background: var(--acc-soft); border: 1px solid rgba(77, 141, 255, .35);
 }
 .hero-name {
-  margin-top: 22px; font-size: clamp(1.9rem, 3.5vw, 2.9rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.28; word-break: keep-all;
+  margin-top: 22px; font-size: clamp(1.9rem, 3.2vw, 2.6rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.28; word-break: keep-all;
   background: linear-gradient(180deg, #ffffff 25%, #a9c6ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 0 26px rgba(77, 141, 255, .35));
 }

@@ -40,13 +40,12 @@
   if (typed && !reduce) {
     var w = 0, n = words[0].length, back = false;
     (function tick() {
+      if (back && n === 0) { back = false; w = (w + 1) % words.length; n = 1; }
       var word = words[w];
       typed.textContent = word.slice(0, n);
       var wait = back ? 55 : 110;
       if (!back && n === word.length) { back = true; wait = 1800; }
-      else if (back && n === 0) { back = false; w = (w + 1) % words.length; wait = 300; }
       n += back ? -1 : 1;
-      if (back && n < 0) n = 0;
       setTimeout(tick, wait);
     })();
   }
@@ -65,7 +64,7 @@
       { r: 395, tilt: 71, roll: 10, period: 44, dir: -1, aMin: 0.88, aMax: 0.97, eMax: 0.19, rgb: '54, 194, 240', trailMs: 4100 }
     ];
     var sats = Array.prototype.slice.call(stage.querySelectorAll('.sat')).map(function (el) {
-      return { el: el, ring: rings[+el.dataset.ring] };
+      return { el: el, ring: rings[+el.dataset.ring], half: el.offsetWidth / 2, fade: 1 };
     });
     // the planet is a small Earth: every project is a continent, drawn on a canvas each frame as
     // the globe turns on a 23.4° axis — land bends at the rim and slips round the back
@@ -502,10 +501,18 @@
         var k = (q.d + 1) / 2;
         var scale = 0.48 + 0.74 * k;
         s.el.style.transform = 'translate(' + q.x.toFixed(1) + 'px,' + q.y.toFixed(1) + 'px) scale(' + scale.toFixed(3) + ')';
-        s.el.style.opacity = (0.3 + 0.7 * k).toFixed(3);
         s.el.style.setProperty('--lift', Math.max(0, q.d).toFixed(2));
         s.el.style.zIndex = q.d < 0 ? -1 - Math.round(-q.d * 9) : 5 + Math.round(q.d * 10);
-        s.d = q.d;
+        s.d = q.d; s.x = q.x; s.y = q.y; s.sc = scale; s.k = k;
+      });
+      sats.forEach(function (s) {
+        var hid = sats.some(function (o) {
+          if (o.d <= s.d) return false;
+          var dx = o.x - s.x, dy = o.y - s.y, r = 0.85 * (o.half * o.sc + s.half * s.sc);
+          return dx * dx + dy * dy < r * r;
+        });
+        s.fade += ((hid ? 0.15 : 1) - s.fade) * (t ? ease : 1);
+        s.el.style.opacity = ((0.3 + 0.7 * s.k) * s.fade).toFixed(3);
       });
       drawTrails(t);
       var spin = (t / 1000) * (Math.PI * 2 / SPIN);
@@ -513,7 +520,7 @@
       lands.forEach(function (L) {
         var q = onSphere(L.lon, L.lat, spin);
         var x = q.x * R, y = q.y * R;
-        L.fade += ((overText(x, y, L.hw) ? 0.12 : 1) - L.fade) * (t ? ease : 1);
+        L.fade += ((overText(x, y, L.hw) ? 0 : 1) - L.fade) * (t ? ease : 1);
         var seen = smooth(0.2, 0.55, q.z) * L.fade;
         L.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
         L.el.style.opacity = seen.toFixed(3);
