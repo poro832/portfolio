@@ -43,8 +43,8 @@
       if (back && n === 0) { back = false; w = (w + 1) % words.length; n = 1; }
       var word = words[w];
       typed.textContent = word.slice(0, n);
-      var wait = back ? 55 : 110;
-      if (!back && n === word.length) { back = true; wait = 1800; }
+      var wait = back ? 85 : 170;
+      if (!back && n === word.length) { back = true; wait = 3000; }
       n += back ? -1 : 1;
       setTimeout(tick, wait);
     })();
