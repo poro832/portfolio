@@ -754,6 +754,30 @@
       '<span>' + esc(d.summary || '') + '</span>' +
       (due ? '<span class="due">마감 <b>' + esc(due.date) + '</b>' + (due.urgency === 'high' ? ' · 급함' : '') + '</span>' : '<span class="due">마감일 없음 · 화면 구조는 그대로</span>');
   }
+  var clipIo = 'IntersectionObserver' in window && new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { en.target.inView = en.isIntersecting; runClip(en.target); });
+  });
+  function runClip(v) { if (v.inView && !v.held) v.play().catch(function () {}); else v.pause(); }
+  document.querySelectorAll('.proj-img video').forEach(function (v) {
+    var btn = v.nextElementSibling;
+    v.held = reduce;
+    btn.setAttribute('aria-pressed', String(reduce));
+    btn.addEventListener('click', function () { v.held = !v.held; btn.setAttribute('aria-pressed', String(v.held)); runClip(v); });
+    if (clipIo) clipIo.observe(v);
+  });
+
+  var vm = document.getElementById('vmodal'), vframe = vm.querySelector('.vmodal-frame');
+  document.querySelectorAll('[data-video]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (!vm.showModal) return;
+      e.preventDefault();
+      vframe.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + a.dataset.video + '?autoplay=1&rel=0" title="시연 영상" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+      vm.showModal();
+    });
+  });
+  vm.addEventListener('click', function (e) { if (e.target === vm || e.target.closest('.vmodal-x')) vm.close(); });
+  vm.addEventListener('close', function () { vframe.innerHTML = ''; });
+
   var ptabs = document.querySelectorAll('.ptabs button');
   ptabs.forEach(function (btn) {
     btn.addEventListener('click', function () {
