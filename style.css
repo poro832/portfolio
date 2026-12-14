@@ -280,6 +280,8 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; font-size
 .proj { display: flex; flex-direction: column; border-radius: var(--radius); overflow: hidden; background: var(--card); border: 1px solid var(--line); transition: transform .2s, border-color .2s, box-shadow .2s; }
 .proj:hover { transform: translateY(-4px); border-color: rgba(77, 141, 255, .45); box-shadow: 0 24px 50px -30px rgba(77, 141, 255, .55); }
 .proj[hidden] { display: none; }
+.more-btn { display: flex; margin: 36px auto 0; background: none; }
+.more-btn[hidden] { display: none; }
 .proj-img { position: relative; aspect-ratio: 16 / 10; background: var(--card-2); overflow: hidden; }
 .proj-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
 .proj:hover .proj-img img { transform: scale(1.04); }

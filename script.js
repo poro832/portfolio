@@ -660,13 +660,18 @@
   // projects: filter by area
   var fbtns = document.querySelectorAll('.filters button');
   var cards = document.querySelectorAll('.proj');
-  fbtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var f = btn.dataset.f;
-      fbtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-      cards.forEach(function (c) { c.hidden = f !== 'all' && (' ' + c.dataset.cat + ' ').indexOf(' ' + f + ' ') === -1; });
-    });
+  var more = document.getElementById('more');
+  function filter(f) {
+    fbtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.f === f)); });
+    cards.forEach(function (c) { c.hidden = f !== 'all' && (' ' + c.dataset.cat + ' ').indexOf(' ' + f + ' ') === -1; });
+    more.hidden = f !== 'main';
+  }
+  fbtns.forEach(function (btn) { btn.addEventListener('click', function () { filter(btn.dataset.f); }); });
+  more.addEventListener('click', function () {
+    filter('all');
+    document.querySelector('.proj:not([data-cat~="main"]) a').focus({ preventScroll: true });
   });
+  filter('main');
 
   // deep dive: tabs, arrow keys move between them
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.dd-tabs [role="tab"]'));
