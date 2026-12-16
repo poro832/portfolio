@@ -34,7 +34,7 @@
     document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
   }
 
-  // home: the word before "서비스를 만듭니다" types itself in and out
+  // home: the word before "서비스 개발" types itself in and out
   var typed = document.querySelector('.typed');
   var words = ['음성 AI', '문서 AI', 'LLM 기반', '검증 가능한'];
   if (typed && !reduce) {
