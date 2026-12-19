@@ -13,6 +13,8 @@
   function setMenu(open) { menu.setAttribute('aria-expanded', String(open)); nav.classList.toggle('open', open); }
   menu.addEventListener('click', function () { setMenu(menu.getAttribute('aria-expanded') !== 'true'); });
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); } });
+  document.addEventListener('focusin', function (e) { if (nav.classList.contains('open') && !top.contains(e.target)) setMenu(false); });
 
   // nav marks the section in view
   var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
@@ -20,10 +22,10 @@
     var seen = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
-        links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); });
+        links.forEach(function (a) { a.classList.toggle('on', (a.getAttribute('href') === '#' + en.target.id || a.getAttribute('href') === en.target.id + '.html')); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    links.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s) seen.observe(s); });
+    links.forEach(function (a) { var h = a.getAttribute('href'), s = h[0] === '#' ? document.querySelector(h) : document.getElementById(h.replace('.html', '')); if (s) seen.observe(s); });
   }
 
   // sections rise in as they arrive
@@ -55,7 +57,7 @@
   // large, bright and over it. The pointer leans the rings a little.
   var orbit = document.querySelector('.orbit');
   var stage = document.querySelector('.orbit-stage');
-  var hero = document.querySelector('.hero');
+  var hero = document.querySelector('.hero, .atlas-map, .doc-hero');
   if (orbit && stage) {
     root.classList.add('orbit-on');
     var D = Math.PI / 180;
@@ -192,7 +194,7 @@
       '  if (r >= 1.0) { gl_FragColor = outside; return; }',
       '  vec3 n = vec3(p, sqrt(max(1.0 - r * r, 0.0)));',
       '  vec3 w = uInv * n; vec4 m = map(w);',
-      '  float edge = m.g + (fbm(w * 13.0) - 0.47) * 0.45; float land = smoothstep(0.46, 0.54, edge); float ndl = dot(n, L); float day = smoothstep(-0.3, 0.4, ndl); float lat = abs(w.y);',
+      '  float edge = m.r + (fbm(w * 13.0) - 0.47) * 0.26; float land = smoothstep(0.46, 0.54, edge); float ndl = dot(n, L); float day = smoothstep(-0.3, 0.4, ndl); float lat = abs(w.y);',
       '  vec3 ns = n; float h0 = 0.0;',
       '  if (m.g > 0.45) {',
       '    vec3 t1 = normalize(cross(w, abs(w.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0))); vec3 t2 = cross(w, t1);',
@@ -296,7 +298,9 @@
         var aLoc = gl.getAttribLocation(prog, 'a');
         gl.enableVertexAttribArray(aLoc); gl.vertexAttribPointer(aLoc, 2, gl.FLOAT, false, 0, 0);
         gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, landMap());
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+        var shapeMap = new Image(), upMap = function (img) { gl.activeTexture(gl.TEXTURE0); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); };
+        shapeMap.onload = function () { upMap(shapeMap); }; shapeMap.onerror = function () { upMap(landMap()); }; shapeMap.src = 'img/map/mask.webp';
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
@@ -425,7 +429,7 @@
     var TINTS = ['219, 232, 255', '219, 232, 255', '190, 228, 255', '159, 230, 255', '201, 184, 255'];
     function buildSky() {
       if (!sg) return;
-      var hr = hero.getBoundingClientRect(), orr = stage.getBoundingClientRect(), copy = document.querySelector('.hero-copy').getBoundingClientRect();
+      var hr = hero.getBoundingClientRect(), orr = stage.getBoundingClientRect(), copy = document.querySelector('.hero-copy, .stop .in, .doc-hero h1').getBoundingClientRect();
       skyW = hr.width; skyH = hr.height;
       skyCx = orr.left + orr.width / 2 - hr.left; skyCy = orr.top + orr.height / 2 - hr.top;
       skyDpr = Math.min(1.5, window.devicePixelRatio || 1);
@@ -439,7 +443,7 @@
         if (x < textRight && y < textBottom) keep *= 0.3;
         if (rnd() > keep) continue;
         var big = rnd() < 0.035;
-        stars.push({ x: x, y: y, r: big ? 1.3 + rnd() * 0.6 : 0.35 + rnd() * rnd() * 1.05, a: 0.3 + rnd() * 0.7,
+        stars.push({ x: x, y: y, r: big ? 1.3 + rnd() * 0.6 : 0.35 + rnd() * rnd() * 1.05, a: (0.3 + rnd() * 0.7) * Math.min(1, (skyH - y) / 240),
           tw: 0.6 + rnd() * 1.8, ph: rnd() * 6.28, z: 0.2 + rnd() * 0.8, c: TINTS[Math.floor(rnd() * TINTS.length)], big: big });
       }
     }
@@ -490,7 +494,18 @@
       return false;
     }
 
-    var lastT = 0;
+    var lastT = 0, spinAt = 0, spinT = 0, aimed = null;
+    function turn(t) {
+      var dt = Math.max(0, Math.min(100, t - spinT)); spinT = t;
+      if (!aimed) return spinAt += dt / 1000 * (Math.PI * 2 / SPIN);
+      var full = Math.PI * 2, d = (((-aimed.lon - spinAt) % full) + full * 1.5) % full - Math.PI;
+      return spinAt += reduce ? d : d * (1 - Math.exp(-dt / 420));
+    }
+    function aim(id) {
+      aimed = lands.filter(function (L) { return L.el.dataset.id === id; })[0] || null;
+      lands.forEach(function (L) { L.el.classList.toggle('on', L === aimed); });
+      if (reduce) frame(lastT);
+    }
     function frame(t) {
       var ease = 1 - Math.exp(-Math.max(0, Math.min(1000, t - lastT)) / 90);
       lastT = t;
@@ -515,12 +530,13 @@
         s.el.style.opacity = ((0.3 + 0.7 * s.k) * s.fade).toFixed(3);
       });
       drawTrails(t);
-      var spin = (t / 1000) * (Math.PI * 2 / SPIN);
+      var spin = turn(t);
       if (gl) drawGL(spin, t / 1000); else drawEarth(spin);
       lands.forEach(function (L) {
         var q = onSphere(L.lon, L.lat, spin);
         var x = q.x * R, y = q.y * R;
-        L.fade += ((overText(x, y, L.hw) ? 0 : 1) - L.fade) * (t ? ease : 1);
+        if (L === aimed && y > 0) y = Math.max(y, 122);
+        L.fade += ((L !== aimed && overText(x, y, L.hw) ? 0 : 1) - L.fade) * (t ? ease : 1);
         var seen = smooth(0.2, 0.55, q.z) * L.fade;
         L.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
         L.el.style.opacity = seen.toFixed(3);
@@ -562,6 +578,19 @@
     }
     window.addEventListener('resize', fit);
     window.addEventListener('load', fit);
+
+    if (stage.dataset.aim) aim(stage.dataset.aim);
+    var stops = document.querySelectorAll('.stop[data-stop]'), rail = document.querySelectorAll('.atlas-rail a');
+    if (stops.length && 'IntersectionObserver' in window) {
+      var watch = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var id = en.target.dataset.stop; aim(id);
+          rail.forEach(function (a) { var on = a.dataset.land === id; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+        });
+      }, { rootMargin: window.matchMedia('(max-width: 860px)').matches ? '-70% 0px -29% 0px' : '-50% 0px -49% 0px' });
+      stops.forEach(function (el) { watch.observe(el); });
+    }
 
     if (!reduce) {
       var running = false, prevT = 0, slow = 0;
@@ -656,22 +685,6 @@
       done(ok);
     });
   });
-
-  // projects: filter by area
-  var fbtns = document.querySelectorAll('.filters button');
-  var cards = document.querySelectorAll('.proj');
-  var more = document.getElementById('more');
-  function filter(f) {
-    fbtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.f === f)); });
-    cards.forEach(function (c) { c.hidden = f !== 'all' && (' ' + c.dataset.cat + ' ').indexOf(' ' + f + ' ') === -1; });
-    more.hidden = f !== 'main';
-  }
-  fbtns.forEach(function (btn) { btn.addEventListener('click', function () { filter(btn.dataset.f); }); });
-  more.addEventListener('click', function () {
-    filter('all');
-    document.querySelector('.proj:not([data-cat~="main"]) a').focus({ preventScroll: true });
-  });
-  filter('main');
 
   // deep dive: tabs, arrow keys move between them
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.dd-tabs [role="tab"]'));
@@ -782,7 +795,7 @@
 
   // contact: a static page can't send mail, so the form fills in the reader's mail app
   var form = document.getElementById('mailform');
-  form.addEventListener('submit', function (e) {
+  if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     var f = form.elements;
     var who = [f.name.value.trim(), f.org.value.trim()].filter(Boolean).join(' · ');

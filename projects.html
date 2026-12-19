@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프로젝트 8개 | 이동찬</title>
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305070d'/%3E%3Ctext x='16' y='21' font-size='12' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%234d8dff'%3EDC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- web fonts load without holding up the page; until they arrive the system font stands in -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+</noscript>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="pages.css">
+<link rel="preload" as="image" href="img/map/mask.webp">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="index.html">Dongchan<b>Lee</b></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav"><span class="sr">메뉴</span><i></i><i></i><i></i></button>
+    <nav class="nav" id="nav" aria-label="메뉴"><a href="index.html#home">Home</a><a href="index.html#about">About Me</a><a href="projects.html" class="on" aria-current="page">Projects</a><a href="index.html#skills">Skills</a><a href="about.html#experience">Experience</a><a href="index.html#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="atlas" id="projects" aria-labelledby="projects-h">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h1 id="projects-h">My <em>Projects</em></h1><p>AI 서비스, 클라우드, 프론트엔드 프로젝트 8개</p></div>
+    <div class="atlas-g">
+      <div class="atlas-track">
+    <article class="stop land" data-stop="nulbom" id="p-nulbom">
+      <figure class="shot"><img src="img/t-nulbom.jpg" alt="늘봄 보호자 앱의 주간 감정 추이 화면" width="640" height="400" loading="lazy"></figure>
+        <div class="in">
+        <h2>늘봄</h2><p>AI 안부 전화</p>
+        <p class="say">AI가 어르신께 안부 전화를 걸고, 위험 신호를 보호자에게 전달.</p>
+        <dl class="spec"><dt>기간</dt><dd>2026.9 ~ 11</dd><dt>기여</dt><dd>55%, 화면은 팀원</dd><dt>기술</dt><dd>Python, FastAPI, CLOVA, Prosody, PostgreSQL, EC2</dd><dt>수상</dt><dd>AI 융합 학술대회 추계 최우수상</dd></dl>
+        <ul class="spots"><li><b>점수는 규칙으로</b>통화에서 잰 지표 4개를 식으로 계산. LLM 미사용.</li><li><b>음성 비용 5분의 1</b>월 약 99,000원에서 19,800원으로.</li><li><b>100번 분석, 같은 점수</b>같은 녹음은 언제나 같은 결과.</li></ul>
+        <div class="lns"><a class="ln ln-go" href="nulbom.html">상세 페이지</a><a class="ln" href="nulbom.html#arch">아키텍처</a><a class="ln" href="https://youtu.be/PaxMyy-Oqsw" data-video="PaxMyy-Oqsw">시연 영상</a><a class="ln" href="https://github.com/poro832/Neulbom" target="_blank" rel="noopener">GitHub</a><a class="ln" href="https://app.notion.com/p/428eba7c1614812cb2d8c92388f83d76" target="_blank" rel="noopener">설계 문서</a></div>
+      </div>
+    </article>
+    <article class="stop land" data-stop="littleboss" id="p-littleboss">
+      <figure class="shot"><img src="img/t-littleboss.jpg" alt="LittleBoss 첫 화면" width="640" height="400" loading="lazy"></figure>
+        <div class="in">
+        <h2>LittleBoss</h2><p>AI 행정 비서</p>
+        <p class="say">업로드한 문서에서 마감일, 필요 서류, 일정을 추출해 캘린더로 정리.</p>
+        <dl class="spec"><dt>기간</dt><dd>2026.3 ~ 6, 9월 UI 재설계</dd><dt>기여</dt><dd>45%, 시안은 팀원</dd><dt>기술</dt><dd>Bedrock, Textract, Lambda, S3, React</dd><dt>수상</dt><dd>AI 융합 학술대회 춘계 최우수상</dd></dl>
+        <ul class="spots"><li><b>응답 3단계 복구</b>모델 응답이 깨져도 화면은 그대로.</li><li><b>업로드 50MB</b>S3에 바로 올려 API Gateway 10MB 제한을 피함.</li><li><b>마감 7·3·1일 전 알림</b>매일 09시에 한 번 훑어 해당 문서만 발송.</li></ul>
+        <div class="lns"><a class="ln ln-go" href="littleboss.html">상세 페이지</a><a class="ln" href="littleboss.html#arch">아키텍처</a><a class="ln" href="https://youtu.be/yUhOGkDnDSo" data-video="yUhOGkDnDSo">시연 영상</a><a class="ln" href="https://poro832.github.io/little-boss/" target="_blank" rel="noopener">데모</a><a class="ln" href="https://github.com/poro832/little-boss" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+    </article>
+    <article class="stop land" data-stop="studyreel" id="p-studyreel">
+      <figure class="shot"><img src="img/t-studyreel.jpg" alt="StudyReel 관심 분야 선택 화면" width="640" height="400" loading="lazy"></figure>
+        <div class="in">
+        <h2>StudyReel</h2><p>교육용 쇼츠 피드</p>
+        <p class="say">Gemini 토큰 한도 실측 후 Shorts 피드로 전환한 학습 앱.</p>
+        <dl class="spec"><dt>기간</dt><dd>2026.4 ~ 6</dd><dt>기여</dt><dd>개인 개발</dd><dt>기술</dt><dd>Flutter, Firebase, Gemini, YouTube API</dd></dl>
+        <ul class="spots"><li><b>토큰 한도 실측</b>한도를 직접 재 보고 구조 변경을 결정.</li><li><b>결정 기록 5건</b>무엇을 왜 골랐는지 ADR로 보존.</li><li><b>테스트 61개</b></li></ul>
+        <div class="lns"><a class="ln ln-go" href="#how">자세히</a><a class="ln" href="https://poro832.github.io/studyreel-final/app/" target="_blank" rel="noopener">앱 소개</a><a class="ln" href="https://github.com/poro832/StudyReel" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+    </article>
+    <article class="stop land" data-stop="keel" id="p-keel">
+      <figure class="shot"><img src="img/t-keel.jpg" alt="Keel의 버그 수정 경로 안내 화면" width="640" height="400" loading="lazy"></figure>
+        <div class="in">
+        <h2>Keel</h2><p>에이전트 작업 규칙</p>
+        <p class="say">범위 정지, 가설 하나, 증거 인용 규칙을 Claude Code에 적용하는 플러그인.</p>
+        <dl class="spec"><dt>기간</dt><dd>2026.4</dd><dt>기여</dt><dd>개인 개발, MIT 공개</dd><dt>기술</dt><dd>Claude Code 스킬과 훅</dd></dl>
+        <ul class="spots"><li><b>범위 밖이면 정지</b>요청에 없는 파일을 건드리기 전에 멈춤.</li><li><b>가설은 하나</b>한 번에 하나만 세우고 시험.</li><li><b>증거 없이 완료 없음</b>명령 출력을 인용해야 완료로 인정.</li></ul>
+        <div class="lns"><a class="ln ln-go" href="#how">자세히</a><a class="ln" href="https://github.com/poro832/Keel" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+    </article>
+    <article class="stop land" data-stop="3dayofai" id="p-3dayofai">
+      <div class="logos2"><img src="img/tech/streamlit.svg" alt="" width="52" height="52"><img src="img/tech/snowflake.svg" alt="" width="52" height="52"></div>
+        <div class="in">
+        <h2>3DayOfAI</h2><p>AI 실습 과정</p>
+        <p class="say">30일 과정을 3일로 재구성. 문제와 정답 짝으로 설계한 실습 32개.</p>
+        <dl class="spec"><dt>기간</dt><dd>2026.1 ~ 2</dd><dt>역할</dt><dd>NxtCloud 교육 인턴</dd><dt>기술</dt><dd>Streamlit, Snowflake Cortex, Python</dd></dl>
+        <ul class="spots"><li><b>30일을 3일로</b>날짜별 순서를 다시 정함.</li><li><b>실습 32개</b>코드 일부를 비운 문제와 완성된 정답.</li><li><b>챗봇, RAG, 에이전트</b>챗봇에서 시작해 에이전트까지 이어지는 순서.</li></ul>
+        <div class="lns"><a class="ln ln-go" href="#how">자세히</a><a class="ln" href="https://github.com/poro832/3DayOfAI" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+    </article>
+    <article class="stop land" data-stop="localarchive" id="p-localarchive">
+      <div class="logos2"><img src="img/tech/aws.svg" alt="" width="52" height="52"><img src="img/tech/chartdotjs.svg" alt="" width="52" height="52"></div>
+        <div class="in">
+        <h2>LocalArchive</h2><p>AWS 운영 모니터링</p>
+        <p class="say">CloudWatch 알람 6종과 SNS 장애 메일, 지표를 보여 주는 운영현황 페이지.</p>
+        <dl class="spec"><dt>기간</dt><dd>2026.7 ~ 9</dd><dt>역할</dt><dd>교수님 회사 의뢰, 1인</dd><dt>기술</dt><dd>CloudWatch, SNS, IAM, Chart.js</dd></dl>
+        <ul class="spots"><li><b>알람 6종</b>CloudWatch로 운영 상태를 감시.</li><li><b>장애 메일</b>SNS로 바로 전송.</li><li><b>운영현황 페이지</b>Chart.js로 지표를 한 화면에 표시.</li></ul>
+        <p class="lns proj-private">의뢰 작업, 코드 비공개</p>
+      </div>
+    </article>
+    <article class="stop land" data-stop="flowtimer" id="p-flowtimer">
+      <figure class="shot"><img src="img/t-flowtimer.jpg" alt="FlowTimer 첫 화면: 소개 문구와 원형 타이머" width="640" height="400" loading="lazy"></figure>
+        <div class="in">
+        <h2>FlowTimer</h2><p>집중 타이머</p>
+        <p class="say">웹, Windows 앱, Chrome 확장이 하나의 타이머 코어를 공유.</p>
+        <dl class="spec"><dt>기간</dt><dd>2026.3 ~ 6</dd><dt>기여</dt><dd>개인 개발</dd><dt>기술</dt><dd>JavaScript, Electron, Web Audio, Jest</dd></dl>
+        <ul class="spots"><li><b>코어 하나, 환경 셋</b>웹, Windows 앱, Chrome 확장이 같은 코어를 공유.</li><li><b>Jest 테스트 52개</b></li></ul>
+        <div class="lns"><a class="ln ln-go" href="https://poro832.github.io/FlowTimer/" target="_blank" rel="noopener">데모</a><a class="ln" href="https://github.com/poro832/FlowTimer" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+    </article>
+    <article class="stop land" data-stop="yourconnect" id="p-yourconnect">
+      <div class="logos2"><img src="img/tech/react.svg" alt="" width="52" height="52"><img src="img/tech/javascript.svg" alt="" width="52" height="52"></div>
+        <div class="in">
+        <h2>YourConnect</h2><p>AI 채용 추천</p>
+        <p class="say">로그인, 프로필, 멘토링, 스펙 화면 React 개발 및 API 연동.</p>
+        <dl class="spec"><dt>기간</dt><dd>2025.9 ~ 2026.6</dd><dt>기여</dt><dd>약 50%, 프론트엔드</dd><dt>기술</dt><dd>React, JavaScript, Django REST API</dd></dl>
+        <ul class="spots"><li><b>창업경진대회 우수상</b>교내 대회 수상작.</li><li><b>화면 4종 개발</b>로그인, 프로필, 멘토링, 스펙.</li><li><b>REST API 연동</b></li></ul>
+        <div class="lns"><a class="ln ln-go" href="https://github.com/2025-CAPSTONEpj/YourConnect" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+    </article>
+      </div>
+      <aside class="atlas-map"><div class="orbit" aria-hidden="true">
+    <div class="orbit-stage" aria-hidden="true">
+      <canvas class="trail trail-back"></canvas>
+      <div class="planet">
+        <div class="globe3d">
+          <div class="orb"><canvas class="earth" width="700" height="700"></canvas></div><canvas class="earth-gl"></canvas>
+          <div class="planet-mark"><span class="orb-mark">DC</span><svg class="orb-sub" viewBox="0 0 350 350"><defs><path id="orb-arc" d="M 52 240 A 150 62 0 0 0 298 240"/></defs><text text-anchor="middle"><textPath href="#orb-arc" startOffset="50%">AI SERVICE DEVELOPER</textPath></text></svg></div>
+        </div>
+      </div>
+      <span class="city" data-id="nulbom" data-lon="1.5" data-lat="22" data-size="29" data-tone="0"><b>늘봄</b></span>
+      <span class="city" data-id="littleboss" data-lon="86" data-lat="24" data-size="23" data-tone="1"><b>LittleBoss</b></span>
+      <span class="city" data-id="studyreel" data-lon="170" data-lat="22" data-size="22" data-tone="2"><b>StudyReel</b></span>
+      <span class="city" data-id="keel" data-lon="243" data-lat="-40" data-size="20" data-tone="0"><b>Keel</b></span>
+      <span class="city" data-id="3dayofai" data-lon="252" data-lat="22" data-size="21" data-tone="1"><b>3DayOfAI</b></span>
+      <span class="city" data-id="localarchive" data-lon="156" data-lat="-40" data-size="19" data-tone="2"><b>LocalArchive</b></span>
+      <span class="city" data-id="flowtimer" data-lon="344" data-lat="-40" data-size="19" data-tone="1"><b>FlowTimer</b></span>
+      <span class="city" data-id="yourconnect" data-lon="68" data-lat="-40" data-size="20" data-tone="2"><b>YourConnect</b></span>
+      <canvas class="trail trail-front"></canvas>
+      <span class="sat sat-ai" data-ring="0" title="Amazon Bedrock"><img src="img/tech/aws.svg" alt="" width="30" height="30"></span>
+      <span class="sat sat-ai" data-ring="0" title="Claude"><img src="img/tech/claude.svg" alt="" width="30" height="30"></span>
+      <span class="sat sat-ai" data-ring="0" title="Gemini"><img src="img/tech/googlegemini.svg" alt="" width="30" height="30"></span>
+      <span class="sat sat-ai" data-ring="0" title="CLOVA"><img src="img/tech/naver.svg" alt="" width="30" height="30"></span>
+      <span class="sat sat-ai" data-ring="0" title="Snowflake Cortex"><img src="img/tech/snowflake.svg" alt="" width="30" height="30"></span>
+      <span class="sat sat-ai" data-ring="0" title="Streamlit"><img src="img/tech/streamlit.svg" alt="" width="30" height="30"></span>
+      <span class="sat sat-dev" data-ring="1" title="Python"><img src="img/tech/python.svg" alt="" width="26" height="26"></span>
+      <span class="sat sat-dev" data-ring="1" title="FastAPI"><img src="img/tech/fastapi.svg" alt="" width="26" height="26"></span>
+      <span class="sat sat-dev" data-ring="1" title="PostgreSQL"><img src="img/tech/postgresql.svg" alt="" width="26" height="26"></span>
+      <span class="sat sat-dev" data-ring="1" title="React"><img src="img/tech/react.svg" alt="" width="26" height="26"></span>
+      <span class="sat sat-dev" data-ring="1" title="Flutter"><img src="img/tech/flutter.svg" alt="" width="26" height="26"></span>
+      <span class="sat sat-dev" data-ring="1" title="Firebase"><img src="img/tech/firebase.svg" alt="" width="26" height="26"></span>
+      <span class="sat sat-dev" data-ring="1" title="GitHub Actions"><img src="img/tech/githubactions.svg" alt="" width="26" height="26"></span>
+      <span class="sat sat-dev" data-ring="1" title="Caddy"><img src="img/tech/caddy.svg" alt="" width="26" height="26"></span>
+    </div>
+    </div><nav class="atlas-rail" aria-label="프로젝트 바로 가기"><a href="#p-nulbom" data-land="nulbom">늘봄</a><a href="#p-littleboss" data-land="littleboss">LittleBoss</a><a href="#p-studyreel" data-land="studyreel">StudyReel</a><a href="#p-keel" data-land="keel">Keel</a><a href="#p-3dayofai" data-land="3dayofai">3DayOfAI</a><a href="#p-localarchive" data-land="localarchive">LocalArchive</a><a href="#p-flowtimer" data-land="flowtimer">FlowTimer</a><a href="#p-yourconnect" data-land="yourconnect">YourConnect</a></nav></aside>
+    </div>
+  </div>
+</section>
+<section class="blk" id="how" aria-label="Keel, StudyReel, 3DayOfAI 작업 방식"><div class="wrap under solo"><div class="dd-text">
+        <p class="dd-sum"><b>Keel · StudyReel · 3DayOfAI</b>Claude Code 작업 규칙 플러그인, 교육용 쇼츠 피드 앱, NxtCloud AI 실습 과정. 모두 1인 작업.</p>
+        <h3>AI의 답은<br>테스트로 끝까지 확인.</h3>
+        <ul class="points">
+          <li><b>Keel</b>경로 선언 · 범위 밖이면 정지 · 가설은 하나 · 명령 출력 없이는 ‘완료’ 없음.</li>
+          <li><b>StudyReel</b>Gemini 토큰 한도를 실측해 Shorts 피드로 전환하고 ADR로 기록. 규칙은 <code>AGENTS.md</code> 한 파일에.</li>
+          <li><b>3DayOfAI</b>30일 과정을 3일로. 챗봇 → RAG → 에이전트 실습 32개.</li>
+        </ul>
+      </div>
+      <figure class="win" data-cycle aria-label="에이전트와 일하는 규칙">
+        <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">에이전트와 일하는 규칙</span><span class="win-note">Keel · StudyReel · 3DayOfAI</span></div>
+        <div class="win-body">
+          <div class="cols">
+            <div class="wcol">
+              <p class="wcol-h">Keel · 작업 한 번</p>
+              <div class="wrow step"><span class="ck" aria-hidden="true"></span><span>경로 선언<code>Route: execute → review-verify</code></span></div>
+              <div class="wrow step"><span class="ck" aria-hidden="true"></span><span>계획은 네 줄<code>Files · Changes · Verification · Risk</code></span></div>
+              <div class="wrow step"><span class="ck" aria-hidden="true"></span><span>범위 정지<small>요청 밖 파일이면 멈춤</small></span></div>
+              <div class="wrow step"><span class="ck" aria-hidden="true"></span><span>가설은 하나<code>Hypothesis · Test · Result</code></span></div>
+              <div class="wrow step"><span class="ck" aria-hidden="true"></span><span>증거 인용<small>명령 출력 없이 ‘완료’ 없음</small></span></div>
+            </div>
+            <div class="wcol">
+              <p class="wcol-h">StudyReel · 결정 기록</p>
+              <ol class="adr">
+                <li class="step"><b>0001</b>Flutter 채택</li>
+                <li class="step"><b>0002</b>Firebase Auth + Firestore</li>
+                <li class="step"><b>0003</b>Cloud Functions 미사용</li>
+                <li class="step hot"><b>0004</b>Gemini 카드 → Shorts<small>토큰 한도 실측 데이터</small></li>
+                <li class="step"><b>0005</b>인앱 iframe 재생</li>
+              </ol>
+            </div>
+            <div class="wcol">
+              <p class="wcol-h">3DayOfAI · 실습 32개</p>
+              <div class="wrow step"><span class="ck" aria-hidden="true"></span><span>30일 과정 → 3일 과정<small>날짜별 순서를 다시 정함</small></span></div>
+              <div class="wrow step"><span class="ck" aria-hidden="true"></span><span>문제 (problems)<small>코드 일부를 비운 실습</small></span></div>
+              <div class="wrow step"><span class="ck" aria-hidden="true"></span><span>정답 (solutions)<small>같은 실습의 완성 코드</small></span></div>
+              <p class="days-cap step">챗봇 → RAG → 에이전트<br>Streamlit · Snowflake Cortex</p>
+            </div>
+          </div>
+          <p class="swipe-hint" aria-hidden="true">옆으로 넘겨 보기 →</p>
+        </div>
+      </figure></div></section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="index.html#home">Dongchan<b>Lee</b></a>
+    <div class="foot-links">
+      <a href="https://github.com/poro832" aria-label="GitHub"><img src="img/tech/github.svg" alt="" width="18" height="18"></a>
+      <a href="mailto:ldd0826@naver.com" aria-label="이메일"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v11H3z M3 7l9 6 9-6"/></svg></a>
+    </div>
+    <p>© 2026 이동찬</p>
+  </div>
+</footer>
+
+<dialog class="vmodal" id="vmodal" aria-label="시연 영상">
+  <button type="button" class="vmodal-x" aria-label="닫기">✕</button>
+  <div class="vmodal-frame"></div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>

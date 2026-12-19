@@ -25,24 +25,18 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </noscript>
-<link rel="stylesheet" href="style.css?v=20261216a">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="pages.css">
+<link rel="preload" as="image" href="img/map/mask.webp">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 
 <header class="top">
   <div class="top-in">
-    <a class="logo" href="#home">Dongchan<b>Lee</b></a>
+    <a class="logo" href="index.html">Dongchan<b>Lee</b></a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav"><span class="sr">메뉴</span><i></i><i></i><i></i></button>
-    <nav class="nav" id="nav" aria-label="섹션">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#deep-dive">Deep Dive</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <nav class="nav" id="nav" aria-label="메뉴"><a href="#home">Home</a><a href="#about">About Me</a><a href="projects.html">Projects</a><a href="#skills">Skills</a><a href="about.html#experience">Experience</a><a href="#contact">Contact</a></nav>
   </div>
 </header>
 
@@ -72,14 +66,14 @@
           <div class="planet-mark"><span class="orb-mark">DC</span><svg class="orb-sub" viewBox="0 0 350 350"><defs><path id="orb-arc" d="M 52 240 A 150 62 0 0 0 298 240"/></defs><text text-anchor="middle"><textPath href="#orb-arc" startOffset="50%">AI SERVICE DEVELOPER</textPath></text></svg></div>
         </div>
       </div>
-      <span class="city" data-lon="0" data-lat="20" data-size="38" data-tone="0"><b>늘봄</b></span>
-      <span class="city" data-lon="98" data-lat="36" data-size="40" data-tone="1"><b>LittleBoss</b></span>
-      <span class="city" data-lon="201" data-lat="11" data-size="29" data-tone="2"><b>StudyReel</b></span>
-      <span class="city" data-lon="251" data-lat="-37" data-size="20" data-tone="0"><b>Keel</b></span>
-      <span class="city" data-lon="279" data-lat="36" data-size="27" data-tone="1"><b>3DayOfAI</b></span>
-      <span class="city" data-lon="142" data-lat="-38" data-size="26" data-tone="2"><b>LocalArchive</b></span>
-      <span class="city" data-lon="329" data-lat="-40" data-size="19" data-tone="1"><b>FlowTimer</b></span>
-      <span class="city" data-lon="54" data-lat="-36" data-size="22" data-tone="2"><b>YourConnect</b></span>
+      <span class="city" data-id="nulbom" data-lon="1.5" data-lat="22" data-size="29" data-tone="0"><b>늘봄</b></span>
+      <span class="city" data-id="littleboss" data-lon="86" data-lat="24" data-size="23" data-tone="1"><b>LittleBoss</b></span>
+      <span class="city" data-id="studyreel" data-lon="170" data-lat="22" data-size="22" data-tone="2"><b>StudyReel</b></span>
+      <span class="city" data-id="keel" data-lon="243" data-lat="-40" data-size="20" data-tone="0"><b>Keel</b></span>
+      <span class="city" data-id="3dayofai" data-lon="252" data-lat="22" data-size="21" data-tone="1"><b>3DayOfAI</b></span>
+      <span class="city" data-id="localarchive" data-lon="156" data-lat="-40" data-size="19" data-tone="2"><b>LocalArchive</b></span>
+      <span class="city" data-id="flowtimer" data-lon="344" data-lat="-40" data-size="19" data-tone="1"><b>FlowTimer</b></span>
+      <span class="city" data-id="yourconnect" data-lon="68" data-lat="-40" data-size="20" data-tone="2"><b>YourConnect</b></span>
       <canvas class="trail trail-front"></canvas>
       <span class="sat sat-ai" data-ring="0" title="Amazon Bedrock"><img src="img/tech/aws.svg" alt="" width="30" height="30"></span>
       <span class="sat sat-ai" data-ring="0" title="Claude"><img src="img/tech/claude.svg" alt="" width="30" height="30"></span>
@@ -107,39 +101,52 @@
 </section>
 
 <!-- About -->
-<section class="sec" id="about" aria-labelledby="about-h">
+<section class="sec abt" id="about" aria-labelledby="about-h">
   <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <h2 id="about-h">About <em>Me</em></h2>
-      <p>AI 서비스를 만드는 기준</p>
+    <div class="sec-head" data-reveal><h2 id="about-h">About <em>Me</em></h2><p>AI 서비스를 만드는 기준</p></div>
+    <div class="abt-g" data-reveal>
+    <div class="abt-me">
+      <p class="abt-n">이동찬<span>AI Service Developer</span></p>
+      <dl><dt>학교</dt><dd>신구대 컴퓨터소프트웨어과</dd><dt>활동</dt><dd>학과 과대표, 장학금 5회</dd><dt>수상</dt><dd>AI 융합 학술대회 최우수상 2회</dd></dl>
     </div>
-    <div class="about">
-      <div class="profile" data-reveal>
-        <div class="profile-card">
-          <span class="profile-mark" aria-hidden="true">DC</span>
-          <p class="profile-name">이동찬</p>
-          <p class="profile-role">AI Service Developer</p>
-          <ul class="profile-facts">
-            <li><span>학교</span>신구대 컴퓨터소프트웨어과</li>
-            <li><span>학교 활동</span>학과 과대표 · 장학금 5회</li>
-          </ul>
+    <div class="abt-t">
+      <h3>모델이 맡을 일과<br>규칙이 맡을 일을 먼저 나눈다</h3>
+      <p>음성 AI 안부 전화, 문서 AI 행정 비서, AI 실습 과정 개발. 결과는 테스트로 확인.</p>
+      <ul><li>LLM은 대화만, 판단은 규칙으로</li><li>모델 출력은 검증 후 저장</li><li>모델 공급자를 바꿔도 코드는 그대로</li><li>토큰 한도와 비용은 재 보고 결정</li><li>AWS 서버리스와 EC2 배포</li><li>에이전트 작업 규칙 플러그인 제작</li></ul>
+      <blockquote>“AI 출력은 항상 화면·로그·테스트로 끝을 본다.”<cite>StudyReel 발표에서</cite></blockquote>
+      <a class="ln" href="about.html">자세한 소개와 이력 보기</a>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section class="sec" id="projects" aria-labelledby="projects-h">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2 id="projects-h">My <em>Projects</em></h2><p>대표 프로젝트 2개</p></div>
+    <div class="duo">
+      <article class="proj" data-reveal>
+        <div class="proj-img"><img src="img/t-nulbom.jpg" alt="늘봄 보호자 앱의 주간 감정 추이 화면" width="960" height="600" loading="lazy"><span class="proj-flag">최우수상</span></div>
+        <div class="proj-body">
+          <h3>늘봄 <span>AI 안부 전화</span></h3>
+          <p>AI가 어르신께 안부 전화를 걸고, 위험 신호를 보호자에게 전달.</p>
+          <p class="proj-meta">’26.9~11 · 기여도 55% · 화면은 팀원</p>
+          <ol class="flow" aria-label="늘봄 처리 순서"><li><img src="img/arch/clawops.png" alt="" width="34" height="34" loading="lazy">전화</li><li><img src="img/arch/clova.png" alt="" width="34" height="34" loading="lazy">듣기</li><li><img src="img/arch/clova.png" alt="" width="34" height="34" loading="lazy">답변</li><li><img src="img/arch/prosody.png" alt="" width="34" height="34" loading="lazy">말하기</li><li><img src="img/arch/gauge.png" alt="" width="34" height="34" loading="lazy">점수</li><li><img src="img/arch/bell.png" alt="" width="34" height="34" loading="lazy">알림</li></ol>
+          <div class="lns"><a class="btn btn-pri" href="nulbom.html">상세 보기</a><a class="ln" href="https://youtu.be/PaxMyy-Oqsw" data-video="PaxMyy-Oqsw">시연 영상</a></div>
         </div>
-        <p class="profile-pin">최우수상 2회 · AI 융합 학술대회</p>
-      </div>
-      <div class="about-text" data-reveal>
-        <h3>모델이 맡을 일과<br>규칙이 맡을 일을 먼저 나눕니다.</h3>
-        <p>음성 AI 안부 전화, 문서 AI 행정 비서, AI 실습 과정 개발. 결과는 테스트로 확인.</p>
-        <ul class="checks">
-          <li>LLM은 대화만, 판단은 규칙으로</li>
-          <li>모델 출력은 검증 후 저장</li>
-          <li>모델 공급자를 바꿔도 코드는 그대로</li>
-          <li>토큰 한도·비용은 재 보고 결정</li>
-          <li>AWS 서버리스·EC2 배포</li>
-          <li>에이전트 작업 규칙 플러그인 제작</li>
-        </ul>
-        <blockquote>“AI 출력은 항상 화면·로그·테스트로 끝을 본다.”<cite>StudyReel 발표에서</cite></blockquote>
-      </div>
+      </article>
+      <article class="proj" data-reveal>
+        <div class="proj-img"><img src="img/t-littleboss.jpg" alt="LittleBoss 첫 화면" width="960" height="600" loading="lazy"><span class="proj-flag">최우수상</span></div>
+        <div class="proj-body">
+          <h3>LittleBoss <span>AI 행정 비서</span></h3>
+          <p>업로드한 문서에서 마감일·필요 서류·일정을 추출해 캘린더로 정리.</p>
+          <p class="proj-meta">’26.3~6, ’26.9 UI 재설계 · 기여도 45% · 시안은 팀원</p>
+          <ol class="flow" aria-label="LittleBoss 처리 순서"><li><img src="img/arch/lb_up.png" alt="" width="34" height="34" loading="lazy">업로드</li><li><img src="img/arch/lb_eye.png" alt="" width="34" height="34" loading="lazy">글자 추출</li><li><img src="img/arch/lb_bot.png" alt="" width="34" height="34" loading="lazy">AI 분석</li><li><img src="img/arch/lb_list.png" alt="" width="34" height="34" loading="lazy">할 일</li><li><img src="img/arch/lb_cal.png" alt="" width="34" height="34" loading="lazy">일정</li><li><img src="img/arch/lb_bell.png" alt="" width="34" height="34" loading="lazy">알림</li></ol>
+          <div class="lns"><a class="btn btn-pri" href="littleboss.html">상세 보기</a><a class="ln" href="https://youtu.be/yUhOGkDnDSo" data-video="yUhOGkDnDSo">시연 영상</a></div>
+        </div>
+      </article>
     </div>
+    <p class="more"><a class="btn btn-out" href="projects.html">프로젝트 8개 모두 보기</a></p>
   </div>
 </section>
 
@@ -197,272 +204,11 @@
   </div>
 </section>
 
-<!-- Projects -->
-<section class="sec" id="projects" aria-labelledby="projects-h">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <h2 id="projects-h">My <em>Projects</em></h2>
-      <p>AI 서비스 · 클라우드 · 프론트엔드 프로젝트</p>
-    </div>
-    <div class="filters" role="group" aria-label="프로젝트 분류" data-reveal>
-      <button type="button" data-f="main" aria-pressed="true">대표</button>
-      <button type="button" data-f="all" aria-pressed="false">전체</button>
-      <button type="button" data-f="ai" aria-pressed="false">AI</button>
-      <button type="button" data-f="cloud" aria-pressed="false">클라우드</button>
-      <button type="button" data-f="front" aria-pressed="false">프론트 · 앱</button>
-      <button type="button" data-f="tool" aria-pressed="false">도구 · 교육</button>
-    </div>
-    <div class="grid" id="grid">
-      <article class="proj" data-cat="main ai cloud">
-        <div class="proj-img"><img src="img/t-nulbom.jpg" alt="늘봄 보호자 앱의 주간 감정 추이 화면" width="640" height="400" loading="lazy"><span class="proj-flag">최우수상</span></div>
-        <div class="proj-body">
-          <h3>늘봄 <span>AI 안부 전화</span></h3>
-          <p>AI가 어르신께 안부 전화를 걸고, 위험 신호를 보호자에게 전달.</p>
-          <p class="proj-meta">’26.9~11 · 기여도 55% · 화면은 팀원</p>
-          <ul class="tags"><li>Python</li><li>FastAPI</li><li>CLOVA</li><li>Prosody</li><li>PostgreSQL</li><li>EC2</li></ul>
-          <div class="proj-links"><a href="#deep-dive" data-tab="voice">자세히</a><a href="https://youtu.be/PaxMyy-Oqsw" data-video="PaxMyy-Oqsw">시연 영상 <span aria-hidden="true">▶</span></a><a href="https://github.com/poro832/Neulbom">GitHub <span aria-hidden="true">↗</span></a><a href="https://app.notion.com/p/428eba7c1614812cb2d8c92388f83d76">설계 문서 <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </article>
-      <article class="proj" data-cat="main ai cloud">
-        <div class="proj-img"><img src="img/t-littleboss.jpg" alt="LittleBoss 첫 화면" width="960" height="600" loading="lazy"><span class="proj-flag">최우수상</span></div>
-        <div class="proj-body">
-          <h3>LittleBoss <span>AI 행정 비서</span></h3>
-          <p>업로드한 문서에서 마감일·필요 서류·일정을 추출해 캘린더로 정리.</p>
-          <p class="proj-meta">’26.3~6, ’26.9 UI 재설계 · 기여도 45% · 시안은 팀원</p>
-          <ul class="tags"><li>Bedrock</li><li>Textract</li><li>Lambda</li><li>S3</li><li>React</li></ul>
-          <div class="proj-links"><a href="#deep-dive" data-tab="doc">자세히</a><a href="https://youtu.be/yUhOGkDnDSo" data-video="yUhOGkDnDSo">시연 영상 <span aria-hidden="true">▶</span></a><a href="https://poro832.github.io/little-boss/">데모 <span aria-hidden="true">↗</span></a><a href="https://github.com/poro832/little-boss">GitHub <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </article>
-      <article class="proj" data-cat="ai front">
-        <div class="proj-img"><img src="img/t-studyreel.jpg" alt="StudyReel 관심 분야 선택 화면" width="640" height="400" loading="lazy"></div>
-        <div class="proj-body">
-          <h3>StudyReel <span>교육용 쇼츠 피드</span></h3>
-          <p>Gemini 토큰 한도 실측 후 Shorts 피드로 전환. 테스트 61개, ADR 5건.</p>
-          <p class="proj-meta">’26.4~6 · 개인 개발</p>
-          <ul class="tags"><li>Flutter</li><li>Firebase</li><li>Gemini</li><li>YouTube API</li></ul>
-          <div class="proj-links"><a href="#deep-dive" data-tab="flow">자세히</a><a href="https://poro832.github.io/studyreel-final/app/">앱 소개 <span aria-hidden="true">↗</span></a><a href="https://github.com/poro832/StudyReel">GitHub <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </article>
-      <article class="proj" data-cat="ai tool">
-        <div class="proj-img"><img src="img/t-keel.jpg" alt="Keel의 버그 수정 경로 안내 화면" width="640" height="400" loading="lazy"><span class="proj-flag">MIT 공개</span></div>
-        <div class="proj-body">
-          <h3>Keel <span>에이전트 작업 규칙</span></h3>
-          <p>범위 정지 · 가설 하나 · 증거 인용 규칙을 Claude Code에 적용하는 플러그인.</p>
-          <p class="proj-meta">’26.4 · 개인 개발</p>
-          <ul class="tags"><li>Claude Code</li><li>스킬 · 훅</li></ul>
-          <div class="proj-links"><a href="#deep-dive" data-tab="flow">자세히</a><a href="https://github.com/poro832/Keel">GitHub <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </article>
-      <article class="proj" data-cat="ai tool">
-        <div class="proj-img proj-cover" aria-hidden="true"><span class="cover-logos"><img src="img/tech/streamlit.svg" alt="" width="40" height="40"><img src="img/tech/snowflake.svg" alt="" width="40" height="40"></span><span class="cover-text">챗봇 → RAG → 에이전트</span></div>
-        <div class="proj-body">
-          <h3>3DayOfAI <span>AI 실습 과정</span></h3>
-          <p>30일 과정을 3일로 재구성. 문제·정답 짝으로 설계한 실습 32개.</p>
-          <p class="proj-meta">’26.1~2 · NxtCloud 교육 인턴</p>
-          <ul class="tags"><li>Streamlit</li><li>Snowflake Cortex</li><li>Python</li></ul>
-          <div class="proj-links"><a href="#deep-dive" data-tab="flow">자세히</a><a href="https://github.com/poro832/3DayOfAI">GitHub <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </article>
-      <article class="proj" data-cat="cloud">
-        <div class="proj-img proj-cover"><span class="cover-logos" aria-hidden="true"><img src="img/tech/aws.svg" alt="" width="40" height="40"><img src="img/tech/chartdotjs.svg" alt="" width="40" height="40"></span><span class="cover-text">CloudWatch → 운영현황 페이지</span><span class="proj-flag">의뢰 작업</span></div>
-        <div class="proj-body">
-          <h3>LocalArchive <span>AWS 운영 모니터링</span></h3>
-          <p>CloudWatch 알람 6종과 SNS 장애 메일, 지표를 보여 주는 운영현황 페이지.</p>
-          <p class="proj-meta">’26.7~9 · 교수님 회사 의뢰 · 1인</p>
-          <ul class="tags"><li>CloudWatch</li><li>SNS</li><li>IAM</li><li>Chart.js</li></ul>
-          <div class="proj-links"><span class="proj-private">의뢰 작업 · 코드 비공개</span></div>
-        </div>
-      </article>
-      <article class="proj" data-cat="front">
-        <div class="proj-img"><img src="img/t-flowtimer.jpg" alt="FlowTimer 첫 화면: 소개 문구와 원형 타이머" width="960" height="600" loading="lazy"></div>
-        <div class="proj-body">
-          <h3>FlowTimer <span>집중 타이머</span></h3>
-          <p>웹·Windows 앱·Chrome 확장이 하나의 타이머 코어 공유. Jest 테스트 52개.</p>
-          <p class="proj-meta">’26.3~6 · 개인 개발</p>
-          <ul class="tags"><li>JavaScript</li><li>Electron</li><li>Web Audio</li><li>Jest</li></ul>
-          <div class="proj-links"><a href="https://poro832.github.io/FlowTimer/">데모 <span aria-hidden="true">↗</span></a><a href="https://github.com/poro832/FlowTimer">GitHub <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </article>
-      <article class="proj" data-cat="front">
-        <div class="proj-img proj-cover" aria-hidden="true"><span class="cover-logos"><img src="img/tech/react.svg" alt="" width="40" height="40"></span><span class="cover-text">AI 채용 추천 서비스</span></div>
-        <div class="proj-body">
-          <h3>YourConnect <span>AI 채용 추천</span></h3>
-          <p>로그인·프로필·멘토링·스펙 화면 React 개발 및 API 연동.</p>
-          <p class="proj-meta">’25.9~’26.6 · 기여도 약 50% · 창업경진대회 우수상</p>
-          <ul class="tags"><li>React</li><li>JavaScript</li><li>Django REST API</li></ul>
-          <div class="proj-links"><a href="https://github.com/2025-CAPSTONEpj/YourConnect">GitHub <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </article>
-    </div>
-    <button type="button" class="btn btn-out more-btn" id="more" hidden>나머지 프로젝트 6개 보기 <span aria-hidden="true">↓</span></button>
-  </div>
-</section>
-
-<!-- Deep dive -->
-<section class="sec sec-alt" id="deep-dive" aria-labelledby="dd-h">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <h2 id="dd-h">Deep <em>Dive</em></h2>
-      <p>프로젝트 안에서 AI를 어떻게 썼는지, 핵심 설계를 직접 눌러 확인</p>
-    </div>
-    <div class="dd-tabs" role="tablist" aria-label="깊이 보기" data-reveal>
-      <button type="button" role="tab" id="tab-voice" aria-controls="pane-voice" aria-selected="true">늘봄 · 음성 AI</button>
-      <button type="button" role="tab" id="tab-doc" aria-controls="pane-doc" aria-selected="false" tabindex="-1">LittleBoss · 문서 AI</button>
-      <button type="button" role="tab" id="tab-flow" aria-controls="pane-flow" aria-selected="false" tabindex="-1">에이전트 · 검증</button>
-    </div>
-
-    <div class="dd-pane" id="pane-voice" role="tabpanel" aria-labelledby="tab-voice">
-      <div class="dd-text">
-        <p class="dd-sum"><b>늘봄</b>AI가 어르신께 안부 전화를 걸고, 통화를 분석해 위험 신호를 보호자 앱에 전달하는 서비스. 앱 화면을 뺀 서버·AI 담당.</p>
-        <h3>LLM은 대화만,<br>판단은 규칙이.</h3>
-        <ul class="points">
-          <li><b>듣기 → 답하기 → 말하기</b>CLOVA Speech → CLOVA Studio → 프레소디. 세 서비스는 규약으로 분리해 키 없이 테스트.</li>
-          <li><b>점수에 LLM을 쓰지 않음</b>통화 후 녹음 전체를 다시 분석한 지표와 규칙으로만 계산. 같은 녹음 100번 → 같은 결과.</li>
-          <li><b>모델 출력은 검증 후 저장</b>건강 언급은 발화 원문만 저장, 진단 표현이 섞인 요약은 폐기.</li>
-          <li><b>비용 5분의 1</b>월 약 99,000원(CLOVA Voice) → 19,800원(프레소디).</li>
-        </ul>
-      </div>
-      <figure class="win" data-cycle aria-label="안부 전화 한 번의 흐름 예시">
-        <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">안부 전화 한 번의 흐름</span><span class="win-note">가상 대화</span></div>
-        <div class="win-body">
-          <div class="cols">
-            <div class="wcol">
-              <p class="wcol-h">통화 중 · 실시간</p>
-              <div class="wcard step"><span class="who">어르신</span><p>오늘은 무릎이 좀 쑤시네.</p><span class="chip">듣기 · CLOVA Speech</span></div>
-              <div class="wcard step"><span class="who who-ai">AI</span><p>무릎이 쑤시셨군요. 오늘 많이 걸으셨어요?</p><span class="chip">답하기 · CLOVA Studio</span></div>
-              <div class="wcard step"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="chip">말하기 · Prosody</span></div>
-            </div>
-            <div class="wcol">
-              <p class="wcol-h">통화 후 · 점수</p>
-              <div class="wrow step"><span class="ck" aria-hidden="true"></span>녹음 전체를 다시 분석</div>
-              <div class="wrow step"><span class="ck" aria-hidden="true"></span>발화 · 침묵 · 응답 지연</div>
-              <div class="wrow step"><span class="ck" aria-hidden="true"></span>점수는 규칙으로 계산</div>
-              <div class="wtag step"><b>LLM 미사용</b>100번 분석해도 같은 결과</div>
-            </div>
-            <div class="wcol">
-              <p class="wcol-h">통화 후 · 기록</p>
-              <div class="wcard step"><span class="k">건강 언급 · 몸 · 안 좋다</span><p>“오늘은 무릎이 좀 쑤시네.”</p><span class="chip chip-ok">발화 원문만 저장</span></div>
-              <div class="wcard step"><span class="k">약 복용</span><p>모름</p><span class="chip chip-ok">먹었다 · 안 먹었다 · 모름</span></div>
-              <div class="wcard step"><span class="k">통화 요약</span><p>진단 표현이 섞이면 버림</p></div>
-            </div>
-          </div>
-          <p class="swipe-hint" aria-hidden="true">옆으로 넘겨 보기 →</p>
-        </div>
-      </figure>
-    </div>
-
-    <div class="dd-pane" id="pane-doc" role="tabpanel" aria-labelledby="tab-doc" hidden>
-      <div class="dd-text">
-        <p class="dd-sum"><b>LittleBoss</b>행정 서류를 올리면 마감일·필요 서류·일정을 추출해 캘린더와 알림으로 정리하는 서비스. 시안을 뺀 서버·AI·화면 연동 담당.</p>
-        <h3>서류 한 장을<br>할 일 목록으로.</h3>
-        <ul class="points">
-          <li><b>Textract가 읽고, Claude가 정리</b>글자와 표를 뽑아 Bedrock Claude가 정해진 JSON으로. 결과는 체크리스트·캘린더·알림으로.</li>
-          <li><b>응답이 깨져도 화면은 그대로</b>코드블록 제거 → JSON 범위만 재파싱 → 기본값.</li>
-          <li><b>모델은 환경변수 하나로 교체</b>로컬은 Gemini, 운영은 Bedrock Claude.</li>
-          <li><b>큰 문서도 업로드</b>API Gateway 10MB 제한을 피해 S3에 바로, 50MB 사전 확인.</li>
-        </ul>
-      </div>
-      <figure class="win" aria-label="AI 응답 파싱 순서 시연">
-        <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">AI 응답 파싱 · 실제 코드와 같은 순서</span><span class="win-note">가상 응답</span></div>
-        <div class="win-body">
-          <div class="ptabs" role="group" aria-label="모델 응답 종류">
-            <button type="button" data-case="ok" aria-pressed="true">정상 JSON</button>
-            <button type="button" data-case="fence" aria-pressed="false">```json으로 감쌈</button>
-            <button type="button" data-case="prose" aria-pressed="false">설명이 섞임</button>
-            <button type="button" data-case="broken" aria-pressed="false">중간에 끊김</button>
-          </div>
-          <div class="pgrid">
-            <div class="wcol">
-              <p class="wcol-h">모델 응답</p>
-              <pre class="raw" id="raw"></pre>
-            </div>
-            <div class="wcol">
-              <p class="wcol-h">파싱 단계</p>
-              <ol class="stages">
-                <li data-st="1"><b>1</b><span>코드블록 표시를 지우고 파싱</span><em></em></li>
-                <li data-st="2"><b>2</b><span>첫 { 부터 마지막 } 까지만 파싱</span><em></em></li>
-                <li data-st="3"><b>3</b><span>기본값 돌려주기</span><em></em></li>
-              </ol>
-              <p class="wcol-h">화면에 보이는 결과</p>
-              <div class="out" id="out" aria-live="polite"></div>
-            </div>
-          </div>
-        </div>
-      </figure>
-    </div>
-
-    <div class="dd-pane" id="pane-flow" role="tabpanel" aria-labelledby="tab-flow" hidden>
-      <div class="dd-text">
-        <p class="dd-sum"><b>Keel · StudyReel · 3DayOfAI</b>Claude Code 작업 규칙 플러그인, 교육용 쇼츠 피드 앱, NxtCloud AI 실습 과정. 모두 1인 작업.</p>
-        <h3>AI의 답은<br>테스트로 끝까지 확인.</h3>
-        <ul class="points">
-          <li><b>Keel</b>경로 선언 · 범위 밖이면 정지 · 가설은 하나 · 명령 출력 없이는 ‘완료’ 없음.</li>
-          <li><b>StudyReel</b>Gemini 토큰 한도를 실측해 Shorts 피드로 전환하고 ADR로 기록. 규칙은 <code>AGENTS.md</code> 한 파일에.</li>
-          <li><b>3DayOfAI</b>30일 과정을 3일로. 챗봇 → RAG → 에이전트 실습 32개.</li>
-        </ul>
-      </div>
-      <figure class="win" data-cycle aria-label="에이전트와 일하는 규칙">
-        <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">에이전트와 일하는 규칙</span><span class="win-note">Keel · StudyReel · 3DayOfAI</span></div>
-        <div class="win-body">
-          <div class="cols">
-            <div class="wcol">
-              <p class="wcol-h">Keel · 작업 한 번</p>
-              <div class="wrow step"><span class="ck" aria-hidden="true"></span><span>경로 선언<code>Route: execute → review-verify</code></span></div>
-              <div class="wrow step"><span class="ck" aria-hidden="true"></span><span>계획은 네 줄<code>Files · Changes · Verification · Risk</code></span></div>
-              <div class="wrow step"><span class="ck" aria-hidden="true"></span><span>범위 정지<small>요청 밖 파일이면 멈춤</small></span></div>
-              <div class="wrow step"><span class="ck" aria-hidden="true"></span><span>가설은 하나<code>Hypothesis · Test · Result</code></span></div>
-              <div class="wrow step"><span class="ck" aria-hidden="true"></span><span>증거 인용<small>명령 출력 없이 ‘완료’ 없음</small></span></div>
-            </div>
-            <div class="wcol">
-              <p class="wcol-h">StudyReel · 결정 기록</p>
-              <ol class="adr">
-                <li class="step"><b>0001</b>Flutter 채택</li>
-                <li class="step"><b>0002</b>Firebase Auth + Firestore</li>
-                <li class="step"><b>0003</b>Cloud Functions 미사용</li>
-                <li class="step hot"><b>0004</b>Gemini 카드 → Shorts<small>토큰 한도 실측 데이터</small></li>
-                <li class="step"><b>0005</b>인앱 iframe 재생</li>
-              </ol>
-            </div>
-            <div class="wcol">
-              <p class="wcol-h">3DayOfAI · 실습 32개</p>
-              <div class="wrow step"><span class="ck" aria-hidden="true"></span><span>30일 과정 → 3일 과정<small>날짜별 순서를 다시 정함</small></span></div>
-              <div class="wrow step"><span class="ck" aria-hidden="true"></span><span>문제 (problems)<small>코드 일부를 비운 실습</small></span></div>
-              <div class="wrow step"><span class="ck" aria-hidden="true"></span><span>정답 (solutions)<small>같은 실습의 완성 코드</small></span></div>
-              <p class="days-cap step">챗봇 → RAG → 에이전트<br>Streamlit · Snowflake Cortex</p>
-            </div>
-          </div>
-          <p class="swipe-hint" aria-hidden="true">옆으로 넘겨 보기 →</p>
-        </div>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- Experience -->
-<section class="sec" id="experience" aria-labelledby="exp-h">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <h2 id="exp-h">Experience &amp; <em>Awards</em></h2>
-      <p>경력 · 수상 · 자격, 최신순</p>
-    </div>
-    <ol class="timeline">
-      <li data-reveal><span class="tl-date">2026.11</span><div class="tl-card tl-hl"><h3>AI 융합 학술대회 최우수상</h3><p>한국인공지능융합기술학회 추계 · 부산정보산업진흥원장상. 늘봄으로 캡스톤 부문 발표.</p></div></li>
-      <li data-reveal><span class="tl-date">2026.07 – 09</span><div class="tl-card"><h3>LocalArchive 운영 모니터링</h3><p>교수님 회사 의뢰 · 1인 작업. CloudWatch 알람 6종, SNS 장애 메일, 운영현황 페이지.</p></div></li>
-      <li data-reveal><span class="tl-date">2026.05</span><div class="tl-card tl-hl"><h3>AI 융합 학술대회 최우수상</h3><p>한국인공지능융합기술학회 춘계 · LittleBoss로 논문 심사와 현장 발표.</p></div></li>
-      <li data-reveal><span class="tl-date">2026.01 – 02</span><div class="tl-card"><h3>NxtCloud 교육 인턴</h3><p>Technical Trainer 주니어. 대학 교직원·학생 AWS 실습 교육, AI 실습 32개 설계.</p></div></li>
-      <li data-reveal><span class="tl-date">2025.12</span><div class="tl-card"><h3>AWS Certified AI Practitioner</h3><p>AIF-C01 취득.</p></div></li>
-      <li data-reveal><span class="tl-date">2025</span><div class="tl-card"><h3>교내 창업경진대회 우수상</h3><p>YourConnect · AI 채용 추천 서비스의 프론트엔드.</p></div></li>
-      <li data-reveal><span class="tl-date">2024.09 –</span><div class="tl-card"><h3>학과 과대표</h3><p>신구대학교 컴퓨터소프트웨어과. 성적우수장학금 2회 · 모범장학금 3회.</p></div></li>
-    </ol>
-  </div>
-</section>
-
 <!-- Contact -->
 <section class="sec sec-alt" id="contact" aria-labelledby="contact-h">
   <div class="wrap">
     <div class="sec-head" data-reveal>
       <h2 id="contact-h">Get In <em>Touch</em></h2>
-      <p>AI 서비스 개발 포지션 구직 중</p>
     </div>
     <div class="contact">
       <div class="contact-info" data-reveal>
@@ -491,7 +237,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <a class="logo" href="#home">Dongchan<b>Lee</b></a>
+    <a class="logo" href="index.html#home">Dongchan<b>Lee</b></a>
     <div class="foot-links">
       <a href="https://github.com/poro832" aria-label="GitHub"><img src="img/tech/github.svg" alt="" width="18" height="18"></a>
       <a href="mailto:ldd0826@naver.com" aria-label="이메일"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v11H3z M3 7l9 6 9-6"/></svg></a>
@@ -505,6 +251,6 @@
   <div class="vmodal-frame"></div>
 </dialog>
 
-<script src="script.js?v=20261216a"></script>
+<script src="script.js"></script>
 </body>
 </html>

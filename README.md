@@ -2,9 +2,13 @@
 
 AI 서비스 개발자 이동찬의 포트폴리오 사이트입니다. 순수 HTML/CSS/JS 정적 페이지이며 GitHub Pages로 배포합니다.
 
-- `index.html` — 페이지 구조와 내용 (Home · About · Skills · Projects · Deep Dive · Experience · Contact)
-- `style.css` — 스타일 (어두운 테마 하나, 반응형)
-- `script.js` — 첫 화면의 프로젝트 대륙 지구본과 기술 궤도, 프로젝트 분류, 시연 창, 메일 폼
+- `index.html` — 첫 페이지 (Home · About Me · Projects · Skills · Contact)
+- `projects.html` — 프로젝트 8개 목록
+- `nulbom.html`, `littleboss.html` — 대표 프로젝트 상세 (아키텍처 따라가기, 문제 해결, 데이터)
+- `about.html` — 자세한 소개와 이력, 수상
+- `style.css`, `pages.css` — 공통 스타일과 페이지별 스타일 (어두운 테마 하나, 반응형)
+- `script.js` — 프로젝트 대륙 행성과 기술 궤도, 시연 창, 메일 폼
+- `arch.js`, `arch-data.js` — 아키텍처 따라가기 화면과 내용
 - `img/` — 프로젝트 화면과 기술 로고 (로고: Simple Icons, Devicon)
 
 로컬 확인: `index.html`을 브라우저에서 열면 됩니다.
