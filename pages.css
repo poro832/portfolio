@@ -400,3 +400,39 @@ main:has(> .hero)::before { content: ""; position: absolute; inset: 0; z-index: 
   .phones figure { flex: 0 0 220px; scroll-snap-align: start; }
   .webs { grid-template-columns: 1fr; gap: 28px; }
 }
+#space { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+html:not(.flying) #space, .voyage:not(.on) .atlas-map { display: none; }
+.voyage:not(.on) .atlas-track { margin-top: 0; }
+.voyage:not(.on) .stop { min-height: 0; padding: 28px 0; }
+.voyage .atlas-map::after { display: none; }
+.voyage .atlas-rail { right: auto; left: 50%; bottom: 22px; transform: translateX(-50%); flex-wrap: nowrap; max-width: none; padding: 4px 20px; border-radius: 999px; background: rgba(5, 7, 13, .72); white-space: nowrap; }
+.voyage .stop .in { width: min(500px, 100%); }
+.voyage.on .stop + .stop { min-height: 78vh; }
+.voyage .sec-head { margin-bottom: 34px; }
+.voyage .stop .sec-head h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); }
+.voyage h3 { margin-bottom: 20px; font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 800; letter-spacing: -.035em; }
+.voyage .skill-tiles div span { color: #b3c0d6; font-size: .84rem; }
+.voyage .skill-tiles b { font-size: .98rem; }
+.voyage .skill-tiles .logos img + img { box-shadow: 0 0 0 2px var(--bg); }
+@media (min-width: 861px) {
+  html.flying main:has(> .hero)::before { background-image: radial-gradient(1000px 760px at 88% 27%, rgba(124, 92, 255, .05), transparent 70%), radial-gradient(1000px 760px at 8% 45%, rgba(54, 194, 240, .045), transparent 70%); background-size: auto; }
+  .voyage.on .stop .in { opacity: 0; transition: opacity .4s; }
+  .voyage.on .stop.live .in { opacity: 1; }
+  .voyage.on .stop { padding: 64px 0; scroll-margin-top: -72px; }
+  .voyage.on .stop + .stop { scroll-margin-top: calc(11vh - 72px); }
+  .voyage .r .in { margin-left: auto; }
+}
+@media (max-width: 860px) {
+  .voyage .atlas-map { isolation: isolate; }
+  .voyage .atlas-map #space { position: absolute; opacity: 1; }
+  .voyage.on .stop + .stop { min-height: 0; }
+  .voyage .stop { padding: 28px 0 72px; }
+}
+.flying .more .btn { background: rgba(5, 7, 13, .78); }
+.voyage .atlas-rail { transition: opacity .3s; }
+.voyage.gone .atlas-rail { opacity: 0; pointer-events: none; }
+@media (min-width: 861px) {
+  .voyage .atlas-map { z-index: 2; pointer-events: none; }
+  .voyage .atlas-rail { pointer-events: auto; background: rgba(5, 7, 13, .93); }
+}
+.voyage.gone .atlas-rail { pointer-events: none; }
