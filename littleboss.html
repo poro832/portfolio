@@ -4,7 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LittleBoss | 이동찬</title>
+<meta name="description" content="공고문을 올리면 마감일과 준비할 서류를 할 일 목록으로 정리하는 AI 행정 비서. 설계한 이유와 문제 해결 과정.">
 <meta name="theme-color" content="#05070d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LittleBoss, 공고문을 할 일 목록으로 바꾸는 AI 행정 비서 | 이동찬">
+<meta property="og:description" content="공고문을 올리면 마감일과 준비할 서류를 할 일 목록으로 정리하는 AI 행정 비서. 설계한 이유와 문제 해결 과정.">
+<meta property="og:url" content="https://poro832.github.io/portfolio/littleboss.html">
+<meta property="og:image" content="https://poro832.github.io/portfolio/img/og-littleboss.jpg?v=20261219">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="왼쪽에 LittleBoss, 공고문을 할 일 목록으로 바꾸는 AI 행정 비서, 오른쪽에 접힌 서류 모양 대륙이 있는 DC 행성">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305070d'/%3E%3Ctext x='16' y='21' font-size='12' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%234d8dff'%3EDC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +27,7 @@
 </noscript>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="pages.css">
-<link rel="preload" as="image" href="img/map/mask.webp">
+<link rel="preload" as="image" href="img/map/fly_lb.webp">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -31,45 +41,13 @@
 </header>
 
 <main id="main">
-<div class="doc-hero"><canvas class="stars" aria-hidden="true"></canvas><div class="orbit" aria-hidden="true">
-    <div class="orbit-stage" data-aim="littleboss" aria-hidden="true">
-      <canvas class="trail trail-back"></canvas>
-      <div class="planet">
-        <div class="globe3d">
-          <div class="orb"><canvas class="earth" width="700" height="700"></canvas></div><canvas class="earth-gl"></canvas>
-          <div class="planet-mark"><span class="orb-mark">DC</span><svg class="orb-sub" viewBox="0 0 350 350"><defs><path id="orb-arc" d="M 52 240 A 150 62 0 0 0 298 240"/></defs><text text-anchor="middle"><textPath href="#orb-arc" startOffset="50%">AI SERVICE DEVELOPER</textPath></text></svg></div>
-        </div>
-      </div>
-      <span class="city" data-id="nulbom" data-lon="1.5" data-lat="22" data-size="29" data-tone="0"><b>늘봄</b></span>
-      <span class="city" data-id="littleboss" data-lon="86" data-lat="24" data-size="23" data-tone="1"><b>LittleBoss</b></span>
-      <span class="city" data-id="studyreel" data-lon="170" data-lat="22" data-size="22" data-tone="2"><b>StudyReel</b></span>
-      <span class="city" data-id="keel" data-lon="243" data-lat="-40" data-size="20" data-tone="0"><b>Keel</b></span>
-      <span class="city" data-id="3dayofai" data-lon="252" data-lat="22" data-size="21" data-tone="1"><b>3DayOfAI</b></span>
-      <span class="city" data-id="localarchive" data-lon="156" data-lat="-40" data-size="19" data-tone="2"><b>LocalArchive</b></span>
-      <span class="city" data-id="flowtimer" data-lon="344" data-lat="-40" data-size="19" data-tone="1"><b>FlowTimer</b></span>
-      <span class="city" data-id="yourconnect" data-lon="68" data-lat="-40" data-size="20" data-tone="2"><b>YourConnect</b></span>
-      <canvas class="trail trail-front"></canvas>
-      <span class="sat sat-ai" data-ring="0" title="Amazon Bedrock"><img src="img/tech/aws.svg" alt="" width="30" height="30"></span>
-      <span class="sat sat-ai" data-ring="0" title="Claude"><img src="img/tech/claude.svg" alt="" width="30" height="30"></span>
-      <span class="sat sat-ai" data-ring="0" title="Gemini"><img src="img/tech/googlegemini.svg" alt="" width="30" height="30"></span>
-      <span class="sat sat-ai" data-ring="0" title="CLOVA"><img src="img/tech/naver.svg" alt="" width="30" height="30"></span>
-      <span class="sat sat-ai" data-ring="0" title="Snowflake Cortex"><img src="img/tech/snowflake.svg" alt="" width="30" height="30"></span>
-      <span class="sat sat-ai" data-ring="0" title="Streamlit"><img src="img/tech/streamlit.svg" alt="" width="30" height="30"></span>
-      <span class="sat sat-dev" data-ring="1" title="Python"><img src="img/tech/python.svg" alt="" width="26" height="26"></span>
-      <span class="sat sat-dev" data-ring="1" title="FastAPI"><img src="img/tech/fastapi.svg" alt="" width="26" height="26"></span>
-      <span class="sat sat-dev" data-ring="1" title="PostgreSQL"><img src="img/tech/postgresql.svg" alt="" width="26" height="26"></span>
-      <span class="sat sat-dev" data-ring="1" title="React"><img src="img/tech/react.svg" alt="" width="26" height="26"></span>
-      <span class="sat sat-dev" data-ring="1" title="Flutter"><img src="img/tech/flutter.svg" alt="" width="26" height="26"></span>
-      <span class="sat sat-dev" data-ring="1" title="Firebase"><img src="img/tech/firebase.svg" alt="" width="26" height="26"></span>
-      <span class="sat sat-dev" data-ring="1" title="GitHub Actions"><img src="img/tech/githubactions.svg" alt="" width="26" height="26"></span>
-      <span class="sat sat-dev" data-ring="1" title="Caddy"><img src="img/tech/caddy.svg" alt="" width="26" height="26"></span>
-    </div>
-    </div><div class="wrap"><a class="back" href="projects.html#p-littleboss">프로젝트 목록으로</a><h1>LittleBoss</h1><p>공고문을 할 일 목록으로 바꾸는 AI 행정 비서</p></div></div>
+<div class="doc-hero"><img src="img/map/fly_lb.webp" alt="" width="2400" height="1030"><div class="wrap"><a class="back" href="projects.html#p-littleboss">프로젝트 목록으로</a><h1>LittleBoss</h1><p>공고문을 할 일 목록으로 바꾸는 AI 행정 비서</p></div></div>
 <div class="wrap"><dl class="facts"><div><dt>기간</dt><dd>2026.3 ~ 6, 9월 UI 재설계</dd></div><div><dt>기여</dt><dd>45%, 시안을 뺀 서버·AI·화면 연동</dd></div><div><dt>기술</dt><dd>Lambda, Bedrock, Textract, S3, DynamoDB, React</dd></div><div><dt>수상</dt><dd>AI 융합 학술대회 춘계 최우수상</dd></div></dl><div class="lns" style="margin-top:22px"><a class="ln ln-go" href="https://youtu.be/yUhOGkDnDSo" data-video="yUhOGkDnDSo">시연 영상</a><a class="ln" href="https://poro832.github.io/little-boss/" target="_blank" rel="noopener">데모</a><a class="ln" href="https://github.com/poro832/little-boss" target="_blank" rel="noopener">GitHub</a></div></div>
-<section class="doc-sec" id="why" aria-labelledby="why-h"><div class="wrap row"><div><h2 id="why-h">문제와 해결</h2></div><div><div class="twin"><div><h3>문제</h3><ul><li>공고마다 마감일과 제출 서류가 본문에 흩어져 있음</li><li>서류를 떼는 데 며칠 걸리는데 마감 직전에야 알아차림</li><li>장학, 졸업, 취업 공지가 따로 올라와 한눈에 안 보임</li></ul></div><div><h3>해결</h3><ul><li>문서를 올리면 마감일, 준비 서류, 일정을 자동 추출</li><li>준비물은 체크리스트로, 일정은 구글 캘린더로</li><li>마감 7일, 3일, 1일 전에 앱을 열지 않아도 알림</li></ul></div></div></div></div></section>
-<section class="doc-sec" id="role" aria-labelledby="role-h"><div class="wrap row"><div><h2 id="role-h">맡은 일</h2><p>화면 시안은 팀원 담당</p></div><div><div class="twin"><ul><li>업로드: S3 임시 주소 발급과 50MB 사전 확인</li><li>글자 추출: 파일 종류별로 길을 나눔</li><li>AI 분석: 출력 형식 고정과 응답 복구</li></ul><ul><li>알림과 일정: 웹 푸시, 메일, 구글 캘린더</li><li>로그인: 해시와 KMS로 비밀번호 보호</li><li>React 화면 연동과 2026년 9월 UI 재설계</li></ul></div></div></div></section>
-<section class="doc-sec" id="arch" aria-labelledby="arch-h"><div class="wrap"><h2 id="arch-h">아키텍처</h2><p style="margin:10px 0 32px">다음 버튼으로 처음부터 끝까지 따라가기. 칸을 눌러도 설명 표시.</p></div><div class="wrap"><div class="arch" data-arch="littleboss"></div></div></section>
-<section class="doc-sec" id="parse" aria-labelledby="parse-h"><div class="wrap row"><div><h2 id="parse-h">깨진 응답 복구해 보기</h2><p>실제 코드와 같은 순서</p></div><div><figure class="win" aria-label="AI 응답 파싱 순서 시연">
+<section class="doc-sec" id="screen" aria-labelledby="screen-h"><div class="wrap"><h2 id="screen-h">화면</h2><div class="webs"><figure><a href="img/s-lb-upload.webp" target="_blank" rel="noopener"><img src="img/s-lb-upload.webp" alt="문서 업로드 화면" width="1384" height="707" loading="lazy"></a><figcaption>1. 문서 올리기</figcaption></figure><figure><a href="img/s-lb-result.webp" target="_blank" rel="noopener"><img src="img/s-lb-result.webp" alt="분석 결과 화면. 마감일 2개와 준비 서류 2개" width="1384" height="707" loading="lazy"></a><figcaption>2. 마감일과 서류 자동 추출</figcaption></figure><figure><a href="img/s-lb-cal.webp" target="_blank" rel="noopener"><img src="img/s-lb-cal.webp" alt="일정 관리 화면. 12월 달력에 마감 일정 표시" width="1384" height="707" loading="lazy"></a><figcaption>3. 캘린더에 등록</figcaption></figure><figure><a href="img/s-lb-dash.webp" target="_blank" rel="noopener"><img src="img/s-lb-dash.webp" alt="대시보드. 12월 24일 마감까지 23일" width="1384" height="707" loading="lazy"></a><figcaption>4. 급한 일부터 안내</figcaption></figure></div></div></section>
+<section class="doc-sec" id="why" aria-labelledby="why-h"><div class="wrap row"><div><h2 id="why-h">문제와 해결</h2></div><div><div class="twin"><div><h3>문제</h3><p>공고마다 마감일과 서류가 본문에 흩어져 있어, 마감 직전에야 알아차림.</p></div><div><h3>해결</h3><p>문서를 올리면 마감일, 서류, 일정을 뽑아 정리하고 마감 전에 알림.</p></div></div></div></div></section>
+<section class="doc-sec" id="role" aria-labelledby="role-h"><div class="wrap row"><div><h2 id="role-h">맡은 일</h2></div><div><div class="twin"><ul><li>50MB 문서 업로드</li><li>파일 종류별 글자 추출</li><li>AI 분석과 응답 복구</li></ul><ul><li>알림과 구글 캘린더</li><li>로그인과 비밀번호 보호</li><li>화면 연동과 9월 UI 재설계</li></ul></div></div></div></section>
+<section class="doc-sec" id="arch" aria-labelledby="arch-h"><div class="wrap"><h2 id="arch-h">아키텍처</h2></div><div class="wrap"><div class="arch" data-arch="littleboss"></div></div></section>
+<section class="doc-sec" id="parse" aria-labelledby="parse-h"><div class="wrap row"><div><h2 id="parse-h">깨진 응답 복구해 보기</h2></div><div><figure class="win" aria-label="AI 응답 파싱 순서 시연">
         <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">AI 응답 파싱 · 실제 코드와 같은 순서</span><span class="win-note">가상 응답</span></div>
         <div class="win-body">
           <div class="ptabs" role="group" aria-label="모델 응답 종류">
@@ -96,11 +74,11 @@
           </div>
         </div>
       </figure></div></div></section>
-<section class="doc-sec" id="pick" aria-labelledby="pick-h"><div class="wrap row"><div><h2 id="pick-h">선택과 이유</h2></div><div><table class="pick"><thead><tr><th>고른 것</th><th>고르지 않은 것</th><th>이유</th></tr></thead><tbody><tr><td>서버리스 (Lambda)</td><td><s>EC2 상시 서버</s></td><td>마감 직전에 몰리고 평소에는 거의 비어 있는 사용 흐름. 쓰지 않을 때는 비용이 들지 않음.</td></tr><tr><td>브라우저에서 S3로 직접</td><td><s>서버를 거쳐 업로드</s></td><td>API Gateway 10MB 제한을 피해 50MB까지. 실행 시간과 비용도 감소.</td></tr><tr><td>종류별로 나눠 추출</td><td><s>모든 문서에 OCR</s></td><td>디지털 PDF와 DOCX, HWPX는 글자를 그대로 읽어 오차가 없음. 스캔본만 Textract.</td></tr><tr><td>Claude Haiku 4.5</td><td><s>상위 모델</s></td><td>긴 추론이 아니라 정해진 항목을 뽑는 일. 빠르고 저렴한 모델로 충분.</td></tr><tr><td>DynamoDB</td><td><s>RDS</s></td><td>문서마다 항목 수가 다르고 조회는 "내 문서 목록"이 대부분.</td></tr><tr><td>하루 한 번 훑기</td><td><s>문서마다 예약 생성</s></td><td>문서가 늘어도 관리할 예약은 하나.</td></tr></tbody></table></div></div></section>
-<section class="doc-sec" id="fix" aria-labelledby="fix-h"><div class="wrap row"><div><h2 id="fix-h">문제 해결</h2></div><div><div class="fix"><article><h3>10MB를 넘는 공고문이 올라가지 않는 문제</h3><div><p>API Gateway는 한 번에 10MB까지만 통과.</p><p><b>해결</b>임시 주소를 발급해 브라우저가 S3에 바로 전송. 올리기 전에 50MB 초과 여부도 확인.</p></div></article><article><h3>메일 서비스를 쓸 수 없는 문제</h3><div><p>수업 계정 권한 제한으로 SES 사용 불가.</p><p><b>해결</b>SNS 토픽 하나에 사용자별 필터를 걸어 해당 사용자에게만 전송.</p></div></article><article><h3>모델 응답 형식이 매번 조금씩 다른 문제</h3><div><p>코드블록으로 감싸거나 앞뒤에 설명을 붙이고, 중간에 끊기기도 함.</p><p><b>해결</b>코드블록 제거, JSON 범위만 다시 읽기, 기본값 순서로 처리. 값을 지어내지 않고 실패를 알림.</p></div></article><article><h3>PDF 속 한글이 잘못 읽히는 문제</h3><div><p>PDF를 모두 Textract OCR로 처리했는데 한글 인식이 약함.</p><p><b>해결</b>글자가 들어 있는 PDF는 글자 정보를 그대로 읽고, 스캔본과 사진만 Textract로 전달.</p></div></article></div></div></div></section>
-<section class="doc-sec" id="data" aria-labelledby="data-h"><div class="wrap row"><div><h2 id="data-h">데이터</h2><p>DynamoDB 표 2개</p></div><div><div class="twin"><div><div class="tb"><b>documents<span>문서</span></b><p>올린 사람, 파일 이름, 처리 상태, 추출한 글자, 체크리스트</p></div><div class="tb"><b>analysis<span>문서 안의 분석 결과</span></b><p>문서 종류, 요약, 마감일(날짜, 내용, 급함 정도), 준비 서류, 캘린더 일정</p></div></div><div><div class="tb"><b>users<span>사용자</span></b><p>이메일 가입, 구글 로그인, Slack 연결 정보를 키 앞글자로 구분해 한 표에 보관</p></div><div class="tb"><b>evt#<span>중복 방지 표식</span></b><p>Slack이 같은 요청을 다시 보내도 한 번만 처리</p></div></div></div><ol class="flow6" aria-label="문서 처리 상태"><li>올림</li><li>글자 추출 중</li><li>추출 완료</li><li>AI 분석 중</li><li>완료</li></ol><p style="margin-top:14px;color:var(--text-2)">단계마다 상태를 저장해 어디서 멈췄는지 확인 가능. 실패하면 이유를 함께 기록.</p></div></div></section>
+<section class="doc-sec" id="pick" aria-labelledby="pick-h"><div class="wrap row"><div><h2 id="pick-h">선택과 이유</h2></div><div><table class="pick"><thead><tr><th>고른 것</th><th>고르지 않은 것</th><th>이유</th></tr></thead><tbody><tr><td>서버리스 (Lambda)</td><td><s>EC2 상시 서버</s></td><td>마감 직전에만 몰려, 쉬는 동안 비용이 없음</td></tr><tr><td>브라우저에서 S3로 직접</td><td><s>서버를 거쳐 업로드</s></td><td>API Gateway 10MB 제한을 피해 50MB까지</td></tr><tr><td>종류별로 나눠 추출</td><td><s>모든 문서에 OCR</s></td><td>디지털 문서는 글자를 그대로 읽음</td></tr><tr><td>Claude Haiku 4.5</td><td><s>상위 모델</s></td><td>정해진 항목을 뽑는 일에는 충분</td></tr><tr><td>DynamoDB</td><td><s>RDS</s></td><td>문서마다 항목 수가 다름</td></tr><tr><td>하루 한 번 훑기</td><td><s>문서마다 예약 생성</s></td><td>문서가 늘어도 예약은 하나</td></tr></tbody></table></div></div></section>
+<section class="doc-sec" id="fix" aria-labelledby="fix-h"><div class="wrap row"><div><h2 id="fix-h">문제 해결</h2></div><div><div class="fix"><article><h3>10MB를 넘는 공고문이 올라가지 않는 문제</h3><p>임시 주소를 발급해 브라우저가 S3에 바로 전송.</p></article><article><h3>메일 서비스를 쓸 수 없는 문제</h3><p>SNS 토픽 하나에 사용자별 필터를 걸어 전송.</p></article><article><h3>모델 응답 형식이 매번 다른 문제</h3><p>코드블록 제거, JSON 범위만 읽기, 기본값 순서로 처리.</p></article><article><h3>PDF 속 한글이 잘못 읽히는 문제</h3><p>글자가 든 PDF는 그대로 읽고, 스캔본만 Textract로 전달.</p></article></div></div></div></section>
+<section class="doc-sec" id="data" aria-labelledby="data-h"><div class="wrap row"><div><h2 id="data-h">데이터</h2></div><div><ol class="flow6" aria-label="문서 처리 상태"><li>올림</li><li>글자 추출 중</li><li>추출 완료</li><li>AI 분석 중</li><li>완료</li></ol><details class="fold"><summary>저장 구조 보기</summary><div class="twin"><div><div class="tb"><b>documents<span>문서</span></b><p>올린 사람, 파일 이름, 처리 상태, 추출한 글자, 체크리스트</p></div><div class="tb"><b>analysis<span>문서 안의 분석 결과</span></b><p>문서 종류, 요약, 마감일(날짜, 내용, 급함 정도), 준비 서류, 캘린더 일정</p></div></div><div><div class="tb"><b>users<span>사용자</span></b><p>이메일 가입, 구글 로그인, Slack 연결 정보를 키 앞글자로 구분해 한 표에 보관</p></div><div class="tb"><b>evt#<span>중복 방지 표식</span></b><p>Slack이 같은 요청을 다시 보내도 한 번만 처리</p></div></div></div></details></div></div></section>
 <section class="doc-sec" id="test" aria-labelledby="test-h"><div class="wrap row"><div><h2 id="test-h">검증</h2></div><div><dl class="num"><div><dt>자동 테스트</dt><dd>112개</dd></div><div><dt>업로드 한도</dt><dd>50MB</dd></div><div><dt>마감 전 알림</dt><dd>7·3·1일</dd></div></dl></div></div></section>
-<section class="doc-sec" id="limit" aria-labelledby="limit-h"><div class="wrap row"><div><h2 id="limit-h">남은 한계</h2></div><div><ul class="plain"><li>추출 정확도를 재는 정답 묶음이 아직 없음. 공고문 50~100건에 정답을 붙여 측정할 계획.</li><li>많은 사용자가 한꺼번에 쓰는 부하 시험은 진행하지 않음.</li><li>KMS 보호를 구글과 Slack 연결 토큰까지 넓히는 일이 남음.</li><li>구형 HWP와 DOC 파일은 변환 안내만 제공.</li></ul></div></div></section>
+<section class="doc-sec" id="limit" aria-labelledby="limit-h"><div class="wrap row"><div><h2 id="limit-h">남은 한계</h2></div><div><ul class="plain"><li>추출 정확도를 재는 정답 묶음이 아직 없음.</li><li>많은 사용자가 한꺼번에 쓰는 부하 시험 전.</li><li>구형 HWP와 DOC 파일은 변환 안내만 제공.</li></ul></div></div></section>
 <div class="wrap"><nav class="next" aria-label="다른 프로젝트"><a href="nulbom.html">다른 프로젝트, 늘봄</a><a class="ln" href="projects.html">프로젝트 8개 보기</a></nav></div>
 </main>
 

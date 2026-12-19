@@ -57,7 +57,7 @@
   // large, bright and over it. The pointer leans the rings a little.
   var orbit = document.querySelector('.orbit');
   var stage = document.querySelector('.orbit-stage');
-  var hero = document.querySelector('.hero, .atlas-map, .doc-hero');
+  var hero = document.querySelector('.hero');
   if (orbit && stage) {
     root.classList.add('orbit-on');
     var D = Math.PI / 180;
@@ -176,13 +176,8 @@
       '             mix(mix(hash(i + vec3(0.0, 0.0, 1.0)), hash(i + vec3(1.0, 0.0, 1.0)), f.x), mix(hash(i + vec3(0.0, 1.0, 1.0)), hash(i + vec3(1.0)), f.x), f.y), f.z); }',
       'float fbm(vec3 p) { float s = 0.0; float a = 0.5; for (int i = 0; i < 4; i++) { s += a * noise(p); p = p * 2.07 + 1.3; a *= 0.5; } return s; }',
       'float fbm3(vec3 p) { float s = 0.0; float a = 0.5; for (int i = 0; i < 3; i++) { s += a * noise(p); p = p * 2.07 + 1.3; a *= 0.5; } return s * 1.14; }',
-      'vec4 map(vec3 w) { return texture2D(uMap, vec2(fract(atan(w.x, w.z) / 6.2831853), 0.5 - asin(clamp(-w.y, -1.0, 1.0)) / 3.1415927)); }',
-      'float qnoise(vec3 x) { vec3 i = floor(x); vec3 f = fract(x); f = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);',
-      '  return mix(mix(mix(hash(i), hash(i + vec3(1.0, 0.0, 0.0)), f.x), mix(hash(i + vec3(0.0, 1.0, 0.0)), hash(i + vec3(1.0, 1.0, 0.0)), f.x), f.y),',
-      '             mix(mix(hash(i + vec3(0.0, 0.0, 1.0)), hash(i + vec3(1.0, 0.0, 1.0)), f.x), mix(hash(i + vec3(0.0, 1.0, 1.0)), hash(i + vec3(1.0)), f.x), f.y), f.z); }',
-      'const mat3 rot = mat3(0.0, 0.8, 0.6, -0.8, 0.36, -0.48, -0.6, -0.48, 0.64);',
-      'float ridge(vec3 p) { float s = 0.0; float a = 0.5; for (int i = 0; i < 4; i++) { float k = 1.0 - abs(qnoise(p) * 2.0 - 1.0); s += a * k * k; p = rot * p * 2.1; a *= 0.45; } return s; }',
-      'float height(vec3 w) { vec4 m = map(w); return smoothstep(0.48, 0.85, m.g) * (0.35 * fbm(w * 3.0) + 0.65 * ridge(w * 4.0)); }',
+      'vec3 ground(vec3 w) { float lat = asin(clamp(-w.y, -1.0, 1.0)) * 57.2957795; vec2 uv = vec2(fract(atan(w.x, w.z) / 6.2831853 + 0.1527778), (85.0 - lat) / 160.0);',
+      '  return mix(vec3(0.016, 0.05, 0.14), texture2D(uMap, uv).rgb, smoothstep(-74.0, -56.0, lat) * (1.0 - smoothstep(75.0, 84.0, lat))); }',
       'vec3 spinY(vec3 p, float a) { float c = cos(a); float s = sin(a); return vec3(c * p.x + s * p.z, p.y, c * p.z - s * p.x); }',
       'float clouds(vec3 w) { vec3 q = spinY(w, uTime * 0.012) * vec3(1.0, 2.6, 1.0); float c = fbm(q * 2.4 + vec3(0.0, 0.0, uTime * 0.004)); float d = fbm3(q * 7.0);',
       '  return smoothstep(0.55, 0.72, c + (d - 0.45) * 0.45) * 0.42; }',
@@ -193,22 +188,14 @@
       '  vec4 outside = vec4(sky * halo, halo);',
       '  if (r >= 1.0) { gl_FragColor = outside; return; }',
       '  vec3 n = vec3(p, sqrt(max(1.0 - r * r, 0.0)));',
-      '  vec3 w = uInv * n; vec4 m = map(w);',
-      '  float edge = m.r + (fbm(w * 13.0) - 0.47) * 0.26; float land = smoothstep(0.46, 0.54, edge); float ndl = dot(n, L); float day = smoothstep(-0.3, 0.4, ndl); float lat = abs(w.y);',
-      '  vec3 ns = n; float h0 = 0.0;',
-      '  if (m.g > 0.45) {',
-      '    vec3 t1 = normalize(cross(w, abs(w.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0))); vec3 t2 = cross(w, t1);',
-      '    float e = 0.004; h0 = height(w);',
-      '    float h1 = height(normalize(w + t1 * e)); float h2 = height(normalize(w + t2 * e));',
-      '    ns = normalize(uFwd * normalize(w - 0.022 * ((h1 - h0) * t1 + (h2 - h0) * t2) / e));',
-      '  }',
-      '  float dif = max(dot(ns, L), 0.0);',
+      '  vec3 w = uInv * n; vec3 surf = ground(w); float land = smoothstep(0.0, 0.07, surf.g - surf.b * 0.75);',
+      '  float ndl = dot(n, L); float day = smoothstep(-0.3, 0.4, ndl);',
       '  vec3 dq = vec3(n.x, 0.927 * n.y - 0.375 * n.z, 0.375 * n.y + 0.927 * n.z);',
       '  vec2 duv = vec2(0.5 + atan(dq.x, dq.z) / 2.4, 0.5 - asin(clamp(-dq.y, -1.0, 1.0)) / 2.4);',
       '  vec4 dc = texture2D(uDecal, duv); float ta = dc.a;',
       '  float ex = texture2D(uDecal, duv + vec2(0.0016, 0.0)).a - texture2D(uDecal, duv - vec2(0.0016, 0.0)).a;',
       '  float ey = texture2D(uDecal, duv + vec2(0.0, 0.0016)).a - texture2D(uDecal, duv - vec2(0.0, 0.0016)).a;',
-      '  float tdif = max(dot(normalize(ns + vec3(-ex, -ey, 0.0) * 0.7), L), 0.0);',
+      '  float tdif = max(dot(normalize(n + vec3(-ex, -ey, 0.0) * 0.7), L), 0.0);',
       '  vec2 mp = p * 175.0 + vec2(0.0, 12.0); float th = asin(clamp(mp.x / 110.0, -1.0, 1.0));',
       '  for (int i = 0; i < 4; i++) { float q = 260.0 + 110.0 * (1.0 - cos(th)); float g = 28600.0 * sin(th) / q;',
       '    float gd = 28600.0 * (cos(th) * q - 110.0 * sin(th) * sin(th)) / (q * q); th = clamp(th - (g - mp.x) / max(gd, 0.05), -1.55, 1.55); }',
@@ -217,35 +204,13 @@
       '  vec4 mk = texture2D(uMark, muv);',
       '  float mx = texture2D(uMark, muv + vec2(0.002, 0.0)).a - texture2D(uMark, muv - vec2(0.002, 0.0)).a;',
       '  float my = texture2D(uMark, muv + vec2(0.0, 0.003)).a - texture2D(uMark, muv - vec2(0.0, 0.003)).a;',
-      '  float mdif = max(dot(normalize(ns + vec3(-mx, -my, 0.0) * 1.15), L), 0.0);',
+      '  float mdif = max(dot(normalize(n + vec3(-mx, -my, 0.0) * 1.15), L), 0.0);',
       '  float da = dc.a; ta = mk.a + da * (1.0 - mk.a);',
-      '  float moist = fbm3(w * 2.2 + 7.0); float zone = fbm3(w * 3.3 + 11.0);',
-      '  vec3 lc = mix(vec3(0.07, 0.44, 0.64), vec3(0.08, 0.27, 0.68), smoothstep(0.38, 0.62, moist));',
-      '  lc = mix(lc, vec3(0.28, 0.3, 0.74), smoothstep(0.55, 0.7, zone) * 0.8);',
-      '  lc = mix(lc, vec3(0.14, 0.62, 0.74), smoothstep(0.62, 0.76, moist) * 0.6);',
-      '  lc *= 0.86 + 0.28 * fbm3(w * 28.0);',
-      '  float inl = smoothstep(0.48, 0.85, m.g);',
-      '  lc = mix(lc, vec3(0.05, 0.2, 0.5), (1.0 - smoothstep(0.12, 0.42, h0)) * inl * 0.45);',
-      '  lc = mix(lc, vec3(0.58, 0.8, 0.99), smoothstep(0.42, 0.78, h0) * 0.75);',
-      '  float rv = abs(fbm3(w * 4.5 + 2.0) - 0.5); float low = 1.0 - smoothstep(0.35, 0.6, h0);',
-      '  float river = (1.0 - smoothstep(0.006, 0.018, rv)) * smoothstep(0.53, 0.66, edge) * low;',
-      '  float lake = smoothstep(0.69, 0.73, fbm3(w * 6.5 + 4.0)) * smoothstep(0.56, 0.7, edge) * low;',
-      '  lc = mix(lc, vec3(0.05, 0.27, 0.66), max(river * 0.85, lake));',
-      '  lc = mix(lc, vec3(0.3, 0.62, 0.9), 0.2 * (1.0 - smoothstep(0.5, 0.62, edge)));',
-      '  float depth = 1.0 - clamp(m.g * 2.0, 0.0, 1.0); float sn = fbm3(w * 4.0 + 3.0);',
-      '  vec3 sea = mix(vec3(0.07, 0.36, 0.74), vec3(0.04, 0.22, 0.6), smoothstep(0.0, 0.3, depth));',
-      '  sea = mix(sea, vec3(0.03, 0.13, 0.43), smoothstep(0.25, 0.6, depth));',
-      '  sea = mix(sea, vec3(0.01, 0.05, 0.19), smoothstep(0.55, 1.0, depth + (sn - 0.42) * 0.6));',
-      '  vec3 surf = mix(sea, lc, land);',
-      '  float ice = smoothstep(0.92, 0.97, lat + (fbm3(w * 6.0) - 0.45) * 0.12);',
-      '  surf = mix(surf, vec3(0.74, 0.88, 1.0), ice);',
       '  float cl = clouds(w) * (1.0 - 0.45 * ta); float shade = clouds(normalize(w + (uInv * L) * 0.02));',
-      '  vec3 col = surf * (0.1 + 1.05 * dif * day) * (1.0 - 0.25 * shade * day);',
+      '  vec3 col = surf * (0.16 + 1.25 * smoothstep(-0.25, 0.75, ndl)) * (1.0 - 0.25 * shade * day) * (1.0 - 0.6 * exp(-mp.x * mp.x / 5200.0 - mp.y * mp.y / 1500.0));',
       '  col = col * (1.0 - ta) + dc.rgb * (1.0 - mk.a) * (0.5 + 0.62 * tdif * mix(0.55, 1.0, day)) + mk.rgb * (0.5 + 0.62 * mdif * mix(0.55, 1.0, day));',
       '  float nh = max(dot(n, normalize(L + vec3(0.0, 0.0, 1.0))), 0.0);',
-      '  col += vec3(0.8, 0.92, 1.0) * (pow(nh, 70.0) * 0.9 + pow(nh, 10.0) * 0.12) * (1.0 - land) * (1.0 - ice) * day * (1.0 - cl) * (1.0 - ta);',
-      '  float city = smoothstep(0.8, 0.96, noise(w * 110.0)) * smoothstep(0.42, 0.66, fbm3(w * 7.0 + 2.0)) * (1.0 - smoothstep(0.6, 0.9, edge));',
-      '  col += vec3(0.35, 0.9, 1.0) * city * land * (1.0 - ice) * smoothstep(0.35, 0.95, n.z) * (1.0 - cl) * (1.0 - ta) * 0.9;',
+      '  col += vec3(0.8, 0.92, 1.0) * (pow(nh, 70.0) * 0.4 + pow(nh, 10.0) * 0.12) * (1.0 - land) * day * (1.0 - cl) * (1.0 - ta);',
       '  col += vec3(0.02, 0.05, 0.16) * (1.0 - day);',
       '  col = mix(col, vec3(0.82, 0.93, 1.0) * (0.1 + 1.15 * max(ndl, 0.0) * day) + vec3(0.03, 0.06, 0.16), cl);',
       '  vec3 atm = mix(vec3(0.62, 0.5, 1.0), sky, smoothstep(-0.05, 0.35, ndl));',
@@ -253,35 +218,6 @@
       '  gl_FragColor = mix(outside, vec4(col, 1.0), 1.0 - smoothstep(1.0 - uPx * 1.5, 1.0, r));',
       '}'
     ].join('\n');
-    function landMap() {
-      var W = 2048, H = 1024, P = 128, offs = [-W, 0, W];
-      function layer(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c.getContext('2d'); }
-      var mask = layer(W + 2 * P, H);
-      mask.fillStyle = '#000'; mask.fillRect(0, 0, W + 2 * P, H); mask.fillStyle = '#fff';
-      lands.forEach(function (L) {
-        offs.forEach(function (off) {
-          mask.beginPath();
-          L.shape.forEach(function (p, i) {
-            var x = p[0] / (Math.PI * 2) * W + off + P, y = (0.5 - p[1] / Math.PI) * H;
-            if (i) mask.lineTo(x, y); else mask.moveTo(x, y);
-          });
-          mask.closePath(); mask.fill();
-        });
-      });
-      var soft = layer(W + 2 * P, H);
-      if (typeof soft.filter === 'string') {
-        soft.filter = 'blur(26px)'; soft.drawImage(mask.canvas, 0, 0); soft.filter = 'none';
-      } else {
-        var small = layer((W + 2 * P) / 32, H / 32);
-        small.drawImage(mask.canvas, 0, 0, small.canvas.width, small.canvas.height);
-        soft.imageSmoothingEnabled = true; soft.drawImage(small.canvas, 0, 0, W + 2 * P, H);
-      }
-      var m = mask.getImageData(P, 0, W, H).data, b = soft.getImageData(P, 0, W, H).data;
-      var outL = layer(W, H), out = outL.createImageData(W, H), o = out.data;
-      for (var i = 0; i < o.length; i += 4) { o[i] = m[i]; o[i + 1] = b[i]; o[i + 3] = 255; }
-      outL.putImageData(out, 0, 0);
-      return outL.canvas;
-    }
     var gl = null, glU = {}, glCanvas = stage.querySelector('.earth-gl');
     var glStyled = glCanvas && getComputedStyle(glCanvas).position === 'absolute';
     try { gl = glStyled ? glCanvas.getContext('webgl', { premultipliedAlpha: true, antialias: false }) : null; } catch (e) { gl = null; }
@@ -298,9 +234,10 @@
         var aLoc = gl.getAttribLocation(prog, 'a');
         gl.enableVertexAttribArray(aLoc); gl.vertexAttribPointer(aLoc, 2, gl.FLOAT, false, 0, 0);
         gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
-        var shapeMap = new Image(), upMap = function (img) { gl.activeTexture(gl.TEXTURE0); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); };
-        shapeMap.onload = function () { upMap(shapeMap); }; shapeMap.onerror = function () { upMap(landMap()); }; shapeMap.src = 'img/map/mask.webp';
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([8, 24, 58, 255]));
+        var globeMap = new Image();
+        globeMap.onload = function () { gl.activeTexture(gl.TEXTURE0); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, globeMap); frame(lastT); };
+        globeMap.src = 'img/map/world-m.webp';
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
@@ -429,7 +366,7 @@
     var TINTS = ['219, 232, 255', '219, 232, 255', '190, 228, 255', '159, 230, 255', '201, 184, 255'];
     function buildSky() {
       if (!sg) return;
-      var hr = hero.getBoundingClientRect(), orr = stage.getBoundingClientRect(), copy = document.querySelector('.hero-copy, .stop .in, .doc-hero h1').getBoundingClientRect();
+      var hr = hero.getBoundingClientRect(), orr = stage.getBoundingClientRect(), copy = document.querySelector('.hero-copy').getBoundingClientRect();
       skyW = hr.width; skyH = hr.height;
       skyCx = orr.left + orr.width / 2 - hr.left; skyCy = orr.top + orr.height / 2 - hr.top;
       skyDpr = Math.min(1.5, window.devicePixelRatio || 1);
@@ -494,17 +431,10 @@
       return false;
     }
 
-    var lastT = 0, spinAt = 0, spinT = 0, aimed = null;
+    var lastT = 0, spinAt = 0, spinT = 0;
     function turn(t) {
       var dt = Math.max(0, Math.min(100, t - spinT)); spinT = t;
-      if (!aimed) return spinAt += dt / 1000 * (Math.PI * 2 / SPIN);
-      var full = Math.PI * 2, d = (((-aimed.lon - spinAt) % full) + full * 1.5) % full - Math.PI;
-      return spinAt += reduce ? d : d * (1 - Math.exp(-dt / 420));
-    }
-    function aim(id) {
-      aimed = lands.filter(function (L) { return L.el.dataset.id === id; })[0] || null;
-      lands.forEach(function (L) { L.el.classList.toggle('on', L === aimed); });
-      if (reduce) frame(lastT);
+      return spinAt += dt / 1000 * (Math.PI * 2 / SPIN);
     }
     function frame(t) {
       var ease = 1 - Math.exp(-Math.max(0, Math.min(1000, t - lastT)) / 90);
@@ -535,8 +465,7 @@
       lands.forEach(function (L) {
         var q = onSphere(L.lon, L.lat, spin);
         var x = q.x * R, y = q.y * R;
-        if (L === aimed && y > 0) y = Math.max(y, 122);
-        L.fade += ((L !== aimed && overText(x, y, L.hw) ? 0 : 1) - L.fade) * (t ? ease : 1);
+        L.fade += ((overText(x, y, L.hw) ? 0 : 1) - L.fade) * (t ? ease : 1);
         var seen = smooth(0.2, 0.55, q.z) * L.fade;
         L.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
         L.el.style.opacity = seen.toFixed(3);
@@ -578,19 +507,6 @@
     }
     window.addEventListener('resize', fit);
     window.addEventListener('load', fit);
-
-    if (stage.dataset.aim) aim(stage.dataset.aim);
-    var stops = document.querySelectorAll('.stop[data-stop]'), rail = document.querySelectorAll('.atlas-rail a');
-    if (stops.length && 'IntersectionObserver' in window) {
-      var watch = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (!en.isIntersecting) return;
-          var id = en.target.dataset.stop; aim(id);
-          rail.forEach(function (a) { var on = a.dataset.land === id; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-        });
-      }, { rootMargin: window.matchMedia('(max-width: 860px)').matches ? '-70% 0px -29% 0px' : '-50% 0px -49% 0px' });
-      stops.forEach(function (el) { watch.observe(el); });
-    }
 
     if (!reduce) {
       var running = false, prevT = 0, slow = 0;
