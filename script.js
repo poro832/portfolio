@@ -3,9 +3,9 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce && 'IntersectionObserver' in window) root.classList.add('js');
 
-  // header: hairline once the page moves, menu on small screens
+  // header: stays at the top of the page; once it is out of view the menu becomes a list on the right edge
   var top = document.querySelector('.top');
-  function onScroll() { top.classList.toggle('scrolled', window.scrollY > 8); }
+  function onScroll() { top.classList.toggle('scrolled', window.scrollY > 72); }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
   var menu = document.querySelector('.menu');
@@ -19,13 +19,14 @@
   // nav marks the section in view
   var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
   if ('IntersectionObserver' in window) {
-    var seen = new IntersectionObserver(function (entries) {
+    var parts = [], seen = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        links.forEach(function (a) { a.classList.toggle('on', (a.getAttribute('href') === '#' + en.target.id || a.getAttribute('href') === en.target.id + '.html')); });
+        en.target.inBand = en.isIntersecting;
       });
+      var now = parts.filter(function (s) { return s.inBand; }).pop();
+      if (now) links.forEach(function (a) { a.classList.toggle('on', (a.getAttribute('href') === '#' + now.id || a.getAttribute('href') === now.id + '.html')); });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    links.forEach(function (a) { var h = a.getAttribute('href'), s = h[0] === '#' ? document.querySelector(h) : document.getElementById(h.replace('.html', '')); if (s) seen.observe(s); });
+    links.forEach(function (a) { var h = a.getAttribute('href'), s = h[0] === '#' ? document.querySelector(h) : document.getElementById(h.replace('.html', '')); if (s) { parts.push(s); seen.observe(s); } });
   }
 
   // sections rise in as they arrive
@@ -34,22 +35,6 @@
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
     }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
     document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
-  }
-
-  // home: the word before "서비스 개발" types itself in and out
-  var typed = document.querySelector('.typed');
-  var words = ['음성 AI', '문서 AI', 'LLM 기반', '검증 가능한'];
-  if (typed && !reduce) {
-    var w = 0, n = words[0].length, back = false;
-    (function tick() {
-      if (back && n === 0) { back = false; w = (w + 1) % words.length; n = 1; }
-      var word = words[w];
-      typed.textContent = word.slice(0, n);
-      var wait = back ? 85 : 170;
-      if (!back && n === word.length) { back = true; wait = 3000; }
-      n += back ? -1 : 1;
-      setTimeout(tick, wait);
-    })();
   }
 
   // home orbit: each logo runs on a tilted circle around the planet. Its depth decides everything
@@ -62,8 +47,8 @@
     root.classList.add('orbit-on');
     var D = Math.PI / 180;
     var rings = [
-      { r: 285, tilt: 64, roll: -14, period: 28, dir: 1, aMin: 0.95, aMax: 1.08, eMax: 0.24, rgb: '77, 141, 255', trailMs: 3300 },
-      { r: 395, tilt: 71, roll: 10, period: 44, dir: -1, aMin: 0.88, aMax: 0.97, eMax: 0.19, rgb: '54, 194, 240', trailMs: 4100 }
+      { r: 285, tilt: 72, roll: -9, period: 28, dir: 1, aMin: 0.95, aMax: 1.08, eMax: 0.24, rgb: '77, 141, 255', trailMs: 3300 },
+      { r: 395, tilt: 77, roll: 6, period: 44, dir: -1, aMin: 0.88, aMax: 0.97, eMax: 0.19, rgb: '54, 194, 240', trailMs: 4100 }
     ];
     var sats = Array.prototype.slice.call(stage.querySelectorAll('.sat')).map(function (el) {
       return { el: el, ring: rings[+el.dataset.ring], half: el.offsetWidth / 2, fade: 1 };
@@ -95,16 +80,17 @@
         o.aMul = ring.aMin + orbitRnd() * (ring.aMax - ring.aMin);
         o.e = ring.eMax * (0.35 + 0.65 * orbitRnd());
         o.peri = orbitRnd() * Math.PI * 2;
-        o.tilt = ring.tilt + (orbitRnd() - 0.5) * 16;
-        o.roll = ring.roll + (orbitRnd() - 0.5) * 18;
+        o.tilt = ring.tilt + (orbitRnd() - 0.5) * 8;
+        o.roll = ring.roll + (orbitRnd() - 0.5) * 8;
         o.phase = (i / mine.length) * Math.PI * 2 + (orbitRnd() - 0.5) * 0.25;
       });
     });
+    var lean = TILT_X, roll = TILT_Z, aim = 0;
     function view(x, y, z) {
-      var y1 = y * Math.cos(TILT_X) - z * Math.sin(TILT_X), z1 = y * Math.sin(TILT_X) + z * Math.cos(TILT_X);
-      var yaw = px * 9 * D;
+      var y1 = y * Math.cos(lean) - z * Math.sin(lean), z1 = y * Math.sin(lean) + z * Math.cos(lean);
+      var yaw = px * 9 * D * (1 - aim);
       var x2 = x * Math.cos(yaw) + z1 * Math.sin(yaw), z2 = -x * Math.sin(yaw) + z1 * Math.cos(yaw);
-      return { x: x2 * Math.cos(TILT_Z) - y1 * Math.sin(TILT_Z), y: x2 * Math.sin(TILT_Z) + y1 * Math.cos(TILT_Z), z: z2 };
+      return { x: x2 * Math.cos(roll) - y1 * Math.sin(roll), y: x2 * Math.sin(roll) + y1 * Math.cos(roll), z: z2 };
     }
     function onSphere(lon, lat, spin) {
       var l = lon + spin;
@@ -165,19 +151,21 @@
       ctx.restore();
     }
 
-    var VS = 'attribute vec2 a; uniform float uS; varying vec2 v; void main() { v = a * uS; gl_Position = vec4(a, 0.0, 1.0); }';
+    var VS = 'attribute vec2 a; uniform vec2 uS; varying vec2 v; void main() { v = a * uS; gl_Position = vec4(a, 0.0, 1.0); }';
     var FS = [
       '#ifdef GL_FRAGMENT_PRECISION_HIGH', 'precision highp float;', '#else', 'precision mediump float;', '#endif',
       'varying vec2 v;',
-      'uniform sampler2D uMap, uDecal, uMark; uniform mat3 uFwd, uInv; uniform vec3 uL; uniform float uPx, uTime;',
+      'uniform sampler2D uMap, uDecal, uMark, uTile; uniform mat3 uFwd, uInv; uniform vec3 uL; uniform vec4 uB; uniform vec2 uHome; uniform float uPx, uTime, uTop, uFlat, uNear, uInk, uSky;',
       'float hash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }',
       'float noise(vec3 x) { vec3 i = floor(x); vec3 f = fract(x); f = f * f * (3.0 - 2.0 * f);',
       '  return mix(mix(mix(hash(i), hash(i + vec3(1.0, 0.0, 0.0)), f.x), mix(hash(i + vec3(0.0, 1.0, 0.0)), hash(i + vec3(1.0, 1.0, 0.0)), f.x), f.y),',
       '             mix(mix(hash(i + vec3(0.0, 0.0, 1.0)), hash(i + vec3(1.0, 0.0, 1.0)), f.x), mix(hash(i + vec3(0.0, 1.0, 1.0)), hash(i + vec3(1.0)), f.x), f.y), f.z); }',
       'float fbm(vec3 p) { float s = 0.0; float a = 0.5; for (int i = 0; i < 4; i++) { s += a * noise(p); p = p * 2.07 + 1.3; a *= 0.5; } return s; }',
       'float fbm3(vec3 p) { float s = 0.0; float a = 0.5; for (int i = 0; i < 3; i++) { s += a * noise(p); p = p * 2.07 + 1.3; a *= 0.5; } return s * 1.14; }',
-      'vec3 ground(vec3 w) { float lat = asin(clamp(-w.y, -1.0, 1.0)) * 57.2957795; vec2 uv = vec2(fract(atan(w.x, w.z) / 6.2831853 + 0.1527778), (85.0 - lat) / 160.0);',
-      '  return mix(vec3(0.016, 0.05, 0.14), texture2D(uMap, uv).rgb, smoothstep(-74.0, -56.0, lat) * (1.0 - smoothstep(75.0, 84.0, lat))); }',
+      'vec3 ground(vec2 g) { vec2 uv = vec2(fract(g.x / 360.0 + 0.1527778), (85.0 - g.y) / 160.0);',
+      '  vec3 c = mix(vec3(0.016, 0.05, 0.14), texture2D(uMap, uv).rgb, smoothstep(-74.0, -56.0, g.y) * (1.0 - smoothstep(75.0, 84.0, g.y)));',
+      '  vec2 t = vec2((g.x - uB.x) * uB.z, (uB.y - g.y) * uB.w); vec2 e = smoothstep(vec2(0.0), vec2(0.06), t) * smoothstep(vec2(0.0), vec2(0.06), 1.0 - t);',
+      '  return mix(c, texture2D(uTile, t).rgb, e.x * e.y * uNear); }',
       'vec3 spinY(vec3 p, float a) { float c = cos(a); float s = sin(a); return vec3(c * p.x + s * p.z, p.y, c * p.z - s * p.x); }',
       'float clouds(vec3 w) { vec3 q = spinY(w, uTime * 0.012) * vec3(1.0, 2.6, 1.0); float c = fbm(q * 2.4 + vec3(0.0, 0.0, uTime * 0.004)); float d = fbm3(q * 7.0);',
       '  return smoothstep(0.55, 0.72, c + (d - 0.45) * 0.45) * 0.42; }',
@@ -188,26 +176,28 @@
       '  vec4 outside = vec4(sky * halo, halo);',
       '  if (r >= 1.0) { gl_FragColor = outside; return; }',
       '  vec3 n = vec3(p, sqrt(max(1.0 - r * r, 0.0)));',
-      '  vec3 w = uInv * n; vec3 surf = ground(w); float land = smoothstep(0.0, 0.07, surf.g - surf.b * 0.75);',
+      '  vec3 w = uInv * n; vec2 geo = vec2(atan(w.x, w.z), asin(clamp(-w.y, -1.0, 1.0))) * 57.2957795; geo = mix(geo, uHome + vec2(p.x, -p.y) * 57.2957795, uFlat); vec3 surf = ground(geo); float land = smoothstep(0.0, 0.07, surf.g - surf.b * 0.75);',
       '  float ndl = dot(n, L); float day = smoothstep(-0.3, 0.4, ndl);',
+      '  vec4 dc = vec4(0.0); vec4 mk = vec4(0.0); float ta = 0.0; float tdif = 0.0; float mdif = 0.0; vec2 mp = p * 175.0 + vec2(0.0, 12.0);',
+      '  if (uInk > 0.0) {',
       '  vec3 dq = vec3(n.x, 0.927 * n.y - 0.375 * n.z, 0.375 * n.y + 0.927 * n.z);',
       '  vec2 duv = vec2(0.5 + atan(dq.x, dq.z) / 2.4, 0.5 - asin(clamp(-dq.y, -1.0, 1.0)) / 2.4);',
-      '  vec4 dc = texture2D(uDecal, duv); float ta = dc.a;',
+      '  dc = texture2D(uDecal, duv) * uInk;',
       '  float ex = texture2D(uDecal, duv + vec2(0.0016, 0.0)).a - texture2D(uDecal, duv - vec2(0.0016, 0.0)).a;',
       '  float ey = texture2D(uDecal, duv + vec2(0.0, 0.0016)).a - texture2D(uDecal, duv - vec2(0.0, 0.0016)).a;',
-      '  float tdif = max(dot(normalize(n + vec3(-ex, -ey, 0.0) * 0.7), L), 0.0);',
-      '  vec2 mp = p * 175.0 + vec2(0.0, 12.0); float th = asin(clamp(mp.x / 110.0, -1.0, 1.0));',
+      '  tdif = max(dot(normalize(n + vec3(-ex, -ey, 0.0) * 0.7), L), 0.0);',
+      '  float th = asin(clamp(mp.x / 110.0, -1.0, 1.0));',
       '  for (int i = 0; i < 4; i++) { float q = 260.0 + 110.0 * (1.0 - cos(th)); float g = 28600.0 * sin(th) / q;',
       '    float gd = 28600.0 * (cos(th) * q - 110.0 * sin(th) * sin(th)) / (q * q); th = clamp(th - (g - mp.x) / max(gd, 0.05), -1.55, 1.55); }',
       '  float ms = 260.0 / (260.0 + 110.0 * (1.0 - cos(th)));',
       '  vec2 muv = vec2(0.5 + 110.0 * th / 220.0, 0.5 + mp.y / ms / 157.0);',
-      '  vec4 mk = texture2D(uMark, muv);',
+      '  mk = texture2D(uMark, muv) * uInk;',
       '  float mx = texture2D(uMark, muv + vec2(0.002, 0.0)).a - texture2D(uMark, muv - vec2(0.002, 0.0)).a;',
       '  float my = texture2D(uMark, muv + vec2(0.0, 0.003)).a - texture2D(uMark, muv - vec2(0.0, 0.003)).a;',
-      '  float mdif = max(dot(normalize(n + vec3(-mx, -my, 0.0) * 1.15), L), 0.0);',
-      '  float da = dc.a; ta = mk.a + da * (1.0 - mk.a);',
-      '  float cl = clouds(w) * (1.0 - 0.45 * ta); float shade = clouds(normalize(w + (uInv * L) * 0.02));',
-      '  vec3 col = surf * (0.16 + 1.25 * smoothstep(-0.25, 0.75, ndl)) * (1.0 - 0.25 * shade * day) * (1.0 - 0.6 * exp(-mp.x * mp.x / 5200.0 - mp.y * mp.y / 1500.0));',
+      '  mdif = max(dot(normalize(n + vec3(-mx, -my, 0.0) * 1.15), L), 0.0);',
+      '  ta = mk.a + dc.a * (1.0 - mk.a); }',
+      '  float cl = 0.0; float shade = 0.0; if (uSky > 0.0) { cl = clouds(w) * (1.0 - 0.45 * ta) * uSky; shade = clouds(normalize(w + (uInv * L) * 0.02)) * uSky; }',
+      '  vec3 col = surf * (0.16 + 1.25 * smoothstep(-0.25, 0.75, ndl)) * (1.0 - 0.25 * shade * day) * (1.0 - 0.6 * uInk * exp(-mp.x * mp.x / 7600.0 - mp.y * mp.y / 1500.0));',
       '  col = col * (1.0 - ta) + dc.rgb * (1.0 - mk.a) * (0.5 + 0.62 * tdif * mix(0.55, 1.0, day)) + mk.rgb * (0.5 + 0.62 * mdif * mix(0.55, 1.0, day));',
       '  float nh = max(dot(n, normalize(L + vec3(0.0, 0.0, 1.0))), 0.0);',
       '  col += vec3(0.8, 0.92, 1.0) * (pow(nh, 70.0) * 0.4 + pow(nh, 10.0) * 0.12) * (1.0 - land) * day * (1.0 - cl) * (1.0 - ta);',
@@ -215,7 +205,10 @@
       '  col = mix(col, vec3(0.82, 0.93, 1.0) * (0.1 + 1.15 * max(ndl, 0.0) * day) + vec3(0.03, 0.06, 0.16), cl);',
       '  vec3 atm = mix(vec3(0.62, 0.5, 1.0), sky, smoothstep(-0.05, 0.35, ndl));',
       '  col = mix(col, atm * (0.25 + 0.85 * day), pow(1.0 - n.z, 2.6) * 0.5);',
-      '  gl_FragColor = mix(outside, vec4(col, 1.0), 1.0 - smoothstep(1.0 - uPx * 1.5, 1.0, r));',
+      '  float lq = length(geo - vec2(79.78, 22.82)) / 17.03; float dark = lq < 0.5 ? mix(0.2, 0.56, lq * 2.0) : mix(0.56, 0.8, min(lq * 2.0 - 1.0, 1.0));',
+      '  col = mix(col, mix(surf, vec3(0.0196, 0.0275, 0.051), dark), uFlat);',
+      '  float edge = abs(v.y) / uTop; float veil = mix(1.0, clamp((1.0 - edge) / 0.44, 0.0, 1.0), uFlat);',
+      '  gl_FragColor = mix(outside, vec4(col, 1.0), 1.0 - smoothstep(1.0 - uPx * 1.5, 1.0, r)) * veil;',
       '}'
     ].join('\n');
     var gl = null, glU = {}, glCanvas = stage.querySelector('.earth-gl');
@@ -242,13 +235,13 @@
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        ['Fwd', 'Inv', 'Px', 'L', 'S', 'Time', 'Map', 'Decal', 'Mark'].forEach(function (n) { glU[n] = gl.getUniformLocation(prog, 'u' + n); });
-        gl.uniform1f(glU.S, S);
+        ['Fwd', 'Inv', 'Px', 'L', 'S', 'Time', 'Map', 'Decal', 'Mark', 'Tile', 'B', 'Top', 'Home', 'Flat', 'Near', 'Ink', 'Sky'].forEach(function (n) { glU[n] = gl.getUniformLocation(prog, 'u' + n); });
         gl.uniform3f(glU.L, -0.5, -0.42, 0.76);
         gl.uniform1i(glU.Map, 0);
         gl.uniform1i(glU.Decal, 1);
         gl.uniform1i(glU.Mark, 2);
-        [gl.TEXTURE1, gl.TEXTURE2].forEach(function (unit) {
+        gl.uniform1i(glU.Tile, 3);
+        [gl.TEXTURE1, gl.TEXTURE2, gl.TEXTURE3].forEach(function (unit) {
           gl.activeTexture(unit);
           gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
           gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
@@ -284,13 +277,13 @@
       var W = 1024, H = 730, K = W / 220, c = document.createElement('canvas');
       c.width = W; c.height = H;
       var g = c.getContext('2d'), head = getComputedStyle(document.documentElement).getPropertyValue('--head').trim() || 'sans-serif';
-      var size = 100 * K, base = H / 2 + size * 0.35;
+      var size = 88 * K, base = H / 2 + size * 0.35;
       g.font = '700 ' + size + 'px ' + head; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-      g.fillStyle = 'rgba(4, 12, 40, .45)'; g.fillText('DC', W / 2 + 3 * K, base + 5 * K);
-      for (var depth = 7; depth >= 1; depth--) { g.fillStyle = 'rgb(' + (54 - depth * 3) + ', ' + (84 - depth * 4) + ', ' + (158 - depth * 6) + ')'; g.fillText('DC', W / 2 + depth * 0.32 * K, base + depth * 0.5 * K); }
-      var grad = g.createLinearGradient(W / 2 - 55 * K, base - size * 0.75, W / 2 + 55 * K, base);
+      g.fillStyle = 'rgba(4, 12, 40, .45)'; g.fillText('Lee', W / 2 + 3 * K, base + 5 * K);
+      for (var depth = 7; depth >= 1; depth--) { g.fillStyle = 'rgb(' + (54 - depth * 3) + ', ' + (84 - depth * 4) + ', ' + (158 - depth * 6) + ')'; g.fillText('Lee', W / 2 + depth * 0.32 * K, base + depth * 0.5 * K); }
+      var grad = g.createLinearGradient(W / 2 - 72 * K, base - size * 0.75, W / 2 + 72 * K, base);
       grad.addColorStop(0, '#ffffff'); grad.addColorStop(0.4, '#e3edff'); grad.addColorStop(0.75, '#a9c4f2'); grad.addColorStop(1, '#7d9bd8');
-      g.fillStyle = grad; g.fillText('DC', W / 2, base);
+      g.fillStyle = grad; g.fillText('Lee', W / 2, base);
       return c;
     }
     function drawDecal() {
@@ -309,7 +302,15 @@
       var c1 = view(Math.cos(spin), 0, -Math.sin(spin)), c2 = view(0, 1, 0), c3 = view(Math.sin(spin), 0, Math.cos(spin));
       gl.uniformMatrix3fv(glU.Fwd, false, [c1.x, c1.y, c1.z, c2.x, c2.y, c2.z, c3.x, c3.y, c3.z]);
       gl.uniformMatrix3fv(glU.Inv, false, [c1.x, c2.x, c3.x, c1.y, c2.y, c3.y, c1.z, c2.z, c3.z]);
-      gl.uniform1f(glU.Px, 2 * S / glCanvas.width);
+      var full = dive > 0, u = R * K * zoom, sx = full ? W / 2 / u : S, sy = full ? H / 2 / u : S, flat = smooth(0.72, 1, fall);
+      gl.uniform2f(glU.S, sx, sy);
+      gl.uniform1f(glU.Top, sy);
+      gl.uniform1f(glU.Px, 2 * sx / glCanvas.width);
+      gl.uniform2f(glU.Home, land.lon, land.lat);
+      gl.uniform1f(glU.Flat, flat);
+      gl.uniform1f(glU.Near, tile ? smooth(0.12, 0.5, fall) * Math.min(1, (performance.now() - tile) / 400) : 0);
+      gl.uniform1f(glU.Ink, 1 - smooth(0.04, 0.3, dive));
+      gl.uniform1f(glU.Sky, 1 - smooth(0.3, 0.75, fall));
       gl.uniform1f(glU.Time, sec);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
@@ -321,7 +322,7 @@
       for (var i = 0; i < 4; i++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
       var ox = a * (Math.cos(E) - e), oy = a * Math.sqrt(1 - e * e) * Math.sin(E);
       var x = ox * Math.cos(o.peri) - oy * Math.sin(o.peri), y = ox * Math.sin(o.peri) + oy * Math.cos(o.peri);
-      var tilt = (o.tilt - py * 7) * D;
+      var tilt = (o.tilt - py * 3) * D;
       var y1 = y * Math.cos(tilt), z = y * Math.sin(tilt);
       var yaw = px * 9 * D;
       var x1 = x * Math.cos(yaw) + z * Math.sin(yaw);
@@ -366,18 +367,16 @@
     var TINTS = ['219, 232, 255', '219, 232, 255', '190, 228, 255', '159, 230, 255', '201, 184, 255'];
     function buildSky() {
       if (!sg) return;
-      var hr = hero.getBoundingClientRect(), orr = stage.getBoundingClientRect(), copy = document.querySelector('.hero-copy').getBoundingClientRect();
+      var hr = orbit.getBoundingClientRect(), orr = stage.getBoundingClientRect();
       skyW = hr.width; skyH = hr.height;
       skyCx = orr.left + orr.width / 2 - hr.left; skyCy = orr.top + orr.height / 2 - hr.top;
       skyDpr = Math.min(1.5, window.devicePixelRatio || 1);
       sky.width = Math.round(skyW * skyDpr); sky.height = Math.round(skyH * skyDpr);
       var rnd = seeded(777), want = Math.round(skyW * skyH / 1800);
-      var textRight = copy.right - hr.left, textBottom = copy.bottom - hr.top;
       stars = [];
       for (var tries = 0; stars.length < want && tries < want * 12; tries++) {
         var x = rnd() * skyW, y = rnd() * skyH;
         var keep = 0.18 + 0.82 * Math.exp(-Math.sqrt((x - skyCx) * (x - skyCx) + (y - skyCy) * (y - skyCy)) / 420);
-        if (x < textRight && y < textBottom) keep *= 0.3;
         if (rnd() > keep) continue;
         var big = rnd() < 0.035;
         stars.push({ x: x, y: y, r: big ? 1.3 + rnd() * 0.6 : 0.35 + rnd() * rnd() * 1.05, a: (0.3 + rnd() * 0.7) * Math.min(1, (skyH - y) / 240),
@@ -412,7 +411,7 @@
       }
     }
 
-    var markBox = { x0: -52, x1: 52, y0: -42, y1: 30 };
+    var markBox = { x0: -70, x1: 70, y0: -44, y1: 20 };
     function measureMark() {
       var mk = document.querySelector('.orb-mark'), pl = stage.querySelector('.planet');
       if (!mk || !pl) return;
@@ -431,16 +430,71 @@
       return false;
     }
 
+    var W = 0, H = 0, K = 1, dive = 0, fall = 0, zoom = 1, span = 0, tile = 0, tileAsked = false, landed = false, landedAt = 0, wide = null;
+    var land = { lon: 0, lat: 0, r: R }, about = document.querySelector('.abt'), terra = about && about.querySelector('.terra');
+    var diving = !!(gl && terra && !reduce);
+    if (diving) {
+      root.classList.add('dive');
+      about.querySelectorAll('[data-reveal]').forEach(function (el) { io.unobserve(el); });
+    }
+    function askTile() {
+      if (tileAsked || !gl) return; tileAsked = true;
+      var big = innerWidth > 860 && gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 4096, b = big ? [35.176, 85, 168.594, -9.043] : [45.7229, 37.0997, 107.2462, 10.7326], im = new Image();
+      im.onload = function () {
+        im.decode().then(function () {
+          gl.activeTexture(gl.TEXTURE3); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); gl.activeTexture(gl.TEXTURE0);
+          gl.uniform4f(glU.B, b[0], b[1], 1 / (b[2] - b[0]), 1 / (b[1] - b[3])); tile = performance.now();
+        });
+      };
+      im.src = 'img/map/' + (big ? 'littleboss' : 'shore') + '.webp';
+    }
+    function aimAt() {
+      var m = terra.getScreenCTM(), b = about.getBoundingClientRect(), s = m.a * 36.4089;
+      land = { lon: 45.7229 + (W / 2 - (m.e - b.left)) / s, lat: 37.0997 - (H / 2 - (m.f - b.top)) / s, r: s * 57.2957795 };
+    }
+    function sizeGL(full) {
+      wide = full;
+      var dpr = Math.min(1.5, window.devicePixelRatio || 1), st = glCanvas.style;
+      if (full) {
+        dpr = Math.min(dpr, Math.sqrt(3e6 / (W * H))) * glQ;
+        glCanvas.width = Math.round(W * dpr); glCanvas.height = Math.round(H * dpr);
+        st.width = W + 'px'; st.height = H + 'px'; st.left = R - W / 2 + 'px'; st.top = R - H / 2 + 'px';
+      } else {
+        glCanvas.width = glCanvas.height = Math.round(2 * R * S * dpr * K * glQ);
+        st.width = st.height = st.left = st.top = st.transform = '';
+      }
+      gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+    }
+    function setDive() {
+      if (!diving) return;
+      dive = Math.max(0, Math.min(1, window.scrollY / span)); if (dive > 0.995) dive = 1;
+      if (dive > 0) askTile();
+      var u = Math.min(1, dive / 0.94);
+      fall = u * u * u * (u * (u * 6 - 15) + 10);
+      aim = smooth(0, 0.55, dive); lean = TILT_X + (-land.lat * D - TILT_X) * aim; roll = TILT_Z * (1 - aim);
+      zoom = Math.pow(land.r / (R * K), fall);
+      if (wide !== dive > 0) sizeGL(dive > 0);
+      stage.style.transform = dive ? 'scale(' + (K * zoom).toFixed(5) + ')' : '';
+      if (dive) glCanvas.style.transform = 'scale(' + 1 / (K * zoom) + ')';
+      if (landed !== (dive === 1)) { landed = dive === 1; landedAt = performance.now(); root.classList.toggle('landed', landed); }
+      var show = dive > 0.84 ? true : dive < 0.74 ? false : null;
+      if (show !== null) about.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.toggle('in', show); });
+    }
+
     var lastT = 0, spinAt = 0, spinT = 0;
     function turn(t) {
       var dt = Math.max(0, Math.min(100, t - spinT)); spinT = t;
-      return spinAt += dt / 1000 * (Math.PI * 2 / SPIN);
+      if (!dive) spinAt += dt / 1000 * (Math.PI * 2 / SPIN);
+      var to = -land.lon * D - spinAt;
+      return spinAt + (to - Math.PI * 2 * Math.round(to / (Math.PI * 2))) * aim;
     }
     function frame(t) {
       var ease = 1 - Math.exp(-Math.max(0, Math.min(1000, t - lastT)) / 90);
       lastT = t;
       px += (tx - px) * 0.06; py += (ty - py) * 0.06;
-      drawSky(t);
+      setDive();
+      var out = 1 - smooth(0.02, 0.34, dive);
+      if (fall < 0.8) drawSky(t);
       sats.forEach(function (s) {
         var q = orbitPos(s, t);
         var k = (q.d + 1) / 2;
@@ -457,16 +511,18 @@
           return dx * dx + dy * dy < r * r;
         });
         s.fade += ((hid ? 0.15 : 1) - s.fade) * (t ? ease : 1);
-        s.el.style.opacity = ((0.3 + 0.7 * s.k) * s.fade).toFixed(3);
+        s.el.style.opacity = ((0.3 + 0.7 * s.k) * s.fade * out).toFixed(3);
+        s.el.style.visibility = out ? '' : 'hidden';
       });
-      drawTrails(t);
+      trails.forEach(function (g) { g.canvas.style.opacity = out; });
+      if (out) drawTrails(t);
       var spin = turn(t);
       if (gl) drawGL(spin, t / 1000); else drawEarth(spin);
       lands.forEach(function (L) {
         var q = onSphere(L.lon, L.lat, spin);
         var x = q.x * R, y = q.y * R;
         L.fade += ((overText(x, y, L.hw) ? 0 : 1) - L.fade) * (t ? ease : 1);
-        var seen = smooth(0.2, 0.55, q.z) * L.fade;
+        var seen = smooth(0.2, 0.55, q.z) * L.fade * out;
         L.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
         L.el.style.opacity = seen.toFixed(3);
         L.el.style.visibility = seen > 0.01 ? 'visible' : 'hidden';
@@ -475,20 +531,19 @@
 
     var glQ = 1;
     function fit() {
-      var w = orbit.clientWidth, narrow = w < 560;
-      rings[0].r = narrow ? 228 : 285;
-      rings[1].r = narrow ? 292 : 395;
-      var k = Math.max(0.38, Math.min(1, narrow ? w / 640 : w / 600));
-      stage.style.setProperty('--k', k.toFixed(3));
+      var w = orbit.clientWidth, h = orbit.clientHeight, narrow = w < 560;
+      rings[0].r = narrow ? 210 : 285;
+      rings[1].r = narrow ? 268 : 395;
+      var k = Math.max(0.38, Math.min(1.5, w / (narrow ? 590 : 980), (h / 2 - 100) / 245));
+      hero.style.setProperty('--k', k.toFixed(3));
+      W = w; H = h; K = k; span = Math.max(1, hero.offsetHeight - h);
+      if (diving) aimAt();
       var dpr = Math.min(2, window.devicePixelRatio || 1) * k;
       trails.forEach(function (g) {
         g.canvas.width = Math.round(TW * dpr); g.canvas.height = Math.round(TH * dpr);
         g.setTransform(dpr, 0, 0, dpr, TW / 2 * dpr, TH / 2 * dpr);
       });
-      if (gl) {
-        glCanvas.width = glCanvas.height = Math.round(2 * R * S * Math.min(1.5, window.devicePixelRatio || 1) * k * glQ);
-        gl.viewport(0, 0, glCanvas.width, glCanvas.height);
-      }
+      if (gl) sizeGL(wide === true);
       buildSky();
       measureMark();
       frame(lastT);
@@ -507,6 +562,7 @@
     }
     window.addEventListener('resize', fit);
     window.addEventListener('load', fit);
+    if (diving) window.addEventListener('load', function () { setTimeout(askTile, 1500); });
 
     if (!reduce) {
       var running = false, prevT = 0, slow = 0;
@@ -517,7 +573,7 @@
           slow = dt > 38 ? slow + 1 : Math.max(0, slow - 1);
           if (slow > 45) { glQ -= 0.25; slow = 0; fit(); }
         }
-        frame(t);
+        if (!(landed && window.scrollY > span * 0.995 && t - landedAt > 900)) frame(t);
         requestAnimationFrame(loop);
       };
       new IntersectionObserver(function (entries) {
@@ -709,14 +765,19 @@
   });
   if (rawEl) show('ok');
 
-  // contact: a static page can't send mail, so the form fills in the reader's mail app
+  // contact: a static page can't send mail, so the form opens a filled-in draft: Gmail on desktop, the mail app on phones
   var form = document.getElementById('mailform');
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     var f = form.elements;
-    var who = [f.name.value.trim(), f.org.value.trim()].filter(Boolean).join(' · ');
-    var subject = f.subject.value.trim() || '포트폴리오를 보고 연락드립니다';
-    var text = (who ? '보내는 사람: ' + who + '\n\n' : '') + f.message.value.trim();
-    location.href = 'mailto:ldd0826@naver.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+    var who = [f.org.value.trim(), f.name.value.trim()].filter(Boolean).join('의 '), about = f.subject.value.trim();
+    var subject = about || '포트폴리오를 보고 연락드립니다';
+    var text = [who && '안녕하세요, ' + who + '입니다.', about && about + ' 건으로 연락드립니다.', f.message.value.trim()].filter(Boolean).join('\n\n');
+    var to = 'ldd0826@naver.com', su = encodeURIComponent(subject), body = encodeURIComponent(text);
+    var sky = form.closest('section'); sky.classList.remove('sent'); void sky.offsetWidth; sky.classList.add('sent');
+    setTimeout(function () {
+      if (matchMedia('(pointer: coarse)').matches) location.href = 'mailto:' + to + '?subject=' + su + '&body=' + body;
+      else window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + to + '&su=' + su + '&body=' + body, '_blank', 'noopener');
+    }, reduce ? 0 : 750);
   });
 })();

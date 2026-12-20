@@ -10,12 +10,12 @@
 <meta property="og:title" content="이동찬 | AI 서비스 개발자">
 <meta property="og:description" content="모델이 틀려도, 서비스는 흔들리지 않게. AI 서비스 개발자 이동찬의 포트폴리오.">
 <meta property="og:url" content="https://poro832.github.io/portfolio/">
-<meta property="og:image" content="https://poro832.github.io/portfolio/img/og.jpg?v=20261219">
+<meta property="og:image" content="https://poro832.github.io/portfolio/img/og.jpg?v=20261220">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
-<meta property="og:image:alt" content="이동찬 포트폴리오 첫 화면: 왼쪽에 이름과 소개, 오른쪽에 프로젝트가 대륙으로 그려진 DC 행성">
+<meta property="og:image:alt" content="이동찬 포트폴리오: 왼쪽에 이름과 소개, 오른쪽에 프로젝트가 대륙으로 그려진 Lee 행성">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305070d'/%3E%3Ctext x='16' y='21' font-size='12' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%234d8dff'%3EDC%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305070d'/%3E%3Ctext x='16' y='23.5' font-size='21' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%234d8dff'%3EL%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- web fonts load without holding up the page; until they arrive the system font stands in -->
@@ -45,26 +45,16 @@
 
 <!-- Home -->
 <section class="hero" id="home">
-  <canvas class="stars" aria-hidden="true"></canvas>
-  <div class="wrap hero-in">
-    <div class="hero-copy">
-    <p class="badge">이동찬 · AI Service Developer</p>
-    <h1 class="hero-name">모델이 틀려도,<br>서비스는 흔들리지 않게.</h1>
-    <p class="hero-typed" aria-label="음성 AI, 문서 AI, LLM 기반, 검증 가능한 서비스 개발">
-      <span class="typed" aria-hidden="true">음성 AI</span><span class="caret" aria-hidden="true"></span><span aria-hidden="true"> 서비스 개발</span>
-    </p>
-    <div class="hero-cta">
-      <a class="btn btn-pri" href="#projects">프로젝트 보기 <span aria-hidden="true">→</span></a>
-      <a class="btn btn-out" href="#contact">연락하기</a>
-    </div>
-    </div>
-    <div class="orbit" role="img" aria-label="DC 행성이 지구처럼 자전하며, 늘봄·LittleBoss 등 직접 만든 프로젝트가 대륙으로 지나가고, 그 둘레로 AI 모델과 개발 도구 로고가 궤도를 도는 3D 그림.">
+  <h1 class="hid">이동찬, 음성 AI와 문서 AI 서비스 개발</h1>
+  <div class="hero-in">
+    <canvas class="stars" aria-hidden="true"></canvas>
+    <div class="orbit" role="img" aria-label="Lee 행성이 지구처럼 자전하며, 늘봄·LittleBoss 등 직접 만든 프로젝트가 대륙으로 지나가고, 그 둘레로 AI 모델과 개발 도구 로고가 궤도를 도는 3D 그림.">
     <div class="orbit-stage" aria-hidden="true">
       <canvas class="trail trail-back"></canvas>
       <div class="planet">
         <div class="globe3d">
           <div class="orb"><canvas class="earth" width="700" height="700"></canvas></div><canvas class="earth-gl"></canvas>
-          <div class="planet-mark"><span class="orb-mark">DC</span><svg class="orb-sub" viewBox="0 0 350 350"><defs><path id="orb-arc" d="M 52 240 A 150 62 0 0 0 298 240"/></defs><text text-anchor="middle"><textPath href="#orb-arc" startOffset="50%">AI SERVICE DEVELOPER</textPath></text></svg></div>
+          <div class="planet-mark"><span class="orb-mark">Lee</span><svg class="orb-sub" viewBox="0 0 350 350"><defs><path id="orb-arc" d="M 52 240 A 150 62 0 0 0 298 240"/></defs><text text-anchor="middle"><textPath href="#orb-arc" startOffset="50%">AI SERVICE DEVELOPER</textPath></text></svg></div>
         </div>
       </div>
       <span class="city" data-id="nulbom" data-lon="-0.1" data-lat="26.9" data-size="29" data-tone="0"><b>늘봄</b></span>
@@ -92,30 +82,26 @@
       <span class="sat sat-dev" data-ring="1" title="Caddy"><img src="img/tech/caddy.svg" alt="" width="26" height="26"></span>
     </div>
     </div>
-    <ul class="stats" aria-label="한눈에 보는 이동찬">
-      <li><em>만드는 것</em><b>음성·문서 AI</b><span>늘봄 안부 전화 · LittleBoss 행정 비서</span></li>
-      <li><em>맡는 범위</em><b>서버부터 배포까지</b><span>FastAPI·Lambda 서버, AI 연동, AWS 배포</span></li>
-      <li><em>일하는 방식</em><b>검증 후 사용</b><span>출력은 검사 후 저장, 결과는 테스트로 확인</span></li>
-      <li><em>인정받은 결과</em><b>최우수상 2회</b><span>AI 융합 학술대회 · LittleBoss · 늘봄</span></li>
-    </ul>
   </div>
 </section>
 
 <!-- About -->
 <section class="sec abt" id="about" aria-labelledby="about-h">
+  <svg class="terra" viewBox="250 0 1890 960" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+    <defs><radialGradient id="lamp" gradientUnits="userSpaceOnUse" cx="1240" cy="520" r="620"><stop offset="0" stop-color="#05070d" stop-opacity=".2"/><stop offset=".5" stop-color="#05070d" stop-opacity=".56"/><stop offset="1" stop-color="#05070d" stop-opacity=".8"/></radialGradient><linearGradient id="shoreline" gradientUnits="userSpaceOnUse" x1="0" y1="440" x2="0" y2="560"><stop offset="0" stop-color="#ffe2a8" stop-opacity="0"/><stop offset="1" stop-color="#ffe2a8"/></linearGradient></defs>
+    <image href="img/map/shore.webp" width="2240" height="960"/>
+    <rect width="2240" height="960" fill="url(#lamp)"/>
+    <path class="coast" pathLength="1" d="M243 2 226 8 224 20 213 27 212 34 205 40 211 51 210 65 201 69 192 69 195 76 186 83 185 89 178 91 178 99 184 99 198 108 207 107 219 103 238 103 254 96 263 97 274 103 276 106 275 115 280 124 290 129 290 135 296 143 312 153 319 171 324 176 333 178 343 188 349 187 368 201 378 231 396 249 409 256 415 279 420 285 429 284 442 292 459 295 473 302 480 310 489 312 490 315 495 316 502 324 516 332 527 335 536 335 548 331 557 324 571 330 578 329 583 331 592 328 602 330 622 330 630 335 629 341 636 341 639 336 652 330 659 337 670 342 680 341 695 347 734 376 763 383 819 383 835 393 840 406 850 411 870 412 889 429 910 430 930 424 935 426 946 434 965 436 971 432 981 432 987 439 1019 461 1029 471 1030 475 1029 483 1024 490 1024 496 1034 507 1039 516 1039 523 1053 543 1048 547 1046 561 1037 582 1039 596 1056 604 1060 609 1061 613 1056 631 1057 635 1061 642 1077 654 1083 664 1089 665 1092 670 1100 674 1121 676 1129 679 1135 693 1157 725 1160 742 1146 758 1145 762 1154 790 1150 813 1153 823 1152 852 1160 867 1178 877 1190 892 1211 896 1221 893 1228 897 1248 917 1260 926 1266 927 1273 931 1273 935 1263 939 1261 945 1265 950 1281 955 1285 955 1288 950 1295 945 1317 941 1326 942 1332 938 1348 934 1352 930 1365 928 1375 932 1385 932 1395 937 1405 934 1415 936 1422 946 1421 951 1430 957"/>
+  </svg>
   <div class="wrap">
-    <div class="sec-head" data-reveal><h2 id="about-h">About <em>Me</em></h2></div>
-    <div class="abt-g" data-reveal>
-    <div class="abt-me">
-      <p class="abt-n">이동찬<span>AI Service Developer</span></p>
-      <dl><dt>학교</dt><dd>신구대 컴퓨터소프트웨어과</dd><dt>활동</dt><dd>학과 과대표, 장학금 5회</dd><dt>수상</dt><dd>AI 융합 학술대회 최우수상 2회</dd></dl>
+    <div class="abt-top" data-reveal>
+      <div class="sec-head"><h2 id="about-h">About <em>Me</em></h2></div>
+      <div class="abt-me"><p>이동찬<span>AI Service Developer</span></p><ul><li>신구대 컴퓨터소프트웨어과</li><li>학과 과대표, 장학금 5회</li><li>AI 융합 학술대회 최우수상 2회</li></ul><a class="ln" href="about.html">자세한 소개와 이력 보기</a></div>
     </div>
-    <div class="abt-t">
-      <h3>모델이 맡을 일과<br>규칙이 맡을 일을 먼저 나눈다</h3>
-      <ul><li>LLM은 대화만, 판단은 규칙으로</li><li>모델 출력은 검증 후 저장</li><li>모델 공급자를 바꿔도 코드는 그대로</li><li>토큰 한도와 비용은 재 보고 결정</li><li>AWS 서버리스와 EC2 배포</li><li>에이전트 작업 규칙 플러그인 제작</li></ul>
-      <blockquote>“AI 출력은 항상 화면·로그·테스트로 끝을 본다.”<cite>StudyReel 발표에서</cite></blockquote>
-      <a class="ln" href="about.html">자세한 소개와 이력 보기</a>
-    </div>
+    <p class="abt-say" data-reveal><b class="sea">모델</b>이 맡을 일과<br><b class="land">규칙</b>이 맡을 일을 먼저 나눈다</p>
+    <div class="abt-do" data-reveal>
+      <div class="sea"><h3>모델이 맡는 일</h3><ul><li><b>듣고 대화하기</b><span>늘봄, 어르신과 안부 통화</span></li><li><b>문서에서 찾아 정리하기</b><span>LittleBoss, 마감일·서류·일정 추출</span></li><li><b>말로 풀어 쓰기</b><span>늘봄, 통화 요약과 번역</span></li></ul></div>
+      <div class="land"><h3>규칙이 맡는 일</h3><ul><li><b>점수와 등급</b><span>늘봄, 지표 4개를 식으로 계산</span></li><li><b>모델 출력 검사</b><span>LittleBoss, 깨진 JSON 단계별 복구</span></li><li><b>위급 감지</b><span>늘봄, 정해 둔 표현에 바로 알림</span></li></ul></div>
     </div>
   </div>
 </section>
@@ -217,12 +203,17 @@
 <section class="sec" id="experience" aria-labelledby="exp-h">
   <div class="wrap">
     <div class="sec-head" data-reveal><h2 id="exp-h">Experience &amp; <em>Awards</em></h2></div>
-    <ol class="xp" data-reveal>
-      <li><span class="d">2025.12</span><h3>AWS 자격증</h3><p>Certified AI Practitioner</p></li>
-      <li><span class="d">2026.01 ~ 02</span><h3>NxtCloud 교육 인턴</h3><p>대학 교직원·학생 AWS 실습 교육</p></li>
-      <li class="xp-a"><span class="d">2026.05</span><h3>AI 융합 학술대회 최우수상</h3><p>춘계 · LittleBoss</p></li>
-      <li><span class="d">2026.07 ~ 08</span><h3>LocalArchive 운영 모니터링</h3><p>교수님 회사 의뢰, 1인 작업</p></li>
-      <li class="xp-a"><span class="d">2026.11</span><h3>AI 융합 학술대회 최우수상</h3><p>추계 · 늘봄</p></li>
+    <ol class="xp" data-start="9">
+      <li><button type="button"><i></i><span class="d">2024.09 ~</span><b>학과 과대표</b></button><div class="xc"><img src="img/xp/planet.webp" alt="" width="460" height="460" loading="lazy"><h3>컴퓨터소프트웨어과 과대표</h3><p>성적우수장학금 2회, 모범장학금 3회</p></div></li>
+      <li class="xp-a"><button type="button"><i></i><span class="d">2025.09 ~ 12</span><b>YourConnect</b></button><div class="xc"><img src="img/xp/yourconnect.webp" alt="" width="700" height="528" loading="lazy"><h3>YourConnect, 교내 창업경진대회 우수상</h3><p>AI 채용 추천 서비스의 프론트엔드</p></div></li>
+      <li><button type="button"><i></i><span class="d">2025.12</span><b>AWS 자격증</b></button><div class="xc"><img src="img/xp/cloud.webp" alt="" width="460" height="463" loading="lazy"><h3>AWS Certified AI Practitioner</h3><p>AIF-C01 취득</p></div></li>
+      <li><button type="button"><i></i><span class="d">2026.01 ~ 02</span><b>NxtCloud</b></button><div class="xc"><img src="img/xp/3dayofai.webp" alt="" width="623" height="605" loading="lazy"><h3>NxtCloud 교육 인턴</h3><p>대학 교직원·학생 AWS 실습 교육, AI 실습 32개 설계</p></div></li>
+      <li><button type="button"><i></i><span class="d">2026.03</span><b>FlowTimer</b></button><div class="xc"><img src="img/xp/flowtimer.webp" alt="" width="700" height="416" loading="lazy"><h3>FlowTimer, 집중 타이머</h3><p>웹, Windows 앱, Chrome 확장이 타이머 코어 하나를 공유</p></div></li>
+      <li><button type="button"><i></i><span class="d">2026.04</span><b>Keel</b></button><div class="xc"><img src="img/xp/keel.webp" alt="" width="700" height="573" loading="lazy"><h3>Keel, 에이전트 작업 규칙</h3><p>Claude Code에 적용하는 플러그인, MIT 공개</p></div></li>
+      <li><button type="button"><i></i><span class="d">2026.04 ~ 06</span><b>StudyReel</b></button><div class="xc"><img src="img/xp/studyreel.webp" alt="" width="700" height="377" loading="lazy"><h3>StudyReel, 교육용 쇼츠 피드</h3><p>Gemini 토큰 한도 실측, 테스트 61개</p></div></li>
+      <li class="xp-a"><button type="button"><i></i><span class="d">2026.05</span><b>LittleBoss</b></button><div class="xc"><img src="img/t-littleboss.jpg" alt="LittleBoss 첫 화면" width="960" height="600" loading="lazy"><h3>LittleBoss, 춘계 학술대회 최우수상</h3><p>논문 심사와 현장 발표</p></div></li>
+      <li><button type="button"><i></i><span class="d">2026.07 ~ 08</span><b>LocalArchive</b></button><div class="xc"><img src="img/xp/localarchive.webp" alt="" width="696" height="370" loading="lazy"><h3>LocalArchive 운영 모니터링</h3><p>CloudWatch 알람 6종, SNS 장애 메일, 운영현황 페이지</p></div></li>
+      <li class="xp-a"><button type="button"><i></i><span class="d">2026.11</span><b>늘봄</b></button><div class="xc"><img src="img/t-nulbom.jpg" alt="늘봄 어르신 앱과 보호자 앱" width="960" height="600" loading="lazy"><h3>늘봄, 추계 학술대회 최우수상</h3><p>부산정보산업진흥원장상, 캡스톤 부문 발표</p></div></li>
     </ol>
     <p class="more"><a class="btn btn-out" href="about.html#experience">전체 이력 보기</a></p>
   </div>
@@ -234,27 +225,15 @@
     <div class="sec-head" data-reveal>
       <h2 id="contact-h">Get In <em>Touch</em></h2>
     </div>
-    <div class="contact">
-      <div class="contact-info" data-reveal>
-        <h3>연락처</h3>
-        <p>이메일 · GitHub · Notion</p>
-        <div class="c-row"><a class="c-card" href="mailto:ldd0826@naver.com"><span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6.5h18v11H3z M3 7l9 6 9-6"/></svg></span><span><b>Email</b>ldd0826@naver.com</span></a><button class="c-copy" type="button" data-copy="ldd0826@naver.com" aria-live="polite">주소 복사</button></div>
-        <a class="c-card" href="https://github.com/poro832"><span class="c-ico" aria-hidden="true"><img src="img/tech/github.svg" alt="" width="20" height="20"></span><span><b>GitHub</b>github.com/poro832</span></a>
-        <a class="c-card" href="https://app.notion.com/p/Workspace-318eba7c1614800bacb8ee1839ccba9c"><span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z M9 9h6M9 13h6M9 17h4"/></svg></span><span><b>Notion</b>수업·AI·프로젝트 정리</span></a>
-      </div>
-      <form class="contact-form" id="mailform" data-reveal>
-        <h3>메시지 보내기</h3>
-        <div class="f-row">
-          <label>이름<input name="name" type="text" autocomplete="name" placeholder="홍길동"></label>
-          <label>회사 · 소속<input name="org" type="text" autocomplete="organization" placeholder="회사명"></label>
-        </div>
-        <label>제목<input name="subject" type="text" placeholder="면접 제안"></label>
-        <label>내용<textarea name="message" rows="5" placeholder="내용 입력"></textarea></label>
-        <button class="btn btn-pri" type="submit">메일 앱으로 보내기 <span aria-hidden="true">→</span></button>
-        <p class="f-note">전송 시 메일 앱이 열리고 작성한 내용이 자동 입력됨. 메일 앱이 없으면 연락처의 '주소 복사' 이용.</p>
-      </form>
-    </div>
+    <form class="letter" id="mailform" aria-label="메시지 보내기" data-reveal>
+      <p>안녕하세요, <input name="org" type="text" autocomplete="organization" aria-label="회사 또는 소속" placeholder="회사명" maxlength="30">의 <input name="name" type="text" autocomplete="name" aria-label="이름" placeholder="이름" maxlength="20">입니다.</p>
+      <p><input name="subject" type="text" aria-label="용건" placeholder="면접 제안" maxlength="40"> 건으로 연락드립니다.</p>
+      <textarea name="message" rows="2" aria-label="내용" placeholder="전하고 싶은 말" maxlength="500"></textarea>
+      <button class="btn btn-pri" type="submit">Gmail로 보내기</button>
+    </form>
+    <p class="reach" data-reveal><span><a href="mailto:ldd0826@naver.com">Email</a><button class="c-copy" type="button" data-copy="ldd0826@naver.com" aria-live="polite">주소 복사</button></span><a href="https://github.com/poro832">GitHub</a><a href="https://app.notion.com/p/Workspace-318eba7c1614800bacb8ee1839ccba9c">Notion</a></p>
   </div>
+  <i class="sig" aria-hidden="true"></i>
   <div class="sky-end" aria-hidden="true"><img src="img/map/fly_lb.webp" alt="" width="2400" height="1030" loading="lazy"></div>
 </section>
 
@@ -277,6 +256,7 @@
 
 <script src="map.js"></script>
 <script src="voyage.js"></script>
+<script src="home.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
