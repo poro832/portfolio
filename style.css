@@ -88,7 +88,10 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: .86em; backgro
 .hero-in { position: relative; overflow: hidden; height: 100%; }
 .dive .hero { height: 160vh; height: 160svh; }
 .dive .hero-in { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; }
-.hid { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hero-typed { position: absolute; z-index: 2; left: 16px; right: 16px; top: calc(50% + var(--k, 1) * 245px); margin: 0; text-align: center; font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.3; pointer-events: none; }
+.typed { background: linear-gradient(90deg, var(--acc), var(--acc-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.caret { display: inline-block; width: 2px; height: 1.05em; background: var(--acc-2); margin-left: 3px; vertical-align: -.15em; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
 
 .orbit { position: absolute; inset: 0; z-index: 1; --cy: 50%; }
 .orbit::before, .orbit::after {
@@ -352,6 +355,8 @@ blockquote { margin: 28px 0 0; padding: 18px 22px; border-radius: 14px; backgrou
 .stages li[data-r="ok"] b { background: var(--ok); color: #05070d; }
 .stages li[data-r="ok"] em { background: var(--ok-soft); color: var(--ok); }
 .stages li[data-r="fail"] em { background: rgba(248, 113, 113, .15); color: #fca5a5; }
+.stages li[data-r="swap"] b { background: var(--warn); color: #05070d; }
+.stages li[data-r="swap"] em { background: rgba(251, 191, 36, .15); color: var(--warn); }
 .stages li[data-r="skip"] { opacity: .5; }
 .stages li[data-r="skip"] em { background: rgba(255, 255, 255, .07); color: var(--muted); }
 .out { padding: 12px; display: grid; gap: 6px; font-size: .84rem; }

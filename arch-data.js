@@ -53,7 +53,7 @@ var ARCH = {
         { id: 'web', ic: 'lb_up.png', t: '서류 업로드', s: 'User Client', what: '브라우저가 S3로 파일을 직접 전송. Slack에 올린 파일도 같은 경로로 처리.', why: 'API Gateway는 한 번에 10MB까지만 통과. 파일 이름과 종류만 보내 임시 주소를 받고, 파일은 그 주소로 전송.', drop: [['서버를 거쳐 업로드', '10MB를 넘는 공고문을 올릴 수 없음']] }
       ] },
       { t: '원본 보관', v: 'web s3', n: [
-        { id: 's3', ic: 'lb_s3.png', t: 'AWS S3', s: '원본 문서 저장', what: '원본 문서를 최대 50MB까지 보관.', why: '파일이 도착하면 다음 함수가 자동으로 실행.' }
+        { id: 's3', ic: 'lb_s3.png', t: 'AWS S3', s: '원본 문서 저장', what: '원본 문서를 보관.', why: '파일이 도착하면 다음 함수가 자동으로 실행.' }
       ] },
       { t: '글자 추출', e: 'Data Processing Layer', v: 's3 ext', ar: '>', n: [
         { id: 'ext', ic: 'lb_gear.png', t: 'Lambda: OCR', s: '파일 종류별로 처리', what: '글자가 들어 있는 PDF와 DOCX, HWPX는 그대로 읽고, 나머지만 OCR로 전달.', why: '공고문 대부분이 디지털 PDF. 글자를 바로 읽으면 OCR 오차가 없음.', drop: [['모든 문서에 OCR', '비용이 늘고 한글 오차가 생김']] },

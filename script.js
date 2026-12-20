@@ -37,12 +37,25 @@
     document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
   }
 
+  var typed = document.querySelector('.typed'), words = ['음성 AI', '문서 AI', 'LLM 기반', '검증 가능한'];
+  if (typed && !reduce) {
+    var w = 0, n = words[0].length, back = false;
+    (function tick() {
+      if (back && n === 0) { back = false; w = (w + 1) % words.length; n = 1; }
+      typed.textContent = words[w].slice(0, n);
+      var wait = back ? 85 : 170;
+      if (!back && n === words[w].length) { back = true; wait = 3000; }
+      n += back ? -1 : 1;
+      setTimeout(tick, wait);
+    })();
+  }
+
   // home orbit: each logo runs on a tilted circle around the planet. Its depth decides everything
   // the eye reads as 3D: behind the planet it is small, faint and under the disc; in front it is
   // large, bright and over it. The pointer leans the rings a little.
   var orbit = document.querySelector('.orbit');
   var stage = document.querySelector('.orbit-stage');
-  var hero = document.querySelector('.hero');
+  var hero = document.querySelector('.hero'), line = document.querySelector('.hero-typed');
   if (orbit && stage) {
     root.classList.add('orbit-on');
     var D = Math.PI / 180;
@@ -515,6 +528,7 @@
         s.el.style.visibility = out ? '' : 'hidden';
       });
       trails.forEach(function (g) { g.canvas.style.opacity = out; });
+      line.style.opacity = out;
       if (out) drawTrails(t);
       var spin = turn(t);
       if (gl) drawGL(spin, t / 1000); else drawEarth(spin);
@@ -732,17 +746,17 @@
   var rawEl = document.getElementById('raw');
   var outEl = document.getElementById('out');
   var stages = document.querySelectorAll('.stages li');
-  var labels = { ok: '성공', fail: '실패', skip: '건너뜀' };
+  var labels = { ok: '성공', fail: '실패', skip: '건너뜀', swap: '대체' };
   function show(name) {
     var raw = cases[name];
     rawEl.innerHTML = paint(raw);
     var res = parse(raw);
-    stages.forEach(function (li, i) { var r = res.tries[i] || 'skip'; li.dataset.r = r; li.querySelector('em').textContent = labels[r]; });
+    stages.forEach(function (li, i) { var r = res.tries[i] || 'skip'; if (i === 2 && r === 'ok') r = 'swap'; li.dataset.r = r; li.querySelector('em').textContent = labels[r]; });
     var d = res.data, failed = d === fallback, due = d.deadlines && d.deadlines[0];
     outEl.innerHTML =
       '<span class="doc-type' + (failed ? ' bad' : '') + '">' + esc(d.document_type) + '</span>' +
       '<span>' + esc(d.summary || '') + '</span>' +
-      (due ? '<span class="due">마감 <b>' + esc(due.date) + '</b>' + (due.urgency === 'high' ? ' · 급함' : '') + '</span>' : '<span class="due">마감일 없음 · 화면 구조는 그대로</span>');
+      (due ? '<span class="due">마감 <b>' + esc(due.date) + '</b>' + (due.urgency === 'high' ? ' · 급함' : '') + '</span>' : '<span class="due">문서 내용은 살리지 못함</span>');
   }
   var vm = document.getElementById('vmodal'), vframe = vm.querySelector('.vmodal-frame');
   document.querySelectorAll('[data-video]').forEach(function (a) {
