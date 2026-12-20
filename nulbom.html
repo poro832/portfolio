@@ -25,8 +25,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </noscript>
-<link rel="stylesheet" href="style.css?v=20261220c">
-<link rel="stylesheet" href="pages.css?v=20261220c">
+<link rel="stylesheet" href="style.css?v=20261220d">
+<link rel="stylesheet" href="pages.css?v=20261220d">
 <link rel="preload" as="image" href="img/map/fly_nb.webp">
 </head>
 <body>
@@ -62,8 +62,8 @@
 </div></div><p style="margin-top:26px;color:var(--muted);font-size:.9rem">진단이 아니라, 평소와 비교한 대화 변화 점수.</p></div></div></section>
 <section class="doc-sec" id="pick" aria-labelledby="pick-h"><div class="wrap row"><div><h2 id="pick-h">선택과 이유</h2></div><div><table class="pick"><thead><tr><th>고른 것</th><th>고르지 않은 것</th><th>이유</th></tr></thead><tbody><tr><td>전화</td><td><s>앱 안 음성 대화</s></td><td>설치와 로그인이 필요 없음</td></tr><tr><td>국내 070 (ClawOps)</td><td><s>Twilio, Asterisk</s></td><td>해외 번호는 받지 않을 가능성이 높음</td></tr><tr><td>규칙으로 점수 계산</td><td><s>LLM 채점</s></td><td>같은 대화에는 늘 같은 점수</td></tr><tr><td>통화 후 녹음 전체 전사</td><td><s>통화 중 전사 재사용</s></td><td>조각내면 "안"과 "아파요"가 끊겨 뜻이 뒤집힘</td></tr><tr><td>Prosody 음성</td><td><s>CLOVA Voice, Polly</s></td><td>월 약 99,000원에서 19,800원으로</td></tr><tr><td>EC2 서버 한 대</td><td><s>Lambda</s></td><td>통화 내내 연결을 유지해야 함</td></tr></tbody></table></div></div></section>
 <section class="doc-sec" id="fix" aria-labelledby="fix-h"><div class="wrap row"><div><h2 id="fix-h">문제 해결</h2></div><div><div class="fix"><article><h3>"아파트"를 "아프다"로 세는 문제</h3><p>어간 다음 글자까지 보고 실제 활용형만 집계.</p></article><article><h3>AI 목소리가 어르신 말로 세어지는 문제</h3><p>AI가 말한 구간을 표시해 두고 분석에서 제외.</p></article><article><h3>오류 없이 잡음이 나가는 문제</h3><p>실제 적용된 음성 형식을 확인하고, 다르면 바로 오류 처리.</p></article><article><h3>끝난 통화가 "통화 중"으로 잠기는 문제</h3><p>종료 신호 세 개를 한 곳에서 처리.</p></article></div></div></div></section>
-<section class="doc-sec" id="data" aria-labelledby="data-h"><div class="wrap row"><div><h2 id="data-h">데이터</h2></div><div><details class="fold"><summary>표 10개 구조 보기</summary><div class="erd"><div><h3>계정과 연결</h3><div class="tb"><b>guardians<span>보호자</span></b><p>이메일 인증, 활성화 시각</p></div><div class="tb"><b>elder_guardians<span>연결</span></b><p>어르신과 보호자, 여러 명 대 여러 명</p></div><div class="tb"><b>elders<span>어르신</span></b><p>통화 시각, 전화 동의, 원문 공유 동의</p></div></div><div><h3>통화와 분석</h3><div class="tb"><b>calls<span>통화 1건</span></b><p>예약/요청, 상태, 길이, 녹음 위치</p></div><div class="tb"><b>call_metrics<span>점수</span></b><p>점수, 등급, 지표 4개, 품질 낮음 표시</p></div></div><div><h3>LLM이 만든 글</h3><div class="tb"><b>call_reports<span>요약</span></b><p>요약 문장, 모델 이름. <em>30일 뒤 삭제</em></p></div><div class="tb"><b>call_turns<span>대화 한 줄</span></b><p>AI/어르신, 내용. <em>30일 뒤 삭제</em></p></div></div><div><h3>알림과 채팅</h3><div class="tb"><b>alerts<span>알림</span></b><p>통화, 종류, 보호자마다 한 건</p></div><div class="tb"><b>chat_sessions<span>채팅 묶음</span></b><p>시작과 마지막 시각, 요약</p></div><div class="tb"><b>chat_messages<span>채팅 한마디</span></b><p>위급 여부, 알림 시각. <em>30일 뒤 삭제</em></p></div></div></div></details></div></div></section>
-<section class="doc-sec" id="test" aria-labelledby="test-h"><div class="wrap row"><div><h2 id="test-h">검증</h2></div><div><dl class="num"><div><dt>서버 자동 테스트 통과 (2026.11)</dt><dd>2,138건</dd></div><div><dt>앱 테스트 통과 (2026.11)</dt><dd>457건</dd></div><div><dt>같은 녹음 100번 분석</dt><dd>같은 점수</dd></div></dl></div></div></section>
+<section class="doc-sec" id="data" aria-labelledby="data-h"><div class="wrap"><h2 id="data-h">데이터</h2><div class="erd" tabindex="0" role="group" aria-label="ERD"><a href="img/arch/erd-nulbom.svg" target="_blank" rel="noopener"><img src="img/arch/erd-nulbom.svg" alt="늘봄 ERD. 보호자와 어르신은 연결 표를 사이에 둔 여러 명 대 여러 명, 어르신 한 명에 통화 여러 건, 통화 한 건에 점수와 요약 하나씩과 대화 여러 줄, 알림은 보호자와 어르신과 통화를 함께 참조, 어르신 한 명에 채팅 묶음 여러 개와 그 안의 메시지 여러 개" width="1180" height="646" loading="lazy"></a></div></div></section>
+<section class="doc-sec" id="test" aria-labelledby="test-h"><div class="wrap row"><div><h2 id="test-h">검증</h2></div><div><dl class="num"><div><dt>통화에서 잃는 음성, 재현 시험</dt><dd><span class="was">33.6%</span>0%</dd></div><div><dt>AI 답변 준비 시간, 통화 1건씩</dt><dd><span class="was">5.2초</span>4.2초</dd></div><div><dt>부정 표현을 맞게 센 문장, 개발용 56개</dt><dd><span class="was">41개</span>56개</dd></div></dl><a class="ln" href="nulbom-eval.html">측정 방법과 전체 기록</a></div></div></section>
 <section class="doc-sec" id="limit" aria-labelledby="limit-h"><div class="wrap row"><div><h2 id="limit-h">남은 한계</h2></div><div><ul class="plain"><li>점수 기준은 시제품 단계의 값. 임상 검증 전.</li><li>동시 통화는 1통.</li><li>실제 어르신 대상 장기 시험은 진행하지 못함.</li></ul></div></div></section>
 <div class="wrap"><nav class="next" aria-label="다른 프로젝트"><a href="littleboss.html">다음 프로젝트, LittleBoss</a><a class="ln" href="projects.html">프로젝트 8개 보기</a></nav></div>
 </main>
@@ -83,9 +83,9 @@
   <div class="vmodal-frame"></div>
 </dialog>
 
-<script src="arch-data.js?v=20261220c"></script>
-<script src="script.js?v=20261220c"></script>
-<script src="arch.js?v=20261220c"></script>
+<script src="arch-data.js?v=20261220d"></script>
+<script src="script.js?v=20261220d"></script>
+<script src="arch.js?v=20261220d"></script>
 <script>
 (function () {
   var box = document.getElementById('calc'), q = function (n) { return box.querySelector('[name="' + n + '"]'); }, o = function (n, t) { box.querySelector('[data-o="' + n + '"]').textContent = t; };

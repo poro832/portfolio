@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>늘봄 측정 기록 | 이동찬</title>
+<meta name="description" content="늘봄 시험 통화의 지표 평균과, 음성 손실·답변 시간·부정 표현 집계의 개선 전후 기록.">
+<meta name="theme-color" content="#05070d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="늘봄 측정 기록 | 이동찬">
+<meta property="og:description" content="늘봄 시험 통화의 지표 평균과, 음성 손실·답변 시간·부정 표현 집계의 개선 전후 기록.">
+<meta property="og:url" content="https://poro832.github.io/portfolio/nulbom-eval.html">
+<meta property="og:image" content="https://poro832.github.io/portfolio/img/og-nulbom.jpg?v=20261219">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="늘봄, AI가 먼저 거는 안부 전화. 아래에 행성의 지평선과 늘봄 대륙">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305070d'/%3E%3Ctext x='16' y='23.5' font-size='21' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%234d8dff'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- web fonts load without holding up the page; until they arrive the system font stands in -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+</noscript>
+<link rel="stylesheet" href="style.css?v=20261220d">
+<link rel="stylesheet" href="pages.css?v=20261220d">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="index.html">Dongchan<b>Lee</b></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav"><span class="sr">메뉴</span><i></i><i></i><i></i></button>
+    <nav class="nav" id="nav" aria-label="메뉴"><a href="index.html#home">Home</a><a href="index.html#about">About Me</a><a href="projects.html" class="on" aria-current="true">Projects</a><a href="index.html#skills">Skills</a><a href="about.html#experience">Experience</a><a href="index.html#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap eval-top"><a class="back" href="nulbom.html#test">늘봄으로</a><h1>늘봄 측정 기록</h1></div>
+<section class="doc-sec" id="avg" aria-labelledby="avg-h"><div class="wrap row"><div><h2 id="avg-h">시험 통화 평균</h2></div><div><dl class="num n4"><div><dt>발화 비율</dt><dd>15.1%</dd></div><div><dt>응답 지연</dt><dd>1.9초</dd></div><div><dt>부정 표현</dt><dd>0.2번</dd></div><div><dt>점수</dt><dd>10.4점</dd></div></dl><dl class="how"><dt>대상</dt><dd>2026년 10월 6일부터 19일까지 건 시험 통화 가운데 지표가 기록된 13건. 말없이 끝난 1건은 제외.</dd><dt>조건</dt><dd>부정 표현은 받아쓰기를 켠 5건의 평균. 개발하며 건 전화라 실제 어르신의 값은 아님.</dd></dl></div></div></section>
+<section class="doc-sec" id="voice" aria-labelledby="voice-h"><div class="wrap row"><div><h2 id="voice-h">통화 음성</h2></div><div><dl class="num"><div><dt>잃은 음성</dt><dd><span class="was">33.6%</span>0%</dd></div><div><dt>무음으로 채운 구간</dt><dd><span class="was">33.6%</span>0%</dd></div></dl><dl class="how"><dt>문제</dt><dd>첫 실제 통화에서 20ms 음성 조각의 도착 시각이 1~3ms씩 어긋남. 이전 코드는 어긋난 조각을 버리고 무음으로 채움.</dd><dt>바꾼 것</dt><dd>10ms 안쪽의 어긋남은 이어진 음성으로 처리.</dd><dt>측정</dt><dd>60초 음성 20개에 최대 3ms의 어긋남을 넣어 이전 코드와 고친 코드를 비교. 실제 녹음이 아닌 재현 시험.</dd></dl></div></div></section>
+<section class="doc-sec" id="turn" aria-labelledby="turn-h"><div class="wrap row"><div><h2 id="turn-h">AI 답변 시간</h2></div><div><div class="turns"><ul><li class="c1">말 인식</li><li class="c2">답변 생성</li><li class="c3">음성 합성</li></ul><p>개선 전, 5번 대답</p><div><i class="c1" style="--s:0.821" title="인식 821ms">0.8초</i><i class="c2" style="--s:1.008" title="생성 1,008ms">1.0초</i><i class="c3" style="--s:3.382" title="합성 3,382ms">3.4초</i><b>5.2초</b></div><p>개선 후, 6번 대답</p><div><i class="c1" style="--s:0.88" title="인식 880ms">0.9초</i><i class="c2" style="--s:0.98" title="생성 980ms">1.0초</i><i class="c3" style="--s:2.387" title="합성 2,387ms">2.4초</i><b>4.2초</b></div><p>시험 통화 전체, 109번 대답</p><div><i class="c1" style="--s:0.88" title="인식 880ms">0.9초</i><i class="c2" style="--s:0.899" title="생성 899ms">0.9초</i><i class="c3" style="--s:2.081" title="합성 2,081ms">2.1초</i><b>3.9초</b></div></div><table class="ev"><thead><tr><th scope="col">평균</th><th scope="col">인식</th><th scope="col">생성</th><th scope="col">합성</th><th scope="col">합계</th></tr></thead><tbody><tr><td>개선 전</td><td>821ms</td><td>1,008ms</td><td>3,382ms</td><td>5,211ms</td></tr><tr><td>개선 후</td><td>880ms</td><td>980ms</td><td>2,387ms</td><td>4,246ms</td></tr><tr><td>전체</td><td>880ms</td><td>899ms</td><td>2,081ms</td><td>3,861ms</td></tr></tbody></table><dl class="how"><dt>문제</dt><dd>답변이 길수록 음성 합성이 오래 걸려 어르신이 기다리는 시간이 늘어남.</dd><dt>바꾼 것</dt><dd>답변 길이를 "두세 문장"에서 "한두 문장, 마흔 자 안팎"으로, 토큰 상한을 150에서 70으로 조정.</dd><dt>측정</dt><dd>2026년 10월 9일 배포 직전과 직후에 통화 1건씩. 표본이 작아 경향만 확인.</dd><dt>전체</dt><dd>중앙값 3.7초, 최대 8.1초. 개선 전 대답도 포함. 말이 끝났는지 기다리는 약 0.8초와 통신 지연은 제외.</dd></dl></div></div></section>
+<section class="doc-sec" id="neg" aria-labelledby="neg-h"><div class="wrap row"><div><h2 id="neg-h">부정 표현</h2></div><div><dl class="num"><div><dt>부정 문장 47개 중 찾은 수</dt><dd><span class="was">40개</span>47개</dd></div><div><dt>아닌 문장 9개 중 잘못 센 수</dt><dd><span class="was">8개</span>0개</dd></div></dl><table class="ev"><thead><tr><th scope="col">문장</th><th scope="col">정답</th><th scope="col">개선 전</th><th scope="col">개선 후</th></tr></thead><tbody><tr><td>아파트 사는 게 좋아요</td><td>0</td><td class="no">1</td><td class="ok">0</td></tr><tr><td>아버님이 아프셨어요</td><td>0</td><td class="no">1</td><td class="ok">0</td></tr><tr><td>요즘 힘듭니다</td><td>1</td><td class="no">0</td><td class="ok">1</td></tr><tr><td>외롭지만 견뎌요</td><td>1</td><td class="no">0</td><td class="ok">1</td></tr></tbody></table><dl class="how"><dt>문제</dt><dd>"아프", "힘들" 같은 앞부분만 세어 "아파트"는 잘못 세고 "힘듭니다"는 놓침. "아파트"를 세 번 말한 통화가 12점을 받음.</dd><dt>바꾼 것</dt><dd>다음 글자까지 보고 실제 활용형만 집계. 같은 통화가 0점.</dd><dt>조건</dt><dd>규칙을 고치며 함께 만든 문장 56개. 처음 보는 문장에서의 정확도는 측정 전.</dd></dl></div></div></section>
+<section class="doc-sec" id="same" aria-labelledby="same-h"><div class="wrap row"><div><h2 id="same-h">재현성과 자동 테스트</h2></div><div><dl class="num"><div><dt>같은 녹음 100번 분석</dt><dd>같은 점수</dd></div><div><dt>서버 자동 테스트, 2026.11</dt><dd>2,138건</dd></div><div><dt>앱 테스트, 2026.11</dt><dd>457건</dd></div></dl></div></div></section>
+<section class="doc-sec" id="todo" aria-labelledby="todo-h"><div class="wrap row"><div><h2 id="todo-h">아직 재지 못한 것</h2></div><div><ul class="plain"><li>실제 어르신 통화에서의 지표 값.</li><li>음성 인식의 글자 정확도.</li><li>점수와 실제 건강 상태의 관계.</li></ul></div></div></section>
+<div class="wrap"><nav class="next" aria-label="다른 페이지"><a href="nulbom.html">늘봄으로</a><a class="ln" href="littleboss-eval.html">LittleBoss 측정 기록</a></nav></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="index.html#home">Dongchan<b>Lee</b></a>
+    <div class="foot-links">
+      <a href="https://github.com/poro832" aria-label="GitHub"><img src="img/tech/github.svg" alt="" width="18" height="18"></a>
+      <a href="mailto:ldd0826@naver.com" aria-label="이메일"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v11H3z M3 7l9 6 9-6"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<dialog class="vmodal" id="vmodal" aria-label="시연 영상">
+  <button type="button" class="vmodal-x" aria-label="닫기">✕</button>
+  <div class="vmodal-frame"></div>
+</dialog>
+
+<script src="script.js?v=20261220d"></script>
+</body>
+</html>

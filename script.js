@@ -276,14 +276,14 @@
     function markMap() {
       var W = 1024, H = 730, K = W / 220, c = document.createElement('canvas');
       c.width = W; c.height = H;
-      var g = c.getContext('2d'), head = getComputedStyle(document.documentElement).getPropertyValue('--head').trim() || 'sans-serif';
-      var size = 88 * K, base = H / 2 + size * 0.35;
-      g.font = '700 ' + size + 'px ' + head; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-      g.fillStyle = 'rgba(4, 12, 40, .45)'; g.fillText('Lee', W / 2 + 3 * K, base + 5 * K);
-      for (var depth = 7; depth >= 1; depth--) { g.fillStyle = 'rgb(' + (54 - depth * 3) + ', ' + (84 - depth * 4) + ', ' + (158 - depth * 6) + ')'; g.fillText('Lee', W / 2 + depth * 0.32 * K, base + depth * 0.5 * K); }
+      var g = c.getContext('2d'), face = getComputedStyle(document.documentElement).getPropertyValue('--font').trim() || 'sans-serif', name = document.querySelector('.orb-mark').textContent;
+      var size = 66 * K, base = H / 2 + size * 0.35;
+      g.font = '800 ' + size + 'px ' + face; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+      g.fillStyle = 'rgba(4, 12, 40, .45)'; g.fillText(name, W / 2 + 3 * K, base + 5 * K);
+      for (var depth = 7; depth >= 1; depth--) { g.fillStyle = 'rgb(' + (54 - depth * 3) + ', ' + (84 - depth * 4) + ', ' + (158 - depth * 6) + ')'; g.fillText(name, W / 2 + depth * 0.32 * K, base + depth * 0.5 * K); }
       var grad = g.createLinearGradient(W / 2 - 72 * K, base - size * 0.75, W / 2 + 72 * K, base);
       grad.addColorStop(0, '#ffffff'); grad.addColorStop(0.4, '#e3edff'); grad.addColorStop(0.75, '#a9c4f2'); grad.addColorStop(1, '#7d9bd8');
-      g.fillStyle = grad; g.fillText('Lee', W / 2, base);
+      g.fillStyle = grad; g.fillText(name, W / 2, base);
       return c;
     }
     function drawDecal() {
@@ -551,9 +551,9 @@
     fit();
     var decalFinal = false;
     function headReady() {
-      var ok = !document.fonts;
-      if (document.fonts) document.fonts.forEach(function (f) { if (/Space Grotesk/.test(f.family) && String(f.weight) === '700' && f.status === 'loaded') ok = true; });
-      return ok;
+      var ok = !document.fonts, kr = false;
+      if (document.fonts) document.fonts.forEach(function (f) { if (/Space Grotesk/.test(f.family) && String(f.weight) === '700' && f.status === 'loaded') ok = true; if (/Pretendard/.test(f.family)) kr = true; });
+      return ok && (!document.fonts || kr && document.fonts.check('800 40px "Pretendard Variable"', '이동찬'));
     }
     function paintDecal() { if (decalFinal) return; decalFinal = headReady(); drawDecal(); }
     if (gl) {
