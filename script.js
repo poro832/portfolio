@@ -267,49 +267,18 @@
         stage.querySelector('.planet').classList.add('gl');
       }
     }
-    function decalMap() {
-      var W = 1024, H = 1024, K = W / 2.4, c = document.createElement('canvas');
-      c.width = W; c.height = H;
-      var g = c.getContext('2d'), head = getComputedStyle(document.documentElement).getPropertyValue('--head').trim() || 'sans-serif';
-      function row(phi) { return H / 2 - phi * K; }
-      g.textBaseline = 'alphabetic';
-      var sub = 'AI SERVICE DEVELOPER', fs = 33, gap = fs * 0.2, y = row(-0.16);
-      g.font = '700 ' + fs + 'px ' + head; g.textAlign = 'left';
-      var widths = sub.split('').map(function (ch) { return ch === ' ' ? fs * 0.3 : g.measureText(ch).width; });
-      var total = widths.reduce(function (a, b) { return a + b + gap; }, -gap), x = W / 2 - total / 2;
-      sub.split('').forEach(function (ch, i) {
-        if (ch !== ' ') {
-          g.fillStyle = 'rgba(6, 18, 60, .7)'; g.fillText(ch, x + 2, y + 3);
-          g.fillStyle = '#e2edff'; g.fillText(ch, x, y);
-        }
-        x += widths[i] + gap;
-      });
-      return c;
-    }
-    function markMap() {
-      var W = 1024, H = 730, K = W / 220, c = document.createElement('canvas');
-      c.width = W; c.height = H;
-      var g = c.getContext('2d'), face = getComputedStyle(document.documentElement).getPropertyValue('--font').trim() || 'sans-serif', name = document.querySelector('.orb-mark').textContent;
-      var size = 66 * K, base = H / 2 + size * 0.35;
-      g.font = '800 ' + size + 'px ' + face; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-      g.fillStyle = 'rgba(4, 12, 40, .45)'; g.fillText(name, W / 2 + 3 * K, base + 5 * K);
-      for (var depth = 7; depth >= 1; depth--) { g.fillStyle = 'rgb(' + (54 - depth * 3) + ', ' + (84 - depth * 4) + ', ' + (158 - depth * 6) + ')'; g.fillText(name, W / 2 + depth * 0.32 * K, base + depth * 0.5 * K); }
-      var grad = g.createLinearGradient(W / 2 - 72 * K, base - size * 0.75, W / 2 + 72 * K, base);
-      grad.addColorStop(0, '#ffffff'); grad.addColorStop(0.4, '#e3edff'); grad.addColorStop(0.75, '#a9c4f2'); grad.addColorStop(1, '#7d9bd8');
-      g.fillStyle = grad; g.fillText(name, W / 2, base);
-      return c;
-    }
-    function drawDecal() {
-      if (!gl) return;
-      gl.activeTexture(gl.TEXTURE1);
-      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, decalMap());
-      gl.activeTexture(gl.TEXTURE2);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, markMap());
-      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-      gl.activeTexture(gl.TEXTURE0);
-      stage.querySelector('.planet').classList.add('decal');
-      frame(lastT);
+    function ink(unit, src) {
+      var im = new Image();
+      im.onload = function () {
+        gl.activeTexture(unit);
+        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+        gl.activeTexture(gl.TEXTURE0);
+        if (unit === gl.TEXTURE2) stage.querySelector('.planet').classList.add('decal');
+        frame(lastT);
+      };
+      im.src = src;
     }
     function drawGL(spin, sec) {
       var c1 = view(Math.cos(spin), 0, -Math.sin(spin)), c2 = view(0, 1, 0), c3 = view(Math.sin(spin), 0, Math.cos(spin));
@@ -563,17 +532,7 @@
       frame(lastT);
     }
     fit();
-    var decalFinal = false;
-    function headReady() {
-      var ok = !document.fonts, kr = false;
-      if (document.fonts) document.fonts.forEach(function (f) { if (/Space Grotesk/.test(f.family) && String(f.weight) === '700' && f.status === 'loaded') ok = true; if (/Pretendard/.test(f.family)) kr = true; });
-      return ok && (!document.fonts || kr && document.fonts.check('800 40px "Pretendard Variable"', '이동찬'));
-    }
-    function paintDecal() { if (decalFinal) return; decalFinal = headReady(); drawDecal(); }
-    if (gl) {
-      if (headReady()) paintDecal(); else setTimeout(paintDecal, 3000);
-      if (document.fonts) document.fonts.addEventListener('loadingdone', function () { if (headReady()) paintDecal(); });
-    }
+    if (gl) { ink(gl.TEXTURE1, 'img/map/role.webp'); ink(gl.TEXTURE2, 'img/map/name.webp'); }
     window.addEventListener('resize', fit);
     window.addEventListener('load', fit);
     if (diving) window.addEventListener('load', function () { setTimeout(askTile, 1500); });
@@ -779,19 +738,15 @@
   });
   if (rawEl) show('ok');
 
-  // contact: a static page can't send mail, so the form opens a filled-in draft: Gmail on desktop, the mail app on phones
   var form = document.getElementById('mailform');
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     var f = form.elements;
     var who = [f.org.value.trim(), f.name.value.trim()].filter(Boolean).join('의 '), about = f.subject.value.trim();
     var subject = about || '포트폴리오를 보고 연락드립니다';
-    var text = [who && '안녕하세요, ' + who + '입니다.', about && about + ' 건으로 연락드립니다.', f.message.value.trim()].filter(Boolean).join('\n\n');
-    var to = 'ldd0826@naver.com', su = encodeURIComponent(subject), body = encodeURIComponent(text);
+    var text = [who && '안녕하세요, ' + who + '입니다.', about && about + ' 건으로 연락드립니다.', f.message.value.trim()].filter(Boolean).join('\r\n\r\n');
+    var mail = 'mailto:ldd0826@naver.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
     var sky = form.closest('section'); sky.classList.remove('sent'); void sky.offsetWidth; sky.classList.add('sent');
-    setTimeout(function () {
-      if (matchMedia('(pointer: coarse)').matches) location.href = 'mailto:' + to + '?subject=' + su + '&body=' + body;
-      else window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + to + '&su=' + su + '&body=' + body, '_blank', 'noopener');
-    }, reduce ? 0 : 750);
+    setTimeout(function () { location.href = mail; }, reduce ? 0 : 750);
   });
 })();

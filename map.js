@@ -20,9 +20,10 @@
   var VS = 'attribute vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }';
   var FS = [
     'precision highp float;',
-    'uniform sampler2D uW, uL, uT, uM; uniform vec2 uC, uR; uniform float uH, uZ, uY, uK, uTilt, uLon, uNight, uA, uGlow; uniform vec4 uB; uniform vec3 uF;',
+    'uniform sampler2D uW, uL, uT, uM; uniform vec2 uC, uR; uniform float uH, uZ, uY, uK, uTilt, uLon, uNight, uA, uV; uniform vec4 uB; uniform vec3 uF;',
     'const float PI = 3.14159265;',
     'float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+    'float arc(float x) { float y = x * x; return abs(x) < 0.3 ? x * (1.0 + y * (0.1666667 + y * (0.075 + y * (0.0446429 + y * 0.0303819)))) : asin(x); }',
     'void main() {',
     '  vec3 bg = vec3(0.0196, 0.0275, 0.051);',
     '  vec2 s = (gl_FragCoord.xy - uC) / uH; float d = max(1.0 - uTilt * s.y, 0.05); vec2 q = s / d / uZ; float r = length(vec2(q.x, q.y + uY));',
@@ -32,8 +33,8 @@
     '  if (uK > 0.8) { float c = cos(uY), sn = sin(uY); vec2 m = raw; float zz = sqrt(max(1.0 - dot(m, m), 0.0)); vec3 n = vec3(m, zz); q = mix(q, vec2(n.x, n.y * c + n.z * sn), globe); }',
     '  if (uK > 0.8 && rr >= 1.0 && globe > 0.5) { gl_FragColor = vec4(outc + (hash(gl_FragCoord.xy) - 0.5) / 255.0, 1.0); return; }',
     '  float ky = uK * q.y; if (abs(ky) >= 1.0) { gl_FragColor = vec4(outc, 1.0); return; }',
-    '  float p = asin(ky) / uK; float den = 1.0 - uK + uK * cos(p); float a = uK * q.x / den; if (abs(a) >= 1.0) { gl_FragColor = vec4(outc, 1.0); return; }',
-    '  float l = asin(a) / uK; if (abs(l) > PI || abs(p) > PI * 0.5) { gl_FragColor = vec4(outc, 1.0); return; }',
+    '  float p = arc(ky) / uK; float den = 1.0 - uK + uK * cos(p); float a = uK * q.x / den; if (abs(a) >= 1.0) { gl_FragColor = vec4(outc, 1.0); return; }',
+    '  float l = arc(a) / uK; if (abs(l) > PI || abs(p) > PI * 0.5) { gl_FragColor = vec4(outc, 1.0); return; }',
     '  float lat = p / PI * 180.0; float lon = uLon + l / PI * 180.0;',
     '  vec2 uv = vec2((lon + 55.0) / 360.0, (85.0 - lat) / 160.0);',
     '  vec3 col = texture2D(uW, uv).rgb; float li = texture2D(uL, uv).r;',
@@ -43,11 +44,13 @@
     '  float dl = mod(lon - uF.x + 540.0, 360.0) - 180.0; float ds = length(vec2(dl * cos(uF.y * PI / 180.0), lat - uF.y)) / uF.z; float near = 1.0 - smoothstep(0.75, 1.5, ds);',
     '  col *= mix(1.0, mix(0.34, 0.92, near), uNight);',
     '  vec3 lamp = mix(vec3(1.0, 0.55, 0.20), vec3(1.0, 0.84, 0.56), li);',
-    '  col += lamp * li * mix(0.42, mix(0.12, 1.15, near), uNight);',
+    '  col += lamp * li * mix(0.42, mix(0.12, 1.15, near), uNight) * (1.0 - uV);',
     '  float pole = smoothstep(-74.0, -54.0, lat) * (1.0 - smoothstep(75.0, 84.5, lat)); col = mix(bg, col, pole);',
     '  if (uK > 0.8) { vec3 n = vec3(raw, sqrt(max(1.0 - rr * rr, 0.0))); float ndl = dot(n, normalize(vec3(-0.5, 0.45, 0.74))); vec3 g = col * (0.16 + 1.2 * smoothstep(-0.25, 0.75, ndl)); g = mix(g, vec3(0.26, 0.55, 1.0) * (0.25 + 0.8 * smoothstep(-0.3, 0.5, ndl)), pow(1.0 - n.z, 3.0) * 0.62); col = mix(col, g, globe); }',
     '  float ea = smoothstep(PI, PI * 0.93, abs(l)); col = mix(bg, col, mix(ea, 1.0, globe));',
     '  if (uK > 0.8) col = mix(col, outc, smoothstep(1.0 - 2.5 / uH / uZ, 1.0, rr) * globe);',
+    '  if (uV > 0.0) { float vq = length(vec2(lon, lat) - vec2(79.78, 22.82)) / 17.03; float dark = vq < 0.5 ? mix(0.2, 0.56, vq * 2.0) : mix(0.56, 0.8, min(vq * 2.0 - 1.0, 1.0));',
+    '    float edge = min(gl_FragCoord.y, uR.y - gl_FragCoord.y) / uR.y; col = mix(col, bg, uV * (1.0 - (1.0 - dark) * clamp(edge / 0.22, 0.0, 1.0))); }',
     '  gl_FragColor = vec4(col + (hash(gl_FragCoord.xy) - 0.5) / 255.0, 1.0);',
     '}'].join('\n');
   function sh(t, src) { var o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(o)); return null; } return o; }
@@ -56,7 +59,7 @@
   gl.attachShader(prog, v); gl.attachShader(prog, f); gl.linkProgram(prog); gl.useProgram(prog);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.bindAttribLocation(prog, 0, 'a'); gl.vertexAttribPointer(gl.getAttribLocation(prog, 'a'), 2, gl.FLOAT, false, 0, 0);
-  var U = {}; ['W', 'L', 'T', 'M', 'C', 'R', 'H', 'Z', 'Y', 'K', 'Tilt', 'Lon', 'Night', 'A', 'B', 'F'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, 'u' + n); });
+  var U = {}; ['W', 'L', 'T', 'M', 'C', 'R', 'H', 'Z', 'Y', 'K', 'Tilt', 'Lon', 'Night', 'A', 'B', 'F', 'V'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, 'u' + n); });
   ['W', 'L', 'T', 'M'].forEach(function (n, i) { gl.uniform1i(U[n], i); });
   var aniso = gl.getExtension('EXT_texture_filter_anisotropic');
   function tex(unit, wrap, px) {
@@ -87,33 +90,39 @@
     load('img/map/' + id + '-l.webp', function (im) { t.l = tex(3, false, [0, 0, 0, 255]); put(3, t.l, im, two); t.n++; t.at = performance.now(); ask(); });
   }
 
-  var W = 0, H = 0, dpr = 1, narrow = false, keys = [], pos = [];
+  var root = document.documentElement, terra = document.querySelector('.abt .terra'), back = !!terra && root.classList.contains('dive'), said = back && document.querySelector('.abt > .wrap');
+  var W = 0, H = 0, full = 0, pin = 0, dpr = 1, narrow = false, warm = false, keys = [], pos = [];
   function keyframes() {
     var half = H / 2;
     keys = stops.map(function (el) {
       var k = el.dataset.stop, L = LANDS[k];
-      if (k === 'globe') return { lon: 60, lat: 14, k: 1, z: narrow ? Math.min(.72, W / H * .72) : Math.min(.76, W * .26 / half), x: narrow ? .5 : .69, y: narrow ? .58 : .52, tilt: 0, night: 0 };
-      if (k === 'all') return { lon: 125, lat: 4, k: .02, z: (narrow ? W * .98 : Math.min(W * .94, 1640)) / (2 * Math.PI) / half, x: .5, y: narrow ? .54 : .55, tilt: .12, night: 0 };
+      if (k === 'globe') return { at: k, lon: 60, lat: 14, k: 1, z: narrow ? Math.min(.72, W / H * .72) : Math.min(.76, W * .26 / half), x: narrow ? .5 : .69, y: narrow ? .58 : .52, tilt: 0, night: 0 };
+      if (k === 'all') return { at: k, lon: 125, lat: 4, k: .02, z: (narrow ? W * .98 : Math.min(W * .94, 1640)) / (2 * Math.PI) / half, x: .5, y: narrow ? .54 : .55, tilt: .12, night: 0 };
       var zw = (narrow ? W * .74 : Math.min(W * .5, 860)) / (L.z[0] * D * Math.cos(L.c[1] * D) * .5 + L.z[0] * D * .5), zh = H * (narrow ? .66 : .64) / (L.z[1] * D);
-      return { id: k, lon: L.c[0], lat: L.c[1], k: .3, z: Math.min(zw, zh) / half, x: narrow ? .5 : Math.max(.64, 1 - (W * .5 - 30) / W * .74), y: narrow ? .53 : .5, tilt: .26, night: 1 };
+      return { id: k, at: k, lon: L.c[0], lat: L.c[1], k: .3, z: Math.min(zw, zh) / half, x: narrow ? .5 : Math.max(.64, 1 - (W * .5 - 30) / W * .74), y: narrow ? .53 : .5, tilt: .26, night: 1 };
     });
+    if (!back) return;
+    var m = terra.getScreenCTM(), s = m.a * 36.4089, mid = innerHeight / 2;
+    keys.unshift({ at: 'about', lon: 45.7229 + (W / 2 - m.e) / s, lat: 37.0997 - (mid - (m.f + scrollY - pin)) / s, k: .02, z: s / D / half, x: .5, y: mid / H, tilt: 0, night: 0 });
   }
+  function line(y) { return y + (narrow ? H + (innerHeight - H) / 2 : innerHeight / 2); }
   function measure() {
-    W = view.clientWidth; H = view.clientHeight; narrow = matchMedia('(max-width: 860px)').matches; dpr = Math.min(narrow ? 2 : 1.5, devicePixelRatio || 1);
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); gl.viewport(0, 0, canvas.width, canvas.height);
+    W = view.clientWidth; H = view.clientHeight; full = canvas.clientHeight; narrow = matchMedia('(max-width: 860px)').matches; dpr = Math.min(narrow ? 2 : 1.5, devicePixelRatio || 1);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(full * dpr); gl.viewport(0, 0, canvas.width, canvas.height);
     var y = scrollY; pos = stops.map(function (el) { var r = el.getBoundingClientRect(); return r.top + y + r.height / 2; });
+    pin = sec.getBoundingClientRect().top + y; if (back) pos.unshift(line(pin)), pos[1] = mix(pos[0], pos[2], .58); else pos[0] = Math.max(pos[0], line(0));
     pins.forEach(function (p) { p.w = p.el.lastChild.offsetWidth + 16; }); keyframes(); ask();
   }
   function ease(t) { t = Math.max(0, Math.min(1, t)); return t * t * t * (t * (t * 6 - 15) + 10); }
   function mix(a, b, t) { return a + (b - a) * t; }
   function cam() {
-    var line = scrollY + (narrow ? H + (innerHeight - H) / 2 : innerHeight / 2), i = 0;
-    while (i < pos.length - 2 && line > pos[i + 1]) i++;
-    var f = Math.max(0, Math.min(1, (line - pos[i]) / (pos[i + 1] - pos[i]))), a = keys[i], b = keys[i + 1];
-    var e = reduce ? (f < .5 ? 0 : 1) : ease((f - .22) / .56);
+    var l = line(scrollY), i = 0;
+    while (i < pos.length - 2 && l > pos[i + 1]) i++;
+    var f = Math.max(0, Math.min(1, (l - pos[i]) / (pos[i + 1] - pos[i]))), a = keys[i], b = keys[i + 1];
+    var out = back && i === 0, fo = Math.min(1, f / .94), e = reduce ? (f < .5 ? 0 : 1) : out ? fo * fo * (3 - 2 * fo) : ease((f - .22) / .56), z = Math.exp(mix(Math.log(a.z), Math.log(b.z), e)), g = out ? (1 / z - 1 / a.z) / (1 / b.z - 1 / a.z) : e;
     var dl = ((b.lon - a.lon + 540) % 360) - 180, far = Math.hypot(dl, b.lat - a.lat) / 130;
     var dip = a.id && b.id ? Math.min(.55, .2 + far * .35) : 0, hop = Math.sin(Math.PI * e);
-    return { i: i, f: f, e: e, act: f < .5 ? i : i + 1, lon: a.lon + dl * e, lat: mix(a.lat, b.lat, e), k: mix(a.k, b.k, e), z: Math.exp(mix(Math.log(a.z), Math.log(b.z), e)) * (1 - dip * hop), x: mix(a.x, b.x, e), y: mix(a.y, b.y, e), tilt: mix(a.tilt, b.tilt, e) * (1 - .4 * hop * (dip ? 1 : 0)), night: mix(a.night, b.night, e) * (1 - .8 * hop * (dip ? 1 : 0)) };
+    return { i: i, f: f, e: e, act: f < .5 ? i : i + 1, out: out, lon: a.lon + dl * g, lat: mix(a.lat, b.lat, g), k: mix(a.k, b.k, e), z: z * (1 - dip * hop), x: mix(a.x, b.x, e), y: mix(a.y, b.y, e), tilt: mix(a.tilt, b.tilt, e) * (1 - .4 * hop * (dip ? 1 : 0)), night: mix(a.night, b.night, e) * (1 - .8 * hop * (dip ? 1 : 0)) };
   }
   function project(c, lon, lat) {
     var l = (((lon - c.lon + 540) % 360 + 360) % 360 - 180) * D, p = lat * D, half = H / 2, x, y, seen = 1;
@@ -136,7 +145,7 @@
   var shown = '';
   function place(c) {
     var act = keys[c.act].id, off = Math.abs(c.f - (c.act === c.i ? 0 : 1)), clear = Math.max(0, Math.min(1, (.30 - off) / .1));
-    var all = keys[c.act].k < .1 ? Math.max(0, Math.min(1, (.34 - off) / .12)) : 0;
+    var all = keys[c.act].at === 'all' ? Math.max(0, Math.min(1, (.34 - off) / .12)) : 0;
     Object.keys(names).forEach(function (id) {
       var n = names[id], q = project(c, n.L.c[0], n.L.c[1]), dim = act ? (id === act ? 0 : (narrow ? 0 : .55 * clear)) : Math.max(all, c.k > .8 ? q[2] * clear * .0 : 0), o = q[2] * dim;
       if (act && !narrow && q[0] < W * .46) o = 0;
@@ -148,25 +157,34 @@
       var q = project(c, p.at[0], p.at[1]); p.el.style.visibility = clear > .03 ? 'visible' : 'hidden'; p.el.style.opacity = clear.toFixed(2);
       p.el.style.transform = 'translate(' + q[0].toFixed(1) + 'px,' + q[1].toFixed(1) + 'px)'; p.el.classList.toggle('flip', q[0] + p.w > W - 6);
     });
-    var key = keys[c.act].id || stops[c.act].dataset.stop;
-    if (key !== shown) { shown = key; rail.forEach(function (a) { var on = a.dataset.land === key; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); view.dataset.at = key === 'globe' || key === 'all' ? key : 'land'; }
+    var key = keys[c.act].at;
+    if (key !== shown) { shown = key; rail.forEach(function (a) { var on = a.dataset.land === key; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); view.dataset.at = keys[c.act].id ? 'land' : key === 'globe' ? key : 'all'; }
   }
   var queued = false, vis = false;
   function ask() { if (!queued && vis) { queued = true; requestAnimationFrame(paint); } }
   function paint(now) {
     queued = false; if (!W) return;
-    var c = cam(), id = keys[c.act].id, nx = keys[Math.min(keys.length - 1, c.act + 1)].id; want(id); if (vis) want(nx);
-    var t = id && tiles[id], ta = t && t.n === 2 ? Math.min(1, (now - t.at) / 350) : 0, L = id ? LANDS[id] : LANDS.nulbom, half = canvas.height / 2;
+    if (back) {
+      var away = scrollY > pin && view.classList.contains('ready'); root.classList.toggle('away', away);
+      if (scrollY > 0) want('littleboss');
+      if (!away) { said.style.opacity = said.style.pointerEvents = ''; if (warm) return; }
+      warm = view.classList.contains('ready');
+    }
+    var c = cam(), id = c.out ? 'littleboss' : keys[c.act].id, nx = keys[Math.min(keys.length - 1, c.act + 1)].id; if (!back || away) want(id), want(nx); if (away) want(keys[2].id);
+    if (away) { var left = c.out ? 1 - ease((c.e - .15) / .5) : 0; said.style.opacity = left; said.style.pointerEvents = left > .5 ? '' : 'none'; }
+    var show = H + (full - H) * (c.out ? 1 - ease((c.e - .5) / .5) : 0); if (full > H) view.style.clipPath = 'inset(0 0 ' + (H - show).toFixed(1) + 'px)';
+    var t = id && tiles[id], ta = t && t.n === 2 ? Math.min(1, (now - t.at) / 350) * (c.out ? 1 - ease((c.e - .3) / .4) : 1) : 0, L = id ? LANDS[id] : LANDS.nulbom, px = canvas.height / full, half = H * px / 2;
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, W0); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, L0);
     gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, ta > 0 ? t.c : blank); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, ta > 0 ? t.l : blankL);
-    gl.uniform2f(U.C, c.x * canvas.width, (1 - c.y) * canvas.height); gl.uniform1f(U.H, half); gl.uniform1f(U.Z, c.z); gl.uniform1f(U.K, c.k);
+    gl.uniform2f(U.C, c.x * canvas.width, canvas.height - c.y * H * px); gl.uniform2f(U.R, canvas.width, canvas.height); gl.uniform1f(U.V, c.out ? 1 - Math.min(1, c.e * 1.6) : 0); gl.uniform1f(U.H, half); gl.uniform1f(U.Z, c.z); gl.uniform1f(U.K, c.k);
     gl.uniform1f(U.Y, c.k > .8 ? mix(Math.sin(c.lat * D * c.k) / c.k, c.lat * D, ease((c.k - .8) / .2)) : Math.sin(c.lat * D * c.k) / c.k);
     gl.uniform1f(U.Tilt, c.tilt); gl.uniform1f(U.Lon, c.lon); gl.uniform1f(U.Night, c.night); gl.uniform1f(U.A, ta);
     gl.uniform4f(U.B, L.b[0], L.b[1], 1 / (L.b[2] - L.b[0]), 1 / (L.b[1] - L.b[3])); gl.uniform3f(U.F, L.c[0], L.c[1], Math.max(L.z[0] * Math.cos(L.c[1] * D), L.z[1]) / 2);
-    gl.drawArrays(gl.TRIANGLES, 0, 3); place(c); if (ta > 0 && ta < 1) ask();
+    gl.drawArrays(gl.TRIANGLES, 0, 3); place(c); if (t && t.n === 2 && now - t.at < 350) ask();
   }
   new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) { start(); measure(); } }, { rootMargin: '100% 0px' }).observe(sec);
   addEventListener('scroll', ask, { passive: true });
-  new ResizeObserver(measure).observe(sec); addEventListener('resize', measure);
+  if (back) addEventListener('load', function () { setTimeout(function () { want('littleboss'); want('nulbom'); }, 2000); });
+  new ResizeObserver(measure).observe(sec.parentNode); addEventListener('resize', measure);
   canvas.addEventListener('webglcontextlost', function () { sec.classList.add('flat'); });
 })();
