@@ -351,7 +351,8 @@ main:has(> .hero)::before { content: ""; position: absolute; inset: 0; z-index: 
 @media (min-width: 861px) and (max-width: 1100px), (min-width: 861px) and (max-height: 690px) {
   .land .shot.big { width: 330px; }
 }
-.atlas + .more { margin: 0; padding: 12px 0 44px; }
+.leave .more { margin: 0 auto; padding-top: 12px; padding-bottom: 44px; }
+.leave .btn { pointer-events: auto; }
 .doc-hero { position: relative; overflow: hidden; }
 .doc-hero > img { display: block; width: 100%; height: clamp(360px, 38vw, 680px); object-fit: cover; object-position: 50% 100%; -webkit-mask: linear-gradient(#000 78%, transparent); mask: linear-gradient(#000 78%, transparent); }
 .doc-hero .wrap { position: absolute; left: 0; right: 0; top: clamp(92px, 8.4vw, 140px); }
@@ -493,7 +494,7 @@ main:has(.sky-end) + .foot { position: relative; margin-top: max(-48px, -3.3vw);
   .stop.intro { min-height: 24vh; padding: 0; justify-content: center; }
   .stop.lead { min-height: 0; padding: 36px 0 64px; }
   .stop .in { width: 100%; }
-  .land, .stop.lead, .atlas-track > #projects { scroll-margin-top: 46vh; }
+  .land, .stop.lead, .atlas-track > :is(#projects, #skills) { scroll-margin-top: 46vh; }
 }
 .phones, .webs { display: grid; gap: 36px 28px; margin-top: 30px; }
 .phones { grid-template-columns: repeat(3, 250px); justify-content: space-evenly; }
@@ -589,4 +590,20 @@ html:not(.flying) #space, .voyage:not(.on) .atlas-map { display: none; }
   .dive .abt + .atlas:not(.flat) .stop.all { min-height: 60vh; min-height: 60svh; }
   .dive .abt + .atlas:not(.flat) .atlas-map { overflow: visible; }
   .dive .abt + .atlas:not(.flat) .atlas-map canvas { height: 100vh; height: 100lvh; }
+}
+.flying .leave { min-height: 78vh; transition: opacity .3s; }
+.atlas:has(+ .voyage.here) .leave:not(:focus-within) { opacity: 0; pointer-events: none; }
+.atlas:has(+ .voyage.here) .leave:not(:focus-within) .btn { pointer-events: none; }
+.flying .atlas + .voyage { margin-top: -104vh; }
+.flying .voyage .atlas-track { padding-top: 32vh; }
+@media (min-width: 861px) {
+  .flying .leave .more { text-align: left; }
+}
+.voyage:not(.here) .atlas-rail { opacity: 0; pointer-events: none; }
+@media (max-width: 860px) {
+  .flying .atlas:not(.voyage) .atlas-map { z-index: 3; }
+  .flying .voyage:not(.here) .atlas-map { visibility: hidden; }
+  .flying .leave { min-height: 24vh; min-height: 24svh; }
+  .flying .atlas + .voyage { margin-top: -50vh; margin-top: -50svh; }
+  .flying .voyage .atlas-track { padding-top: 28vh; padding-top: 28svh; }
 }

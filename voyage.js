@@ -9,7 +9,6 @@
     ai: { size: .50, y: -.20, hy: .34, tilt: 14, turn: 150, spin: 3.2, kind: 0, atm: [.42, .55, 1], ak: .8 },
     backend: { size: .46, y: -.10, hy: .42, tilt: -10, turn: 60, spin: 3.4, kind: 0, atm: [.35, .85, .70], ak: .34 },
     database: { size: .47, y: -.22, hy: .32, tilt: 11, turn: 20, spin: 4, kind: 5, atm: [1, .70, .34], ak: .34 },
-    cloud: { size: .46, y: -.08, hy: .44, tilt: -12, turn: 100, spin: 3.6, kind: 4, atm: [.50, .78, 1], ak: .9 },
     front: { size: .50, y: -.20, hy: .34, tilt: 9, turn: 250, spin: 3.4, kind: 0, atm: [.58, .60, 1], ak: .6 }
   };
 
@@ -93,8 +92,8 @@
   function ease(t) { t = Math.max(0, Math.min(1, t)); return t * t * t * (t * (t * 6 - 15) + 10); }
 
   var moons = stops.map(function (el) { var w = Object.assign({ id: el.dataset.stop, r: 1 }, MOONS[el.dataset.stop]); w.side = el.classList.contains('r') ? -1 : 1; return w; }), last5 = moons.length;
-  var home = { id: 'home', r: 5, tilt: 12, turn: 40, spin: 1.2, kind: 1, atm: [.3, .55, 1], ak: .9 };
-  var W = 0, H = 0, dpr = 1, narrow = false, pos = [], poses = [], loaded = false;
+  var home = { id: 'home', r: 5, tilt: 12, turn: 155, spin: 0, kind: 1, atm: [.3, .55, 1], ak: .9 };
+  var W = 0, H = 0, dpr = 1, narrow = false, pos = [], poses = [], loaded = false, top0 = 0, TURN = home.turn;
 
   function line(y) { return y + (narrow ? H + (innerHeight - H) / 2 : innerHeight / 2); }
   function measure() {
@@ -102,25 +101,27 @@
     var host = narrow ? panel : main; if (sky.parentNode !== host) host.insertBefore(sky, host.firstChild);
     W = sky.clientWidth; H = sky.clientHeight; dpr = Math.min(narrow ? 2 : 1.5, devicePixelRatio || 1); sky.width = Math.round(W * dpr); sky.height = Math.round(H * dpr);
     var y = scrollY, vh = innerHeight, r = sec.getBoundingClientRect(), off = line(0), asp = W / H;
-    pos = [r.top + y - vh * (narrow ? 1 : .6) + off].concat(stops.map(function (el) { var q = el.getBoundingClientRect(); return q.top + y + q.height / 2; }), [r.bottom + y + off - vh * .42]);
-    var fit = narrow ? .86 : Math.min(1, asp / 1.5), mx = narrow ? -.14 : Math.min(asp * .42, .78), hx = narrow ? .34 : mx + .3, far = 15 / fit; poses = [null];
+    top0 = r.top + y; pos = [sec.previousElementSibling.getBoundingClientRect().bottom + y - panel.clientHeight + off].concat(stops.map(function (el) { var q = el.getBoundingClientRect(); return q.top + y + q.height / 2; }), [r.bottom + y + off - vh * .42]); if (narrow) pos[1] = line(stops[0].getBoundingClientRect().top + y - H);
+    var fit = narrow ? .86 : Math.min(1, asp / 1.5), mx = narrow ? -.14 : Math.min(asp * .42, .78), hx = narrow ? .34 : mx + .3; poses = [null];
     moons.forEach(function (w, i) {
-      var d = F / (w.size * fit), yaw = (-80 * i) * D, at = [w.side * hx * far / F, (w.hy - (narrow ? .1 : 0)) * far / F, -far], m = [w.side * mx * d / F, (w.y - (narrow ? .06 : 0)) * d / F, -d];
+      var d = F / (w.size * fit), yaw = (85 - 80 * i) * D, far = (i ? 15 : 22) / fit, at = [w.side * hx * far / F, (w.hy - (narrow ? .1 : 0)) * far / F, -far], m = [w.side * mx * d / F, (w.y - (narrow ? .06 : 0)) * d / F, -d];
       w.at = back(rot(PITCH, yaw), [m[0] - at[0], m[1] - at[1], m[2] - at[2]]);
       var l = Math.hypot(w.at[0], w.at[1], w.at[2]), k = l / Math.hypot(w.at[0], w.at[2]); w.way = [w.at[2] * k, 0, -w.at[0] * k];
       poses.push({ yaw: yaw, at: at });
     });
-    poses[0] = { yaw: poses[1].yaw + 80 * D, at: [(narrow ? .1 : 1.35) * 13 / F, -.1 * 13 / F, -13] }; poses.push({ yaw: poses[last5].yaw - 60 * D, at: [1.2 * 30 / F, .5 * 30 / F, -30] });
-    wake();
+    poses[0] = poses[1]; poses.push({ yaw: poses[last5].yaw - 60 * D, at: [moons[last5 - 1].side * 1.2 * 30 / F, .5 * 30 / F, -30] });
+    home.turn = TURN; var G = body(home, 0, rot(PITCH, poses[1].yaw)), at = poses[1].at, far = -at[2];
+    sky.globe = { x: .5 + F * at[0] / far / asp / 2, y: .5 - F * at[1] / far / 2, z: F * home.r / Math.sqrt(far * far - home.r * home.r), s: home.r / far, lon: Math.atan2(G[2], G[8]) / D, lat: Math.asin(G[5]) / D, roll: Math.atan2(-G[3], G[4]) };
+    if (sky.tell) sky.tell(); wake();
   }
   function target() {
     var l = line(scrollY), i = 0; while (i < pos.length - 2 && l > pos[i + 1]) i++;
     var f = Math.max(0, Math.min(1, (l - pos[i]) / (pos[i + 1] - pos[i])));
     if (reduce) return i + (f < .5 ? 0 : 1);
-    return i + (i === 0 ? 1 - Math.pow(1 - f, 1.7) : i === pos.length - 2 ? f * f : ease((f - .16) / .68));
+    return i + (i === 0 ? f * (.8 + f * (1.4 - 1.2 * f)) : i === pos.length - 2 ? f * f : ease((f - .16) / .68));
   }
   function camera(u) {
-    var i = Math.min(poses.length - 2, Math.floor(u)), e = u - i, a = poses[i], b = poses[i + 1], h = Math.sin(Math.PI * e);
+    var i = Math.min(poses.length - 2, Math.floor(u)), e = u - i, a = poses[i], b = poses[i + 1], h = i ? Math.sin(Math.PI * e) : 0;
     return { yaw: a.yaw + (b.yaw - a.yaw) * e, at: [a.at[0] + (b.at[0] - a.at[0]) * e, (a.at[1] + (b.at[1] - a.at[1]) * e) * (1 - .6 * h), (a.at[2] + (b.at[2] - a.at[2]) * e) * (1 + .75 * h)], h: h };
   }
   function body(w, t, R) {
@@ -142,15 +143,15 @@
   function wake() { if (!busy) { busy = true; last = 0; requestAnimationFrame(paint); } }
   function paint(now) {
     busy = false; if (!W || !H) return;
-    var dt = last ? Math.min(60, now - last) : 16, go = target(), k = reduce ? 1 : 1 - Math.exp(-dt / 130), t = now / 1000; last = now;
+    var dt = last ? Math.min(60, now - last) : 16, go = target(), k = reduce || !go ? 1 : 1 - Math.exp(-dt / 130 / Math.min(1, go * 3)), t = now / 1000, here = scrollY >= top0 - 1; last = now;
     if (u === null || Math.abs(go - u) > 2.2) u = go; u += (go - u) * k; sy += (scrollY - sy) * k; if (Math.abs(go - u) < 1e-4) u = go;
     var c = camera(u), R = rot(PITCH, c.yaw);
     gl.viewport(0, 0, sky.width, sky.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.useProgram(stars.p); gl.bindBuffer(gl.ARRAY_BUFFER, starBuf); gl.uniform1f(stars.u.uGo, sy * .0015); gl.uniformMatrix3fv(stars.u.uR, false, rot(0, c.yaw * .05)); gl.uniform1f(stars.u.uF, F); gl.uniform1f(stars.u.uAsp, W / H); gl.uniform1f(stars.u.uPx, dpr); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.POINTS, 0, N);
     if (near) {
-      var fade = step(.15, .5, u) * (u > last5 ? Math.max(0, 1 - (u - last5) * 1.6) : 1), e = u - Math.floor(u), open = step(.2, .42, e) * (1 - step(.62, .84, e));
-      home.c = c.at; home.show = fade; home.dim = .72 + .28 * c.h;
-      moons.forEach(function (w, j) { w.c = add(mul(R, w.at), c.at); w.near = 1 - step(.3, .7, Math.abs(u - j - 1)); w.show = fade * Math.max(w.near, open); });
+      var over = u > last5 ? Math.max(0, 1 - (u - last5) * 1.6) : 1, fade = step(0, .3, u) * over, e = u - Math.floor(u), open = u < 1 ? 0 : step(.2, .42, e) * (1 - step(.62, .84, e));
+      home.c = c.at; home.show = here ? over : 0; home.dim = u < 1 ? 1 - .28 * u : .72 + .28 * c.h; home.turn = TURN + (reduce ? 0 : 8 * Math.sin(t * .1) * Math.min(1, u));
+      moons.forEach(function (w, j) { var q = u < 1 && !j ? (1 - u) * .16 : 0, o = w.at.map(function (x, n) { return x * Math.cos(q) + w.way[n] * Math.sin(q); }); w.c = add(mul(R, o), c.at); w.near = u < 1 ? +!j : 1 - step(.3, .7, Math.abs(u - j - 1)); w.show = fade * Math.max(w.near, open); });
       var all = moons.concat(home).sort(function (a, b) { return a.c[2] - b.c[2]; }), balls = new Float32Array(24); all.forEach(function (w, i) { balls.set([w.c[0], w.c[1], w.c[2], w.tex && w.show > .4 ? w.r : 0], i * 4); });
       gl.useProgram(path.p); gl.bindBuffer(gl.ARRAY_BUFFER, ringBuf); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); gl.uniform3fv(path.u.uC, c.at); gl.uniform1f(path.u.uF, F); gl.uniform1f(path.u.uAsp, W / H); gl.uniform4fv(path.u['uS[0]'], balls);
       moons.forEach(function (w) { if (!w.tex || !home.tex) return; gl.uniform3fv(path.u.uW, mul(R, w.at)); gl.uniform3fv(path.u.uT, mul(R, w.way)); gl.uniform1f(path.u.uA, fade * Math.max(w.near * .26, open * .42)); gl.drawArrays(gl.LINE_STRIP, 0, SEG + 1); });
@@ -159,7 +160,7 @@
       var i1 = Math.max(0, Math.min(last5 - 1, Math.round(u) - 1)); if (!narrow && Math.abs(go - u) < .02) [i1, i1 + 1].forEach(function (j) { var w = moons[j]; if (w && !w.full) { w.full = true; texture(w, 'img/world/' + w.id + '.webp'); } });
     }
     var at = Math.round(go), on = !near ? -1 : go > last5 ? last5 - 1 : Math.abs(go - at) < .3 ? at - 1 : -1;
-    sec.classList.toggle('gone', go > last5 + .05);
+    sec.classList.toggle('here', here); sec.classList.toggle('gone', go > last5 + .05);
     if (on !== live) { live = on; stops.forEach(function (el, i) { el.classList.toggle('live', i === on); }); rail.forEach(function (a, i) { var h = i === at - 1; a.classList.toggle('on', h); if (h) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }
     if ((near && !reduce) || Math.abs(go - u) > 1e-4 || Math.abs(scrollY - sy) > .5) { busy = true; requestAnimationFrame(paint); }
   }

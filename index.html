@@ -25,8 +25,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </noscript>
-<link rel="stylesheet" href="style.css?v=20261220g">
-<link rel="stylesheet" href="pages.css?v=20261220g">
+<link rel="stylesheet" href="style.css?v=20261220h">
+<link rel="stylesheet" href="pages.css?v=20261220h">
 <link rel="preload" as="image" href="img/map/name.webp">
 <link rel="preload" as="image" href="img/map/role.webp">
 <link rel="preload" as="image" href="img/map/world-m.webp">
@@ -139,16 +139,17 @@
       </div></div>
     </article>
     </div>
+    <div class="leave"><p class="more wrap"><a class="btn btn-out" href="projects.html">프로젝트 8개 모두 보기</a></p></div>
   </div>
 </section>
-<p class="more"><a class="btn btn-out" href="projects.html">프로젝트 8개 모두 보기</a></p>
 
 <!-- Skills -->
-<section class="atlas voyage" id="skills" aria-labelledby="skills-h">
+<section class="atlas voyage" aria-labelledby="skills-h">
   <div class="atlas-map">
-    <nav class="atlas-rail" aria-label="기술 분야 바로 가기"><a href="#s-ai">AI · LLM</a><a href="#s-backend">Backend</a><a href="#s-database">Database</a><a href="#s-cloud">Cloud</a><a href="#s-front">Frontend · App</a></nav>
+    <nav class="atlas-rail" aria-label="기술 분야 바로 가기"><a href="#s-ai">AI · LLM</a><a href="#s-backend">Backend · Cloud</a><a href="#s-database">Database</a><a href="#s-front">Frontend · App</a></nav>
   </div>
   <div class="atlas-track">
+    <div id="skills">
     <article class="stop" data-stop="ai" id="s-ai">
       <div class="wrap"><div class="in">
         <div class="sec-head"><h2 id="skills-h">My <em>Skills</em></h2></div>
@@ -165,10 +166,13 @@
     </article>
     <article class="stop r" data-stop="backend" id="s-backend">
       <div class="wrap"><div class="in">
-        <h3>Backend</h3>
+        <h3>Backend · Cloud</h3>
         <ul class="skill-tiles">
           <li><img src="img/tech/python.svg" alt="" width="40" height="40"><div><b>Python</b><span>늘봄 통화 서버 · LittleBoss Lambda</span></div></li>
           <li><img src="img/tech/fastapi.svg" alt="" width="40" height="40"><div><b>FastAPI</b><span>늘봄 통화 웹훅·음성 스트림 서버</span></div></li>
+          <li><img src="img/tech/aws.svg" alt="" width="40" height="40"><div><b>AWS</b><span>늘봄 EC2·RDS·S3 · LittleBoss Lambda·S3</span></div></li>
+          <li><img src="img/tech/githubactions.svg" alt="" width="40" height="40"><div><b>GitHub Actions</b><span>LittleBoss·FlowTimer 페이지 배포, StudyReel CI</span></div></li>
+          <li><img src="img/tech/caddy.svg" alt="" width="40" height="40"><div><b>Caddy</b><span>늘봄 서버 HTTPS</span></div></li>
         </ul>
       </div></div>
     </article>
@@ -182,17 +186,7 @@
         </ul>
       </div></div>
     </article>
-    <article class="stop r" data-stop="cloud" id="s-cloud">
-      <div class="wrap"><div class="in">
-        <h3>Cloud</h3>
-        <ul class="skill-tiles">
-          <li><img src="img/tech/aws.svg" alt="" width="40" height="40"><div><b>AWS</b><span>늘봄 EC2·RDS·S3 · LittleBoss Lambda·S3</span></div></li>
-          <li><img src="img/tech/githubactions.svg" alt="" width="40" height="40"><div><b>GitHub Actions</b><span>LittleBoss·FlowTimer 페이지 배포, StudyReel CI</span></div></li>
-          <li><img src="img/tech/caddy.svg" alt="" width="40" height="40"><div><b>Caddy</b><span>늘봄 서버 HTTPS</span></div></li>
-        </ul>
-      </div></div>
-    </article>
-    <article class="stop" data-stop="front" id="s-front">
+    <article class="stop r" data-stop="front" id="s-front">
       <div class="wrap"><div class="in">
         <h3>Frontend · App</h3>
         <ul class="skill-tiles">
@@ -202,6 +196,7 @@
         </ul>
       </div></div>
     </article>
+    </div>
   </div>
 </section>
 
@@ -260,9 +255,9 @@
   <div class="vmodal-frame"></div>
 </dialog>
 
-<script src="script.js?v=20261220g"></script>
-<script src="map.js?v=20261220g"></script>
-<script src="voyage.js?v=20261220g"></script>
-<script src="home.js?v=20261220g"></script>
+<script src="script.js?v=20261220h"></script>
+<script src="map.js?v=20261220h"></script>
+<script src="voyage.js?v=20261220h"></script>
+<script src="home.js?v=20261220h"></script>
 </body>
 </html>
