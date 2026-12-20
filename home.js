@@ -69,8 +69,6 @@
   addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
   xp.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
+  cur = goal = +xp.dataset.start;
   size(); addEventListener('resize', size);
-  var first = +xp.dataset.start;
-  if (reduce || !('IntersectionObserver' in window)) { cur = goal = first; place(); return; }
-  new IntersectionObserver(function (es, io) { if (es[0].isIntersecting) { io.disconnect(); if (goal === 0) { pace = 420; go(first); } } }, { threshold: .45 }).observe(xp);
 })();
