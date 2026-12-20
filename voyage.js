@@ -151,9 +151,9 @@
       var fade = step(.15, .5, u) * (u > last5 ? Math.max(0, 1 - (u - last5) * 1.6) : 1), e = u - Math.floor(u), open = step(.2, .42, e) * (1 - step(.62, .84, e));
       home.c = c.at; home.show = fade; home.dim = .72 + .28 * c.h;
       moons.forEach(function (w, j) { w.c = add(mul(R, w.at), c.at); w.near = 1 - step(.3, .7, Math.abs(u - j - 1)); w.show = fade * Math.max(w.near, open); });
-      var all = moons.concat(home).sort(function (a, b) { return a.c[2] - b.c[2]; }), balls = new Float32Array(24); all.forEach(function (w, i) { balls.set([w.c[0], w.c[1], w.c[2], w.show > .4 ? w.r : 0], i * 4); });
+      var all = moons.concat(home).sort(function (a, b) { return a.c[2] - b.c[2]; }), balls = new Float32Array(24); all.forEach(function (w, i) { balls.set([w.c[0], w.c[1], w.c[2], w.tex && w.show > .4 ? w.r : 0], i * 4); });
       gl.useProgram(path.p); gl.bindBuffer(gl.ARRAY_BUFFER, ringBuf); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); gl.uniform3fv(path.u.uC, c.at); gl.uniform1f(path.u.uF, F); gl.uniform1f(path.u.uAsp, W / H); gl.uniform4fv(path.u['uS[0]'], balls);
-      moons.forEach(function (w) { gl.uniform3fv(path.u.uW, mul(R, w.at)); gl.uniform3fv(path.u.uT, mul(R, w.way)); gl.uniform1f(path.u.uA, fade * Math.max(w.near * .26, open * .42)); gl.drawArrays(gl.LINE_STRIP, 0, SEG + 1); });
+      moons.forEach(function (w) { if (!w.tex || !home.tex) return; gl.uniform3fv(path.u.uW, mul(R, w.at)); gl.uniform3fv(path.u.uT, mul(R, w.way)); gl.uniform1f(path.u.uA, fade * Math.max(w.near * .26, open * .42)); gl.drawArrays(gl.LINE_STRIP, 0, SEG + 1); });
       gl.useProgram(ball.p); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); gl.uniform2f(ball.u.uRes, sky.width, sky.height); gl.uniform1f(ball.u.uF, F); gl.uniform3f(ball.u.uL, -.55, .50, .669);
       all.forEach(function (w) { draw(w, t, R); });
       var i1 = Math.max(0, Math.min(last5 - 1, Math.round(u) - 1)); if (!narrow && Math.abs(go - u) < .02) [i1, i1 + 1].forEach(function (j) { var w = moons[j]; if (w && !w.full) { w.full = true; texture(w, 'img/world/' + w.id + '.webp'); } });

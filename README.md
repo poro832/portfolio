@@ -2,7 +2,7 @@
 
 AI 서비스 개발자 이동찬의 포트폴리오 사이트입니다. 순수 HTML/CSS/JS 정적 페이지이며 GitHub Pages로 배포합니다.
 
-- `index.html` — 첫 페이지 (Home · About Me · Projects · Skills · Contact)
+- `index.html` — 첫 페이지 (Home · About Me · Projects · Skills · Experience · Contact)
 - `projects.html` — 프로젝트 8개를 대륙별로 소개
 - `nulbom.html`, `littleboss.html` — 대표 프로젝트 상세 (실제 화면, 아키텍처 따라가기, 문제 해결)
 - `about.html` — 자세한 소개와 이력, 수상

@@ -443,7 +443,6 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; font-size
 .foot-links a:hover { border-color: var(--acc); }
 .foot-links img { width: 20px; height: 20px; padding: 2px; border-radius: 5px; background: #f3f6fb; }
 .foot-links svg { width: 18px; height: 18px; fill: none; stroke: var(--text-2); stroke-width: 1.8; stroke-linejoin: round; }
-.foot p { font-size: .84rem; color: var(--muted); }
 
 /* responsive */
 @media (max-width: 1024px) {
