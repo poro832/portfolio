@@ -1,15 +1,16 @@
 (function () {
   'use strict';
   var sec = document.querySelector('.voyage'), sky = document.getElementById('space'); if (!sec || !sky) return;
-  var gl = null; try { gl = sky.getContext('webgl2', { antialias: false }); } catch (e) { gl = null; }
-  if (!gl) return;
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, D = Math.PI / 180, F = 2.7, PITCH = 17 * D;
-  var main = sky.parentNode, panel = sec.querySelector('.atlas-map'), stops = [].slice.call(sec.querySelectorAll('.stop')), rail = [].slice.call(sec.querySelectorAll('.atlas-rail a'));
+  var main = sky.parentNode, panel = sec.querySelector('.atlas-map'), orb = document.createElement('canvas'), sg = null, gl = null;
+  try { sg = sky.getContext('webgl2', { antialias: false }); gl = orb.getContext('webgl2', { antialias: false }); } catch (e) { gl = null; }
+  if (!sg || !gl) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, D = Math.PI / 180, F = 2.7, PITCH = 17 * D, YAW = 85 * D, TURN = 155;
+  var stops = [].slice.call(sec.querySelectorAll('[data-moon]')), rail = [].slice.call(sec.querySelectorAll('.atlas-rail a')); panel.insertBefore(orb, panel.firstChild);
   var MOONS = {
-    ai: { size: .50, y: -.20, hy: .34, tilt: 14, turn: 150, spin: 3.2, kind: 0, atm: [.42, .55, 1], ak: .8 },
-    backend: { size: .46, y: -.10, hy: .42, tilt: -10, turn: 60, spin: 3.4, kind: 0, atm: [.35, .85, .70], ak: .34 },
-    database: { size: .47, y: -.22, hy: .32, tilt: 11, turn: 20, spin: 4, kind: 5, atm: [1, .70, .34], ak: .34 },
-    front: { size: .50, y: -.20, hy: .34, tilt: 9, turn: 250, spin: 3.4, kind: 0, atm: [.58, .60, 1], ak: .6 }
+    ai: { far: 25, lap: 1.5, px: [.17, .20], tilt: 14, turn: 150, spin: 3.2, kind: 0, atm: [.42, .55, 1], ak: .8 },
+    backend: { far: 23, lap: 1.2, px: [.15, .55], tilt: -10, turn: 60, spin: 3.4, kind: 0, atm: [.35, .85, .70], ak: .34 },
+    database: { far: 20, lap: 1.5, px: [.44, .76], tilt: 11, turn: 20, spin: 4, kind: 5, atm: [1, .70, .34], ak: .34 },
+    front: { far: 19, lap: 1.2, px: [.80, .78], tilt: 9, turn: 250, spin: 3.4, kind: 0, atm: [.58, .60, 1], ak: .6 }
   };
 
   var STAR_VS = '#version 300 es\nin vec4 a; uniform float uGo, uF, uAsp, uPx; uniform mat3 uR; out float v; const float B = 46.0;' +
@@ -62,19 +63,20 @@
     '}',
     'void main() { vec2 p = gl_FragCoord.xy; o = (uKind < 4.0 ? look(p) : (look(p + vec2(-0.125, -0.375)) + look(p + vec2(0.375, -0.125)) + look(p + vec2(0.125, 0.375)) + look(p + vec2(-0.375, 0.125))) * 0.25) * uA; }'].join('\n');
 
-  function program(vs, fs) {
+  function program(gl, vs, fs) {
     var p = gl.createProgram(); [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(function (x) { var s = gl.createShader(x[0]); gl.shaderSource(s, x[1]); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); });
     gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(p)); return null; }
     var u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (var i = 0; i < n; i++) { var k = gl.getActiveUniform(p, i).name; u[k] = gl.getUniformLocation(p, k); } return { p: p, u: u };
   }
-  var stars = program(STAR_VS, STAR_FS), path = program(PATH_VS, PATH_FS), ball = program(BALL_VS, BALL_FS); if (!stars || !path || !ball) return;
+  var stars = program(sg, STAR_VS, STAR_FS), path = program(gl, PATH_VS, PATH_FS), ball = program(gl, BALL_VS, BALL_FS); if (!stars || !path || !ball) return;
   var N = 26000, SEG = 720, seed = 7, pts = new Float32Array(N * 4), ring = new Float32Array((SEG + 1) * 4);
   function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
   for (var i = 0; i < N; i++) { var x = rnd(), y = rnd(), z = rnd(); pts.set([x, y, z, 0], i * 4); }
   for (i = 0; i <= SEG; i++) ring.set([Math.cos(i / SEG * 2 * Math.PI), Math.sin(i / SEG * 2 * Math.PI), 0, 0], i * 4);
-  function buffer(d) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return b; }
-  var starBuf = buffer(pts), ringBuf = buffer(ring), quad = buffer(new Float32Array([-1, -1, 0, 0, 3, -1, 0, 0, -1, 3, 0, 0]));
-  gl.enableVertexAttribArray(0); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  function buffer(gl, d) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return b; }
+  buffer(sg, pts); var ringBuf = buffer(gl, ring), quad = buffer(gl, new Float32Array([-1, -1, 0, 0, 3, -1, 0, 0, -1, 3, 0, 0]));
+  [sg, gl].forEach(function (g) { g.enableVertexAttribArray(0); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); });
+  sg.useProgram(stars.p); sg.vertexAttribPointer(0, 4, sg.FLOAT, false, 0, 0); sg.uniformMatrix3fv(stars.u.uR, false, rot(0, YAW * .05)); sg.uniform1f(stars.u.uF, F);
 
   var queue = Promise.resolve();
   function texture(w, src) {
@@ -89,40 +91,28 @@
   function back(m, v) { return [m[0] * v[0] + m[1] * v[1] + m[2] * v[2], m[3] * v[0] + m[4] * v[1] + m[5] * v[2], m[6] * v[0] + m[7] * v[1] + m[8] * v[2]]; }
   function add(a, b) { return [a[0] + b[0], a[1] + b[1], a[2] + b[2]]; }
   function step(a, b, x) { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
-  function ease(t) { t = Math.max(0, Math.min(1, t)); return t * t * t * (t * (t * 6 - 15) + 10); }
 
-  var moons = stops.map(function (el) { var w = Object.assign({ id: el.dataset.stop, r: 1 }, MOONS[el.dataset.stop]); w.side = el.classList.contains('r') ? -1 : 1; return w; }), last5 = moons.length;
-  var home = { id: 'home', r: 5, tilt: 12, turn: 155, spin: 0, kind: 1, atm: [.3, .55, 1], ak: .9 };
-  var W = 0, H = 0, dpr = 1, narrow = false, pos = [], poses = [], loaded = false, top0 = 0, TURN = home.turn;
+  var moons = stops.map(function (el) { return Object.assign({ id: el.dataset.moon, r: 1, el: el }, MOONS[el.dataset.moon]); });
+  var home = { r: 5, tilt: 12, turn: TURN, spin: 0, kind: 1, atm: [.3, .55, 1], ak: .9 };
+  var W = 0, H = 0, dpr = 1, narrow = false, loaded = false, top0 = 0, hold = 1, size = 0, R = rot(PITCH, YAW);
 
-  function line(y) { return y + (narrow ? H + (innerHeight - H) / 2 : innerHeight / 2); }
+  function fit(c, w, h) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
   function measure() {
-    narrow = matchMedia('(max-width: 860px)').matches;
+    narrow = matchMedia('(max-width: 860px)').matches; dpr = Math.min(narrow ? 2 : 1.5, devicePixelRatio || 1);
     var host = narrow ? panel : main; if (sky.parentNode !== host) host.insertBefore(sky, host.firstChild);
-    W = sky.clientWidth; H = sky.clientHeight; dpr = Math.min(narrow ? 2 : 1.5, devicePixelRatio || 1); sky.width = Math.round(W * dpr); sky.height = Math.round(H * dpr);
-    var y = scrollY, vh = innerHeight, r = sec.getBoundingClientRect(), off = line(0), asp = W / H;
-    top0 = r.top + y; pos = [sec.previousElementSibling.getBoundingClientRect().bottom + y - panel.clientHeight + off].concat(stops.map(function (el) { var q = el.getBoundingClientRect(); return q.top + y + q.height / 2; }), [r.bottom + y + off - vh * .42]); if (narrow) pos[1] = line(stops[0].getBoundingClientRect().top + y - H);
-    var fit = narrow ? .86 : Math.min(1, asp / 1.5), mx = narrow ? -.14 : Math.min(asp * .42, .78), hx = narrow ? .34 : mx + .3; poses = [null];
+    fit(sky, sky.clientWidth, sky.clientHeight); W = panel.clientWidth; H = panel.clientHeight; fit(orb, W, H);
+    var r = sec.getBoundingClientRect(), asp = W / H, far = narrow ? 25.6 : 26 / Math.min(1, asp / 1.5);
+    top0 = r.top + scrollY; size = r.height; hold = panel.parentNode.clientHeight - H;
+    home.c = [(narrow ? .34 : asp - .435) * far / F, (narrow ? .24 : .14) * far / F, -far];
     moons.forEach(function (w, i) {
-      var d = F / (w.size * fit), yaw = (85 - 80 * i) * D, far = (i ? 15 : 22) / fit, at = [w.side * hx * far / F, (w.hy - (narrow ? .1 : 0)) * far / F, -far], m = [w.side * mx * d / F, (w.y - (narrow ? .06 : 0)) * d / F, -d];
-      w.at = back(rot(PITCH, yaw), [m[0] - at[0], m[1] - at[1], m[2] - at[2]]);
-      var l = Math.hypot(w.at[0], w.at[1], w.at[2]), k = l / Math.hypot(w.at[0], w.at[2]); w.way = [w.at[2] * k, 0, -w.at[0] * k];
-      poses.push({ yaw: yaw, at: at });
+      var h = w.el.firstElementChild, q = h.getBoundingClientRect(), gap = parseFloat(getComputedStyle(h).paddingLeft), x = narrow ? w.px[0] * W : q.left + gap * .4, y = narrow ? w.px[1] * H : q.top - r.top - hold + q.height / 2 - 4, px = narrow ? H * .07 : gap * .43;
+      w.r = px / H * 2 * w.far / F; w.at = back(R, [(x / W * 2 - 1) * asp * w.far / F - home.c[0], (1 - y / H * 2) * w.far / F - home.c[1], home.c[2] * -1 - w.far]);
+      var l = Math.hypot(w.at[0], w.at[1], w.at[2]), k = l / Math.hypot(w.at[0], w.at[2]), g = [w.at[2] * k, 0, -w.at[0] * k], s = mul(R, g)[2] > 0 ? -1 : 1; w.way = g.map(function (v) { return v * s; });
+      if (narrow && rail[i]) { rail[i].style.left = x + 'px'; rail[i].style.top = y + px + 2 + 'px'; }
     });
-    poses[0] = poses[1]; poses.push({ yaw: poses[last5].yaw - 60 * D, at: [moons[last5 - 1].side * 1.2 * 30 / F, .5 * 30 / F, -30] });
-    home.turn = TURN; var G = body(home, 0, rot(PITCH, poses[1].yaw)), at = poses[1].at, far = -at[2];
-    sky.globe = { x: .5 + F * at[0] / far / asp / 2, y: .5 - F * at[1] / far / 2, z: F * home.r / Math.sqrt(far * far - home.r * home.r), s: home.r / far, lon: Math.atan2(G[2], G[8]) / D, lat: Math.asin(G[5]) / D, roll: Math.atan2(-G[3], G[4]) };
+    home.turn = TURN; var G = body(home, 0, R);
+    sky.globe = { x: .5 + F * home.c[0] / far / asp / 2, y: .5 - F * home.c[1] / far / 2, z: F * home.r / Math.sqrt(far * far - home.r * home.r), s: home.r / far, lon: Math.atan2(G[2], G[8]) / D, lat: Math.asin(G[5]) / D, roll: Math.atan2(-G[3], G[4]) };
     if (sky.tell) sky.tell(); wake();
-  }
-  function target() {
-    var l = line(scrollY), i = 0; while (i < pos.length - 2 && l > pos[i + 1]) i++;
-    var f = Math.max(0, Math.min(1, (l - pos[i]) / (pos[i + 1] - pos[i])));
-    if (reduce) return i + (f < .5 ? 0 : 1);
-    return i + (i === 0 ? f * (.8 + f * (1.4 - 1.2 * f)) : i === pos.length - 2 ? f * f : ease((f - .16) / .68));
-  }
-  function camera(u) {
-    var i = Math.min(poses.length - 2, Math.floor(u)), e = u - i, a = poses[i], b = poses[i + 1], h = i ? Math.sin(Math.PI * e) : 0;
-    return { yaw: a.yaw + (b.yaw - a.yaw) * e, at: [a.at[0] + (b.at[0] - a.at[0]) * e, (a.at[1] + (b.at[1] - a.at[1]) * e) * (1 - .6 * h), (a.at[2] + (b.at[2] - a.at[2]) * e) * (1 + .75 * h)], h: h };
   }
   function body(w, t, R) {
     var a = (w.turn + (reduce ? 0 : t * w.spin)) * D, z = w.tilt * D, ca = Math.cos(a), sa = Math.sin(a), cz = Math.cos(z), sz = Math.sin(z);
@@ -132,36 +122,31 @@
   function draw(w, t, R) {
     if (!w.tex || w.show <= .003) return;
     var C = w.c, z = -C[2]; if (z < w.r) return;
-    var f = F * sky.height / 2, pr = f * w.r / Math.sqrt(Math.max(z * z - w.r * w.r, .01)), X = f * C[0] / z + sky.width / 2, Y = f * C[1] / z + sky.height / 2, S = pr * 1.6 + 4, u = ball.u;
-    if (X + S < 0 || X - S > sky.width || Y + S < 0 || Y - S > sky.height) return;
+    var f = F * orb.height / 2, pr = f * w.r / Math.sqrt(Math.max(z * z - w.r * w.r, .01)), X = f * C[0] / z + orb.width / 2, Y = f * C[1] / z + orb.height / 2, S = pr * 1.6 + 4, u = ball.u;
+    if (X + S < 0 || X - S > orb.width || Y + S < 0 || Y - S > orb.height) return;
     gl.enable(gl.SCISSOR_TEST); gl.scissor(Math.floor(X - S), Math.floor(Y - S), Math.ceil(S * 2), Math.ceil(S * 2));
     gl.bindTexture(gl.TEXTURE_2D, w.tex); gl.uniform1f(u.uR, w.r); gl.uniform1f(u.uKind, w.kind); gl.uniform1f(u.uLod, Math.max(0, Math.log2(w.wide / (2 * Math.PI) / pr))); gl.uniform1f(u.uA, w.show); gl.uniform1f(u.uAk, w.ak); gl.uniform1f(u.uDim, w.dim || 1); gl.uniform1f(u.uT, reduce ? 0 : t % 1000);
     gl.uniform3fv(u.uC, C); gl.uniform3fv(u.uAtm, w.atm); gl.uniformMatrix3fv(u.uM, false, body(w, t, R)); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.SCISSOR_TEST);
   }
 
-  var u = null, sy = scrollY, last = 0, near = false, busy = false, live = -2;
+  var u = 0, sy = scrollY, last = 0, near = false, busy = false;
   function wake() { if (!busy) { busy = true; last = 0; requestAnimationFrame(paint); } }
   function paint(now) {
     busy = false; if (!W || !H) return;
-    var dt = last ? Math.min(60, now - last) : 16, go = target(), k = reduce || !go ? 1 : 1 - Math.exp(-dt / 130 / Math.min(1, go * 3)), t = now / 1000, here = scrollY >= top0 - 1; last = now;
-    if (u === null || Math.abs(go - u) > 2.2) u = go; u += (go - u) * k; sy += (scrollY - sy) * k; if (Math.abs(go - u) < 1e-4) u = go;
-    var c = camera(u), R = rot(PITCH, c.yaw);
-    gl.viewport(0, 0, sky.width, sky.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.useProgram(stars.p); gl.bindBuffer(gl.ARRAY_BUFFER, starBuf); gl.uniform1f(stars.u.uGo, sy * .0015); gl.uniformMatrix3fv(stars.u.uR, false, rot(0, c.yaw * .05)); gl.uniform1f(stars.u.uF, F); gl.uniform1f(stars.u.uAsp, W / H); gl.uniform1f(stars.u.uPx, dpr); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.POINTS, 0, N);
-    if (near) {
-      var over = u > last5 ? Math.max(0, 1 - (u - last5) * 1.6) : 1, fade = step(0, .3, u) * over, e = u - Math.floor(u), open = u < 1 ? 0 : step(.2, .42, e) * (1 - step(.62, .84, e));
-      home.c = c.at; home.show = here ? over : 0; home.dim = u < 1 ? 1 - .28 * u : .72 + .28 * c.h; home.turn = TURN + (reduce ? 0 : 8 * Math.sin(t * .1) * Math.min(1, u));
-      moons.forEach(function (w, j) { var q = u < 1 && !j ? (1 - u) * .16 : 0, o = w.at.map(function (x, n) { return x * Math.cos(q) + w.way[n] * Math.sin(q); }); w.c = add(mul(R, o), c.at); w.near = u < 1 ? +!j : 1 - step(.3, .7, Math.abs(u - j - 1)); w.show = fade * Math.max(w.near, open); });
+    var dt = last ? Math.min(60, now - last) : 16, y = scrollY - top0, here = y >= -1, go = reduce ? +(y > hold * .95) : Math.max(0, Math.min(1, y / hold)), k = reduce || !go ? 1 : 1 - Math.exp(-dt / 130), t = now / 1000; last = now;
+    u += (go - u) * k; sy += (scrollY - sy) * k; if (Math.abs(go - u) < 1e-4) u = go;
+    sg.viewport(0, 0, sky.width, sky.height); sg.clear(sg.COLOR_BUFFER_BIT); sg.uniform1f(stars.u.uGo, sy * .0015); sg.uniform1f(stars.u.uAsp, sky.width / sky.height); sg.uniform1f(stars.u.uPx, dpr); sg.drawArrays(sg.POINTS, 0, N);
+    gl.viewport(0, 0, orb.width, orb.height); gl.clear(gl.COLOR_BUFFER_BIT);
+    if (near && here && y < size) {
+      home.show = 1; home.turn = TURN + (reduce ? 0 : 8 * Math.sin(t * .1) * u);
+      moons.forEach(function (w, j) { var e = step(.06 * j, .76 + .08 * j, u), q = (1 - e) * w.lap; w.c = add(mul(R, w.at.map(function (x, n) { return x * Math.cos(q) + w.way[n] * Math.sin(q); })), home.c); w.show = step(0, .3, e); if (rail[j]) rail[j].style.opacity = step(.9, 1, e); });
       var all = moons.concat(home).sort(function (a, b) { return a.c[2] - b.c[2]; }), balls = new Float32Array(24); all.forEach(function (w, i) { balls.set([w.c[0], w.c[1], w.c[2], w.tex && w.show > .4 ? w.r : 0], i * 4); });
-      gl.useProgram(path.p); gl.bindBuffer(gl.ARRAY_BUFFER, ringBuf); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); gl.uniform3fv(path.u.uC, c.at); gl.uniform1f(path.u.uF, F); gl.uniform1f(path.u.uAsp, W / H); gl.uniform4fv(path.u['uS[0]'], balls);
-      moons.forEach(function (w) { if (!w.tex || !home.tex) return; gl.uniform3fv(path.u.uW, mul(R, w.at)); gl.uniform3fv(path.u.uT, mul(R, w.way)); gl.uniform1f(path.u.uA, fade * Math.max(w.near * .26, open * .42)); gl.drawArrays(gl.LINE_STRIP, 0, SEG + 1); });
-      gl.useProgram(ball.p); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); gl.uniform2f(ball.u.uRes, sky.width, sky.height); gl.uniform1f(ball.u.uF, F); gl.uniform3f(ball.u.uL, -.55, .50, .669);
+      gl.useProgram(path.p); gl.bindBuffer(gl.ARRAY_BUFFER, ringBuf); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); gl.uniform3fv(path.u.uC, home.c); gl.uniform1f(path.u.uF, F); gl.uniform1f(path.u.uAsp, W / H); gl.uniform4fv(path.u['uS[0]'], balls);
+      moons.forEach(function (w) { if (!w.tex || !home.tex) return; gl.uniform3fv(path.u.uW, mul(R, w.at)); gl.uniform3fv(path.u.uT, mul(R, w.way)); gl.uniform1f(path.u.uA, w.show * .3); gl.drawArrays(gl.LINE_STRIP, 0, SEG + 1); });
+      gl.useProgram(ball.p); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); gl.uniform2f(ball.u.uRes, orb.width, orb.height); gl.uniform1f(ball.u.uF, F); gl.uniform3f(ball.u.uL, -.55, .50, .669);
       all.forEach(function (w) { draw(w, t, R); });
-      var i1 = Math.max(0, Math.min(last5 - 1, Math.round(u) - 1)); if (!narrow && Math.abs(go - u) < .02) [i1, i1 + 1].forEach(function (j) { var w = moons[j]; if (w && !w.full) { w.full = true; texture(w, 'img/world/' + w.id + '.webp'); } });
     }
-    var at = Math.round(go), on = !near ? -1 : go > last5 ? last5 - 1 : Math.abs(go - at) < .3 ? at - 1 : -1;
-    sec.classList.toggle('here', here); sec.classList.toggle('gone', go > last5 + .05);
-    if (on !== live) { live = on; stops.forEach(function (el, i) { el.classList.toggle('live', i === on); }); rail.forEach(function (a, i) { var h = i === at - 1; a.classList.toggle('on', h); if (h) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }
+    sec.classList.toggle('here', here); moons.forEach(function (w, j) { w.el.classList.toggle('live', go > .4 + .12 * j); });
     if ((near && !reduce) || Math.abs(go - u) > 1e-4 || Math.abs(scrollY - sy) > .5) { busy = true; requestAnimationFrame(paint); }
   }
   new IntersectionObserver(function (es) {

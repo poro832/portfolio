@@ -742,11 +742,7 @@
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     var f = form.elements;
-    var who = [f.org.value.trim(), f.name.value.trim()].filter(Boolean).join('의 '), about = f.subject.value.trim();
-    var subject = about || '포트폴리오를 보고 연락드립니다';
-    var text = [who && '안녕하세요, ' + who + '입니다.', about && about + ' 건으로 연락드립니다.', f.message.value.trim()].filter(Boolean).join('\r\n\r\n');
-    var mail = 'mailto:ldd0826@naver.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
-    var sky = form.closest('section'); sky.classList.remove('sent'); void sky.offsetWidth; sky.classList.add('sent');
-    setTimeout(function () { location.href = mail; }, reduce ? 0 : 750);
+    var who = [f.org.value.trim(), f.name.value.trim()].filter(Boolean).join(' ');
+    location.href = 'mailto:ldd0826@naver.com?subject=' + encodeURIComponent('포트폴리오 문의' + (who && ' - ' + who)) + '&body=' + encodeURIComponent([f.message.value.trim(), who].filter(Boolean).join('\r\n\r\n'));
   });
 })();

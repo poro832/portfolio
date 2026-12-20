@@ -25,8 +25,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </noscript>
-<link rel="stylesheet" href="style.css?v=20261220h">
-<link rel="stylesheet" href="pages.css?v=20261220h">
+<link rel="stylesheet" href="style.css?v=20261220k">
+<link rel="stylesheet" href="pages.css?v=20261220k">
 <link rel="preload" as="image" href="img/map/name.webp">
 <link rel="preload" as="image" href="img/map/role.webp">
 <link rel="preload" as="image" href="img/map/world-m.webp">
@@ -145,58 +145,52 @@
 
 <!-- Skills -->
 <section class="atlas voyage" aria-labelledby="skills-h">
-  <div class="atlas-map">
+  <div class="dock"><div class="atlas-map">
     <nav class="atlas-rail" aria-label="기술 분야 바로 가기"><a href="#s-ai">AI · LLM</a><a href="#s-backend">Backend · Cloud</a><a href="#s-database">Database</a><a href="#s-front">Frontend · App</a></nav>
-  </div>
+  </div></div>
   <div class="atlas-track">
-    <div id="skills">
-    <article class="stop" data-stop="ai" id="s-ai">
-      <div class="wrap"><div class="in">
-        <div class="sec-head"><h2 id="skills-h">My <em>Skills</em></h2></div>
-        <h3>AI · LLM 활용</h3>
-        <ul class="skill-tiles">
-          <li><span class="logos"><img src="img/tech/naver.svg" alt="" width="40" height="40"></span><div><b>음성 대화 파이프라인</b><span>늘봄 · CLOVA Speech → CLOVA Studio → Prosody 실시간 연결</span></div></li>
-          <li><span class="logos"><img src="img/tech/aws.svg" alt="" width="40" height="40"></span><div><b>문서 정보 추출</b><span>LittleBoss · Textract로 읽고 Bedrock Claude가 정해진 JSON으로 정리</span></div></li>
-          <li><span class="logos"><img src="img/tech/claude.svg" alt="" width="40" height="40"></span><div><b>LLM 출력 검증</b><span>깨진 JSON은 단계별 예외 처리, 진단 표현이 섞인 요약은 폐기</span></div></li>
-          <li><span class="logos"><img src="img/tech/googlegemini.svg" alt="" width="40" height="40"><img src="img/tech/claude.svg" alt="" width="40" height="40"></span><div><b>모델 공급자 교체</b><span>LittleBoss · 환경변수 하나로 Gemini ↔ Bedrock Claude</span></div></li>
-          <li><span class="logos"><img src="img/tech/googlegemini.svg" alt="" width="40" height="40"></span><div><b>토큰 한도 · 비용 측정</b><span>StudyReel Gemini 한도 실측 후 구조 변경 · 늘봄 음성 비용 1/5</span></div></li>
-          <li><span class="logos"><img src="img/tech/snowflake.svg" alt="" width="40" height="40"><img src="img/tech/claude.svg" alt="" width="40" height="40"></span><div><b>RAG · 에이전트</b><span>3DayOfAI 실습 32개 설계 · Keel Claude Code 작업 규칙</span></div></li>
-        </ul>
-      </div></div>
-    </article>
-    <article class="stop r" data-stop="backend" id="s-backend">
-      <div class="wrap"><div class="in">
-        <h3>Backend · Cloud</h3>
-        <ul class="skill-tiles">
-          <li><img src="img/tech/python.svg" alt="" width="40" height="40"><div><b>Python</b><span>늘봄 통화 서버 · LittleBoss Lambda</span></div></li>
-          <li><img src="img/tech/fastapi.svg" alt="" width="40" height="40"><div><b>FastAPI</b><span>늘봄 통화 웹훅·음성 스트림 서버</span></div></li>
-          <li><img src="img/tech/aws.svg" alt="" width="40" height="40"><div><b>AWS</b><span>늘봄 EC2·RDS·S3 · LittleBoss Lambda·S3</span></div></li>
-          <li><img src="img/tech/githubactions.svg" alt="" width="40" height="40"><div><b>GitHub Actions</b><span>LittleBoss·FlowTimer 페이지 배포, StudyReel CI</span></div></li>
-          <li><img src="img/tech/caddy.svg" alt="" width="40" height="40"><div><b>Caddy</b><span>늘봄 서버 HTTPS</span></div></li>
-        </ul>
-      </div></div>
-    </article>
-    <article class="stop" data-stop="database" id="s-database">
-      <div class="wrap"><div class="in">
-        <h3>Database</h3>
-        <ul class="skill-tiles">
-          <li><img src="img/tech/postgresql.svg" alt="" width="40" height="40"><div><b>PostgreSQL</b><span>늘봄 통화·점수 기록 (RDS)</span></div></li>
-          <li><img src="img/tech/aws.svg" alt="" width="40" height="40"><div><b>DynamoDB</b><span>LittleBoss 문서 분석 결과·사용자 정보</span></div></li>
-          <li><img src="img/tech/firebase.svg" alt="" width="40" height="40"><div><b>Firebase</b><span>StudyReel Firestore 캐싱 · Auth 로그인</span></div></li>
-        </ul>
-      </div></div>
-    </article>
-    <article class="stop r" data-stop="front" id="s-front">
-      <div class="wrap"><div class="in">
-        <h3>Frontend · App</h3>
-        <ul class="skill-tiles">
-          <li><img src="img/tech/react.svg" alt="" width="40" height="40"><div><b>React</b><span>LittleBoss 웹 · YourConnect 화면</span></div></li>
-          <li><img src="img/tech/flutter.svg" alt="" width="40" height="40"><div><b>Flutter</b><span>StudyReel 세로 영상 피드 앱</span></div></li>
-          <li><img src="img/tech/javascript.svg" alt="" width="40" height="40"><div><b>JavaScript</b><span>FlowTimer 웹·데스크톱·확장 프로그램</span></div></li>
-        </ul>
-      </div></div>
-    </article>
-    </div>
+    <div id="skills"><div class="wrap">
+      <div class="sec-head"><h2 id="skills-h">My <em>Skills</em></h2></div>
+      <div class="moons">
+        <article data-moon="ai" id="s-ai">
+          <h3>AI · LLM 활용</h3>
+          <ul class="skill-tiles">
+            <li><span class="logos"><img src="img/tech/naver.svg" alt="" width="40" height="40"></span><div><b>음성 대화 파이프라인</b><span>늘봄 · CLOVA Speech → CLOVA Studio → Prosody 실시간 연결</span></div></li>
+            <li><span class="logos"><img src="img/tech/aws.svg" alt="" width="40" height="40"></span><div><b>문서 정보 추출</b><span>LittleBoss · Textract로 읽고 Bedrock Claude가 정해진 JSON으로 정리</span></div></li>
+            <li><span class="logos"><img src="img/tech/claude.svg" alt="" width="40" height="40"></span><div><b>LLM 출력 검증</b><span>깨진 JSON은 단계별 예외 처리, 진단 표현이 섞인 요약은 폐기</span></div></li>
+            <li><span class="logos"><img src="img/tech/googlegemini.svg" alt="" width="40" height="40"><img src="img/tech/claude.svg" alt="" width="40" height="40"></span><div><b>모델 공급자 교체</b><span>LittleBoss · 환경변수 하나로 Gemini ↔ Bedrock Claude</span></div></li>
+            <li><span class="logos"><img src="img/tech/googlegemini.svg" alt="" width="40" height="40"></span><div><b>토큰 한도 · 비용 측정</b><span>StudyReel Gemini 한도 실측 후 구조 변경 · 늘봄 음성 비용 1/5</span></div></li>
+            <li><span class="logos"><img src="img/tech/snowflake.svg" alt="" width="40" height="40"><img src="img/tech/claude.svg" alt="" width="40" height="40"></span><div><b>RAG · 에이전트</b><span>3DayOfAI 실습 32개 설계 · Keel Claude Code 작업 규칙</span></div></li>
+          </ul>
+        </article>
+        <article data-moon="backend" id="s-backend">
+          <h3>Backend · Cloud</h3>
+          <ul class="skill-tiles">
+            <li><img src="img/tech/python.svg" alt="" width="40" height="40"><div><b>Python</b><span>늘봄 통화 서버 · LittleBoss Lambda</span></div></li>
+            <li><img src="img/tech/fastapi.svg" alt="" width="40" height="40"><div><b>FastAPI</b><span>늘봄 통화 웹훅·음성 스트림 서버</span></div></li>
+            <li><img src="img/tech/aws.svg" alt="" width="40" height="40"><div><b>AWS</b><span>늘봄 EC2·RDS·S3 · LittleBoss Lambda·S3</span></div></li>
+            <li><img src="img/tech/githubactions.svg" alt="" width="40" height="40"><div><b>GitHub Actions</b><span>LittleBoss·FlowTimer 페이지 배포, StudyReel CI</span></div></li>
+            <li><img src="img/tech/caddy.svg" alt="" width="40" height="40"><div><b>Caddy</b><span>늘봄 서버 HTTPS</span></div></li>
+          </ul>
+        </article>
+        <article data-moon="database" id="s-database">
+          <h3>Database</h3>
+          <ul class="skill-tiles">
+            <li><img src="img/tech/postgresql.svg" alt="" width="40" height="40"><div><b>PostgreSQL</b><span>늘봄 통화·점수 기록 (RDS)</span></div></li>
+            <li><img src="img/tech/aws.svg" alt="" width="40" height="40"><div><b>DynamoDB</b><span>LittleBoss 문서 분석 결과·사용자 정보</span></div></li>
+            <li><img src="img/tech/firebase.svg" alt="" width="40" height="40"><div><b>Firebase</b><span>StudyReel Firestore 캐싱 · Auth 로그인</span></div></li>
+          </ul>
+        </article>
+        <article data-moon="front" id="s-front">
+          <h3>Frontend · App</h3>
+          <ul class="skill-tiles">
+            <li><img src="img/tech/react.svg" alt="" width="40" height="40"><div><b>React</b><span>LittleBoss 웹 · YourConnect 화면</span></div></li>
+            <li><img src="img/tech/flutter.svg" alt="" width="40" height="40"><div><b>Flutter</b><span>StudyReel 세로 영상 피드 앱</span></div></li>
+            <li><img src="img/tech/javascript.svg" alt="" width="40" height="40"><div><b>JavaScript</b><span>FlowTimer 웹·데스크톱·확장 프로그램</span></div></li>
+          </ul>
+        </article>
+      </div>
+    </div></div>
   </div>
 </section>
 
@@ -205,37 +199,42 @@
   <div class="wrap">
     <div class="sec-head" data-reveal><h2 id="exp-h">Experience &amp; <em>Awards</em></h2></div>
     <ol class="xp" data-start="9">
-      <li><button type="button"><i></i><span class="d">2024.09 ~</span><b>학과 과대표</b></button><div class="xc"><img src="img/xp/planet.webp" alt="" width="460" height="460" loading="lazy"><h3>컴퓨터소프트웨어과 과대표</h3><p>성적우수장학금 2회, 모범장학금 3회</p></div></li>
-      <li class="xp-a"><button type="button"><i></i><span class="d">2025.09 ~ 12</span><b>YourConnect</b></button><div class="xc"><img src="img/xp/yourconnect.webp" alt="" width="700" height="528" loading="lazy"><h3>YourConnect, 교내 창업경진대회 우수상</h3><p>AI 채용 추천 서비스의 프론트엔드</p></div></li>
-      <li><button type="button"><i></i><span class="d">2025.12</span><b>AWS 자격증</b></button><div class="xc"><img src="img/xp/cloud.webp" alt="" width="460" height="463" loading="lazy"><h3>AWS Certified AI Practitioner</h3><p>AIF-C01 취득</p></div></li>
-      <li><button type="button"><i></i><span class="d">2026.01 ~ 02</span><b>NxtCloud</b></button><div class="xc"><img src="img/xp/3dayofai.webp" alt="" width="623" height="605" loading="lazy"><h3>NxtCloud 교육 인턴</h3><p>대학 교직원·학생 AWS 실습 교육, AI 실습 32개 설계</p></div></li>
-      <li><button type="button"><i></i><span class="d">2026.03</span><b>FlowTimer</b></button><div class="xc"><img src="img/xp/flowtimer.webp" alt="" width="700" height="416" loading="lazy"><h3>FlowTimer, 집중 타이머</h3><p>웹, Windows 앱, Chrome 확장이 타이머 코어 하나를 공유</p></div></li>
-      <li><button type="button"><i></i><span class="d">2026.04</span><b>Keel</b></button><div class="xc"><img src="img/xp/keel.webp" alt="" width="700" height="573" loading="lazy"><h3>Keel, 에이전트 작업 규칙</h3><p>Claude Code에 적용하는 플러그인, MIT 공개</p></div></li>
-      <li><button type="button"><i></i><span class="d">2026.04 ~ 06</span><b>StudyReel</b></button><div class="xc"><img src="img/xp/studyreel.webp" alt="" width="700" height="377" loading="lazy"><h3>StudyReel, 교육용 쇼츠 피드</h3><p>Gemini 토큰 한도 실측, 테스트 61개</p></div></li>
-      <li class="xp-a"><button type="button"><i></i><span class="d">2026.05</span><b>LittleBoss</b></button><div class="xc"><img src="img/t-littleboss.jpg" alt="LittleBoss 첫 화면" width="960" height="600" loading="lazy"><h3>LittleBoss, 춘계 학술대회 최우수상</h3><p>논문 심사와 현장 발표</p></div></li>
-      <li><button type="button"><i></i><span class="d">2026.07 ~ 08</span><b>LocalArchive</b></button><div class="xc"><img src="img/xp/localarchive.webp" alt="" width="696" height="370" loading="lazy"><h3>LocalArchive 운영 모니터링</h3><p>CloudWatch 알람 6종, SNS 장애 메일, 운영현황 페이지</p></div></li>
-      <li class="xp-a"><button type="button"><i></i><span class="d">2026.11</span><b>늘봄</b></button><div class="xc"><img src="img/t-nulbom.jpg" alt="늘봄 어르신 앱과 보호자 앱" width="960" height="600" loading="lazy"><h3>늘봄, 추계 학술대회 최우수상</h3><p>부산정보산업진흥원장상, 캡스톤 부문 발표</p></div></li>
+      <li><button type="button"><i></i><span class="d">2024.09 ~</span><b>학과 과대표</b></button><div class="xc"><img src="img/xp/planet.webp" alt="" width="460" height="460" loading="lazy"><h3><a href="about.html#experience">컴퓨터소프트웨어과 과대표</a></h3><p>성적우수장학금 2회, 모범장학금 3회</p></div></li>
+      <li class="xp-a"><button type="button"><i></i><span class="d">2025.09 ~ 12</span><b>YourConnect</b></button><div class="xc"><img src="img/xp/yourconnect.webp" alt="" width="700" height="528" loading="lazy"><h3><a href="projects.html#p-yourconnect">YourConnect, 교내 창업경진대회 우수상</a></h3><p>AI 채용 추천 서비스의 프론트엔드</p></div></li>
+      <li><button type="button"><i></i><span class="d">2025.12</span><b>AWS 자격증</b></button><div class="xc"><img src="img/xp/cloud.webp" alt="" width="460" height="463" loading="lazy"><h3><a href="about.html#experience">AWS Certified AI Practitioner</a></h3><p>AIF-C01 취득</p></div></li>
+      <li><button type="button"><i></i><span class="d">2026.01 ~ 02</span><b>NxtCloud</b></button><div class="xc"><img src="img/xp/3dayofai.webp" alt="" width="623" height="605" loading="lazy"><h3><a href="projects.html#p-3dayofai">NxtCloud 교육 인턴</a></h3><p>대학 교직원·학생 AWS 실습 교육, AI 실습 32개 설계</p></div></li>
+      <li><button type="button"><i></i><span class="d">2026.03</span><b>FlowTimer</b></button><div class="xc"><img src="img/xp/flowtimer.webp" alt="" width="700" height="416" loading="lazy"><h3><a href="projects.html#p-flowtimer">FlowTimer, 집중 타이머</a></h3><p>웹, Windows 앱, Chrome 확장이 타이머 코어 하나를 공유</p></div></li>
+      <li><button type="button"><i></i><span class="d">2026.04</span><b>Keel</b></button><div class="xc"><img src="img/xp/keel.webp" alt="" width="700" height="573" loading="lazy"><h3><a href="projects.html#p-keel">Keel, 에이전트 작업 규칙</a></h3><p>Claude Code에 적용하는 플러그인, MIT 공개</p></div></li>
+      <li><button type="button"><i></i><span class="d">2026.04 ~ 06</span><b>StudyReel</b></button><div class="xc"><img src="img/xp/studyreel.webp" alt="" width="700" height="377" loading="lazy"><h3><a href="projects.html#p-studyreel">StudyReel, 교육용 쇼츠 피드</a></h3><p>Gemini 토큰 한도 실측, 테스트 61개</p></div></li>
+      <li class="xp-a"><button type="button"><i></i><span class="d">2026.05</span><b>LittleBoss</b></button><div class="xc"><img src="img/t-littleboss.jpg" alt="LittleBoss 첫 화면" width="960" height="600" loading="lazy"><h3><a href="littleboss.html">LittleBoss, 춘계 학술대회 최우수상</a></h3><p>논문 심사와 현장 발표</p></div></li>
+      <li><button type="button"><i></i><span class="d">2026.07 ~ 08</span><b>LocalArchive</b></button><div class="xc"><img src="img/xp/localarchive.webp" alt="" width="696" height="370" loading="lazy"><h3><a href="projects.html#p-localarchive">LocalArchive 운영 모니터링</a></h3><p>CloudWatch 알람 6종, SNS 장애 메일, 운영현황 페이지</p></div></li>
+      <li class="xp-a"><button type="button"><i></i><span class="d">2026.11</span><b>늘봄</b></button><div class="xc"><img src="img/t-nulbom.jpg" alt="늘봄 어르신 앱과 보호자 앱" width="960" height="600" loading="lazy"><h3><a href="nulbom.html">늘봄, 추계 학술대회 최우수상</a></h3><p>부산정보산업진흥원장상, 캡스톤 부문 발표</p></div></li>
     </ol>
     <p class="more"><a class="btn btn-out" href="about.html#experience">전체 이력 보기</a></p>
   </div>
 </section>
 
 <!-- Contact -->
-<section class="sec sec-alt" id="contact" aria-labelledby="contact-h">
+<section class="sec" id="contact" aria-labelledby="contact-h">
   <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <h2 id="contact-h">Get In <em>Touch</em></h2>
+    <div class="sec-head" data-reveal><h2 id="contact-h">Contact</h2></div>
+    <div class="reach" data-reveal>
+      <form id="mailform" aria-label="메일 보내기">
+        <label>이름<input name="name" type="text" autocomplete="name" maxlength="20"></label>
+        <label>회사<input name="org" type="text" autocomplete="organization" maxlength="30"></label>
+        <label>내용<textarea name="message" rows="4" maxlength="500"></textarea></label>
+        <button class="btn btn-pri" type="submit">메일 앱으로 보내기</button>
+      </form>
+      <div>
+        <p>끝까지 봐 주셔서 감사합니다.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v11H3z M3 7l9 6 9-6"/></svg><a href="mailto:ldd0826@naver.com">ldd0826@naver.com</a><button class="c-copy" type="button" data-copy="ldd0826@naver.com" aria-label="이메일 주소 복사" aria-live="polite">복사</button></li>
+          <li><img src="img/tech/github.svg" alt="" width="22" height="22"><a href="https://github.com/poro832">github.com/poro832</a></li>
+          <li><span aria-hidden="true">N</span><a href="https://app.notion.com/p/Workspace-318eba7c1614800bacb8ee1839ccba9c">Notion</a></li>
+        </ul>
+      </div>
     </div>
-    <form class="letter" id="mailform" aria-label="메시지 보내기" data-reveal>
-      <p>안녕하세요, <input name="org" type="text" autocomplete="organization" aria-label="회사 또는 소속" placeholder="회사명" maxlength="30">의 <input name="name" type="text" autocomplete="name" aria-label="이름" placeholder="이름" maxlength="20">입니다.</p>
-      <p><input name="subject" type="text" aria-label="용건" placeholder="면접 제안" maxlength="40"> 건으로 연락드립니다.</p>
-      <textarea name="message" rows="2" aria-label="내용" placeholder="전하고 싶은 말" maxlength="500"></textarea>
-      <button class="btn btn-pri" type="submit">메일 앱으로 보내기</button>
-    </form>
-    <p class="reach" data-reveal><span><a href="mailto:ldd0826@naver.com">Email</a><button class="c-copy" type="button" data-copy="ldd0826@naver.com" aria-live="polite">주소 복사</button></span><a href="https://github.com/poro832">GitHub</a><a href="https://app.notion.com/p/Workspace-318eba7c1614800bacb8ee1839ccba9c">Notion</a></p>
   </div>
-  <i class="sig" aria-hidden="true"></i>
-  <div class="sky-end" aria-hidden="true"><img src="img/map/fly_lb.webp" alt="" width="2400" height="1030" loading="lazy"></div>
 </section>
 
 </main>
@@ -243,10 +242,6 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <a class="logo" href="index.html#home">Dongchan<b>Lee</b></a>
-    <div class="foot-links">
-      <a href="https://github.com/poro832" aria-label="GitHub"><img src="img/tech/github.svg" alt="" width="18" height="18"></a>
-      <a href="mailto:ldd0826@naver.com" aria-label="이메일"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v11H3z M3 7l9 6 9-6"/></svg></a>
-    </div>
   </div>
 </footer>
 
@@ -255,9 +250,9 @@
   <div class="vmodal-frame"></div>
 </dialog>
 
-<script src="script.js?v=20261220h"></script>
-<script src="map.js?v=20261220h"></script>
-<script src="voyage.js?v=20261220h"></script>
-<script src="home.js?v=20261220h"></script>
+<script src="script.js?v=20261220k"></script>
+<script src="map.js?v=20261220k"></script>
+<script src="voyage.js?v=20261220k"></script>
+<script src="home.js?v=20261220k"></script>
 </body>
 </html>

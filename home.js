@@ -23,20 +23,21 @@
   var items = [].slice.call(xp.children), N = items.length, D = Math.PI / 180, STEP = 360 / N, FLAT = 76, btns = items.map(function (li) { return li.querySelector('button'); }), cards = items.map(function (li) { return li.querySelector('.xc'); });
   function wrap(d) { return d - N * Math.round(d / N); }
   var ring = document.createElement('li'); ring.className = 'xp-ring'; ring.setAttribute('aria-hidden', 'true'); xp.appendChild(ring);
-  var at = -1, cur = 0, goal = 0, A = 500, busy = false, last = 0, pace = 170;
+  var beam = 1, at = -1, cur = 0, goal = 0, A = 500, busy = false, last = 0, pace = 170, seen = false, rest = 0, HOLD = (matchMedia('(hover: hover)').matches ? 'button:hover, a:hover, ' : '') + ':focus-visible';
 
   function place() {
     items.forEach(function (li, i) {
-      var d = wrap(i - cur), a = d * STEP * D, c = Math.cos(a), near = (c + 1) / 2, show = Math.max(0, 1 - Math.abs(d) * 2.2);
+      var d = wrap(i - cur), a = d * STEP * D, c = Math.cos(a), near = (c + 1) / 2, off = Math.min(1, Math.max(0, Math.abs(d) - .38) / .12), show = 1 - off;
       btns[i].style.transform = 'translate(-50%, -11px) translate(' + (A * Math.sin(a)).toFixed(1) + 'px,' + (A * Math.cos(FLAT * D) * c).toFixed(1) + 'px) scale(' + (.55 + .45 * near).toFixed(3) + ')';
       btns[i].style.opacity = (.25 + .75 * near).toFixed(2);
       btns[i].style.zIndex = c > 0 ? 3 : 0;
       btns[i].classList.toggle('far', c < (A < 300 ? .5 : .1));
       cards[i].style.opacity = show.toFixed(3);
       cards[i].style.visibility = show ? 'visible' : 'hidden';
-      cards[i].style.transform = 'translateX(' + (d * 90).toFixed(1) + 'px) scale(' + (1 - Math.abs(d) * .12).toFixed(3) + ')';
+      cards[i].style.transform = 'translateX(' + (Math.sign(d) * off * 36).toFixed(1) + 'px)';
     });
     ring.style.transform = 'translate(-50%, -50%) rotateX(' + FLAT + 'deg) rotateZ(' + (cur * STEP).toFixed(2) + 'deg)';
+    xp.style.setProperty('--dim', 1 - Math.min(1, Math.max(0, Math.abs(Math.round(cur) - cur) - .38) / .12)); xp.style.setProperty('--lean', (Math.atan(A * Math.sin((Math.round(cur) - cur) * STEP * D) / beam) / D).toFixed(2) + 'deg');
     var n = (Math.round(cur) % N + N) % N;
     if (n === at) return;
     at = n;
@@ -45,13 +46,15 @@
   }
   function tick(now) {
     var dt = last ? Math.min(50, now - last) : 16; last = now;
+    if (seen && from === null && now > rest && !xp.querySelector(HOLD)) goal += dt / 7000;
     cur += (goal - cur) * (reduce ? 1 : 1 - Math.exp(-dt / pace));
-    if (Math.abs(goal - cur) < .001) cur = goal;
+    if (Math.abs(goal - cur) < .001) cur = goal, pace = 170;
     place();
-    if (cur === goal) { busy = false; last = 0; pace = 170; } else requestAnimationFrame(tick);
+    if (cur === goal && !seen) { busy = false; last = 0; } else requestAnimationFrame(tick);
   }
-  function go(n) { goal = n; if (!busy) { busy = true; requestAnimationFrame(tick); } }
-  function size() { A = Math.min(540, xp.clientWidth * .455); xp.style.setProperty('--a', A + 'px'); place(); }
+  function wake() { if (!busy) { busy = true; requestAnimationFrame(tick); } }
+  function go(n) { goal = n; rest = performance.now() + 4000; wake(); }
+  function size() { A = Math.min(540, xp.clientWidth * .455); xp.style.setProperty('--a', A + 'px'); beam = parseFloat(getComputedStyle(xp, '::after').height); place(); }
 
   btns.forEach(function (b, i) { b.addEventListener('click', function () { if (!dragged) go(Math.round(goal) + wrap(i - Math.round(goal))); }); });
   xp.addEventListener('keydown', function (e) {
@@ -68,7 +71,9 @@
   function drop() { if (from === null) return; from = null; xp.classList.remove('grab'); if (dragged) go(Math.round(goal)); }
   addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
   xp.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  xp.addEventListener('click', function (e) { if (dragged) e.preventDefault(); });
+  if (!reduce) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; if (seen) wake(); }, { threshold: .35 }).observe(xp);
 
-  cur = goal = +xp.dataset.start;
+  cur = goal = +xp.dataset.start - (reduce ? 0 : .3);
   size(); addEventListener('resize', size);
 })();
