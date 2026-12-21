@@ -102,7 +102,7 @@
     keys = stops.map(function (el) {
       var k = el.dataset.stop, L = LANDS[k];
       if (k === 'globe') return { at: k, lon: 60, lat: 14, k: 1, z: narrow ? Math.min(.72, W / H * .72) : Math.min(.76, W * .26 / half), x: narrow ? .5 : .69, y: narrow ? .58 : .52, tilt: 0, night: 0 };
-      if (k === 'all') return { at: k, lon: 125, lat: 4, k: .02, z: (narrow ? W * .98 : Math.min(W * .94, 1640)) / (2 * Math.PI) / half, x: .5, y: narrow ? .54 : .55, tilt: .12, night: 0 };
+      if (k === 'all') return { at: k, lon: 125, lat: 4, k: .02, z: (narrow ? W * .98 : Math.min(W * (terra ? .88 : .94), 1640)) / (2 * Math.PI) / half, x: narrow || !terra ? .5 : .47, y: narrow ? .54 : .55, tilt: .12, night: 0 };
       var zw = (narrow ? W * .74 : Math.min(W * .5, 860)) / (L.z[0] * D * Math.cos(L.c[1] * D) * .5 + L.z[0] * D * .5), zh = H * (narrow ? .66 : .64) / (L.z[1] * D);
       return { id: k, at: k, lon: L.c[0], lat: L.c[1], k: .3, z: Math.min(zw, zh) / half, x: narrow ? .5 : Math.max(.64, 1 - (W * .5 - 30) / W * .74), y: narrow ? .53 : .5, tilt: .26, night: 1 };
     });

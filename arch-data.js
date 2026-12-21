@@ -1,7 +1,5 @@
 var ARCH = {
   nulbom: {
-    tour: '통화 한 건 따라가기',
-    path: ['roster', 'sched', 'judge', 'dial', 'phone', 'stream', 'stt', 'llm', 'tts', 'rec', 'echo', 'metric', 'asr', 'score', 'db', 'app', 'push'],
     beds: [
       { t: '명부', n: [
         { id: 'roster', ic: 'rds.png', t: '어르신 명부', s: 'RDS PostgreSQL', what: '통화 시각과 전화 동의 여부 보관.', why: '동의는 보호자가 어르신 연결을 확인하는 순간에만 기록. 어르신이 가입만 해서는 전화가 나가지 않음.' }
@@ -46,8 +44,6 @@ var ARCH = {
     ]
   },
   littleboss: {
-    tour: '문서 한 장 따라가기',
-    path: ['web', 's3', 'ext', 'textract', 'ana', 'bedrock', 'exec', 'page', 'cal', 'db', 'push'],
     beds: [
       { t: '화면', n: [
         { id: 'web', ic: 'lb_up.png', t: '서류 업로드', s: 'User Client', what: '브라우저가 S3로 파일을 직접 전송. Slack에 올린 파일도 같은 경로로 처리.', why: 'API Gateway는 한 번에 10MB까지만 통과. 파일 이름과 종류만 보내 임시 주소를 받고, 파일은 그 주소로 전송.', drop: [['서버를 거쳐 업로드', '10MB를 넘는 공고문을 올릴 수 없음']] }
