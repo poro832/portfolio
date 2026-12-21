@@ -168,7 +168,7 @@
     var FS = [
       '#ifdef GL_FRAGMENT_PRECISION_HIGH', 'precision highp float;', '#else', 'precision mediump float;', '#endif',
       'varying vec2 v;',
-      'uniform sampler2D uMap, uDecal, uMark, uTile; uniform mat3 uFwd, uInv; uniform vec3 uL; uniform vec4 uB; uniform vec2 uHome; uniform float uPx, uTime, uTop, uFlat, uNear, uInk, uSky;',
+      'uniform sampler2D uMap, uDecal, uTile; uniform mat3 uFwd, uInv; uniform vec3 uL; uniform vec4 uB; uniform vec2 uHome; uniform float uPx, uTime, uTop, uFlat, uNear, uInk, uSky;',
       'float hash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }',
       'float noise(vec3 x) { vec3 i = floor(x); vec3 f = fract(x); f = f * f * (3.0 - 2.0 * f);',
       '  return mix(mix(mix(hash(i), hash(i + vec3(1.0, 0.0, 0.0)), f.x), mix(hash(i + vec3(0.0, 1.0, 0.0)), hash(i + vec3(1.0, 1.0, 0.0)), f.x), f.y),',
@@ -191,7 +191,7 @@
       '  vec3 n = vec3(p, sqrt(max(1.0 - r * r, 0.0)));',
       '  vec3 w = uInv * n; vec2 geo = vec2(atan(w.x, w.z), asin(clamp(-w.y, -1.0, 1.0))) * 57.2957795; geo = mix(geo, uHome + vec2(p.x, -p.y) * 57.2957795, uFlat); vec3 surf = ground(geo); float land = smoothstep(0.0, 0.07, surf.g - surf.b * 0.75);',
       '  float ndl = dot(n, L); float day = smoothstep(-0.3, 0.4, ndl);',
-      '  vec4 dc = vec4(0.0); vec4 mk = vec4(0.0); float ta = 0.0; float tdif = 0.0; float mdif = 0.0; vec2 mp = p * 175.0 + vec2(0.0, 12.0);',
+      '  vec4 dc = vec4(0.0); float ta = 0.0; float tdif = 0.0; vec2 mp = p * 175.0 + vec2(0.0, 12.0);',
       '  if (uInk > 0.0) {',
       '  vec3 dq = vec3(n.x, 0.927 * n.y - 0.375 * n.z, 0.375 * n.y + 0.927 * n.z);',
       '  vec2 duv = vec2(0.5 + atan(dq.x, dq.z) / 2.4, 0.5 - asin(clamp(-dq.y, -1.0, 1.0)) / 2.4);',
@@ -199,19 +199,10 @@
       '  float ex = texture2D(uDecal, duv + vec2(0.0016, 0.0)).a - texture2D(uDecal, duv - vec2(0.0016, 0.0)).a;',
       '  float ey = texture2D(uDecal, duv + vec2(0.0, 0.0016)).a - texture2D(uDecal, duv - vec2(0.0, 0.0016)).a;',
       '  tdif = max(dot(normalize(n + vec3(-ex, -ey, 0.0) * 0.7), L), 0.0);',
-      '  float th = asin(clamp(mp.x / 110.0, -1.0, 1.0));',
-      '  for (int i = 0; i < 4; i++) { float q = 260.0 + 110.0 * (1.0 - cos(th)); float g = 28600.0 * sin(th) / q;',
-      '    float gd = 28600.0 * (cos(th) * q - 110.0 * sin(th) * sin(th)) / (q * q); th = clamp(th - (g - mp.x) / max(gd, 0.05), -1.55, 1.55); }',
-      '  float ms = 260.0 / (260.0 + 110.0 * (1.0 - cos(th)));',
-      '  vec2 muv = vec2(0.5 + 110.0 * th / 220.0, 0.5 + mp.y / ms / 157.0);',
-      '  mk = texture2D(uMark, muv) * uInk;',
-      '  float mx = texture2D(uMark, muv + vec2(0.002, 0.0)).a - texture2D(uMark, muv - vec2(0.002, 0.0)).a;',
-      '  float my = texture2D(uMark, muv + vec2(0.0, 0.003)).a - texture2D(uMark, muv - vec2(0.0, 0.003)).a;',
-      '  mdif = max(dot(normalize(n + vec3(-mx, -my, 0.0) * 1.15), L), 0.0);',
-      '  ta = mk.a + dc.a * (1.0 - mk.a); }',
+      '  ta = dc.a; }',
       '  float cl = 0.0; float shade = 0.0; if (uSky > 0.0) { cl = clouds(w) * (1.0 - 0.45 * ta) * uSky; shade = clouds(normalize(w + (uInv * L) * 0.02)) * uSky; }',
       '  vec3 col = surf * (0.16 + 1.25 * smoothstep(-0.25, 0.75, ndl)) * (1.0 - 0.25 * shade * day) * (1.0 - 0.6 * uInk * exp(-mp.x * mp.x / 7600.0 - mp.y * mp.y / 1500.0));',
-      '  col = col * (1.0 - ta) + dc.rgb * (1.0 - mk.a) * (0.5 + 0.62 * tdif * mix(0.55, 1.0, day)) + mk.rgb * (0.5 + 0.62 * mdif * mix(0.55, 1.0, day));',
+      '  col = col * (1.0 - ta) + dc.rgb * (0.5 + 0.62 * tdif * mix(0.55, 1.0, day));',
       '  float nh = max(dot(n, normalize(L + vec3(0.0, 0.0, 1.0))), 0.0);',
       '  col += vec3(0.8, 0.92, 1.0) * (pow(nh, 70.0) * 0.4 + pow(nh, 10.0) * 0.12) * (1.0 - land) * day * (1.0 - cl) * (1.0 - ta);',
       '  col += vec3(0.02, 0.05, 0.16) * (1.0 - day);',
@@ -248,13 +239,12 @@
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        ['Fwd', 'Inv', 'Px', 'L', 'S', 'Time', 'Map', 'Decal', 'Mark', 'Tile', 'B', 'Top', 'Home', 'Flat', 'Near', 'Ink', 'Sky'].forEach(function (n) { glU[n] = gl.getUniformLocation(prog, 'u' + n); });
+        ['Fwd', 'Inv', 'Px', 'L', 'S', 'Time', 'Map', 'Decal', 'Tile', 'B', 'Top', 'Home', 'Flat', 'Near', 'Ink', 'Sky'].forEach(function (n) { glU[n] = gl.getUniformLocation(prog, 'u' + n); });
         gl.uniform3f(glU.L, -0.5, -0.42, 0.76);
         gl.uniform1i(glU.Map, 0);
         gl.uniform1i(glU.Decal, 1);
-        gl.uniform1i(glU.Mark, 2);
         gl.uniform1i(glU.Tile, 3);
-        [gl.TEXTURE1, gl.TEXTURE2, gl.TEXTURE3].forEach(function (unit) {
+        [gl.TEXTURE1, gl.TEXTURE3].forEach(function (unit) {
           gl.activeTexture(unit);
           gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
           gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
@@ -275,7 +265,6 @@
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
         gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
         gl.activeTexture(gl.TEXTURE0);
-        if (unit === gl.TEXTURE2) stage.querySelector('.planet').classList.add('decal');
         frame(lastT);
       };
       im.src = src;
@@ -393,11 +382,10 @@
       }
     }
 
-    var markBox = { x0: -70, x1: 70, y0: -44, y1: 20 };
+    var nameEl = stage.querySelector('.orb-mark'), markBox = { x0: -70, x1: 70, y0: -44, y1: 20 };
     function measureMark() {
-      var mk = document.querySelector('.orb-mark'), pl = stage.querySelector('.planet');
-      if (!mk || !pl) return;
-      var a = mk.getBoundingClientRect(), b = pl.getBoundingClientRect(), u = b.width / (2 * R), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+      var pl = stage.querySelector('.planet');
+      var a = nameEl.getBoundingClientRect(), b = pl.getBoundingClientRect(), u = b.width / (2 * R), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
       if (!u) return;
       markBox = { x0: (a.left - cx) / u, x1: (a.right - cx) / u, y0: (a.top - cy) / u, y1: (a.bottom - cy) / u };
     }
@@ -476,6 +464,7 @@
       px += (tx - px) * 0.06; py += (ty - py) * 0.06;
       setDive();
       var out = 1 - smooth(0.02, 0.34, dive);
+      nameEl.style.opacity = 1 - smooth(0.04, 0.3, dive);
       if (fall < 0.8) drawSky(t);
       sats.forEach(function (s) {
         var q = orbitPos(s, t);
@@ -532,7 +521,7 @@
       frame(lastT);
     }
     fit();
-    if (gl) { ink(gl.TEXTURE1, 'img/map/role.webp'); ink(gl.TEXTURE2, 'img/map/name.webp'); }
+    if (gl) ink(gl.TEXTURE1, 'img/map/role.webp');
     window.addEventListener('resize', fit);
     window.addEventListener('load', fit);
     if (diving) window.addEventListener('load', function () { setTimeout(askTile, 1500); });
